@@ -17,13 +17,13 @@ public static class ExamEndpoints
         group.MapPost("/", async (CreateExamRequest request, ExamService service, CancellationToken ct) =>
         {
             var exam = await service.CreateAsync(request, ct);
-            return Results.Created($"/api/exams/{exam.Id}", exam);
+            return TypedResults.Created($"/api/exams/{exam.Id}", exam);
         });
 
         group.MapDelete("/{id:guid}", async (Guid id, ExamService service, CancellationToken ct) =>
         {
             await service.DeleteAsync(id, ct);
-            return Results.NoContent();
+            return TypedResults.NoContent();
         });
 
         group.MapGet("/{id:guid}/results", (Guid id, ExamService service, CancellationToken ct) =>

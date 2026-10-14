@@ -39,7 +39,7 @@ public class TestService(IAppDbContext db, ICurrentUser currentUser)
         {
             if (!sectionSubjects.TryGetValue(templateSection.Key, out var subjectId))
             {
-                errors[templateSection.Key] = [$"Не выбран предмет для раздела «{templateSection.Title}»."];
+                errors[templateSection.Key] = [$"Не выбран предмет для раздела «{templateSection.Title.Ru}»."];
                 continue;
             }
             if (!await db.Subjects.AnyAsync(s => s.Id == subjectId, ct))
@@ -78,9 +78,10 @@ public class TestService(IAppDbContext db, ICurrentUser currentUser)
             }
 
             if (shortages.Count > 0)
-                errors[templateSection.Key] = [$"Не хватает вопросов в разделе «{templateSection.Title}»: {string.Join("; ", shortages)}."];
+                errors[templateSection.Key] = [$"Не хватает вопросов в разделе «{templateSection.Title.Ru}»: {string.Join("; ", shortages)}."];
             else
-                sections.Add(new TestSection(templateSection.Title, subjectId, items));
+                // Название раздела — на языке теста: его увидят студенты.
+                sections.Add(new TestSection(templateSection.Title.Get(request.Language), subjectId, items));
         }
 
         if (errors.Count > 0)

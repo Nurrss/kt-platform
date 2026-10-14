@@ -37,6 +37,17 @@ builder.Services
     {
         // Не переименовывать claims ("sub" остаётся "sub").
         o.MapInboundClaims = false;
+
+        // Браузер присылает токен в httpOnly-cookie, внешние клиенты (Scalar, curl) — в заголовке.
+        o.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = ctx =>
+            {
+                if (string.IsNullOrEmpty(ctx.Token) && ctx.Request.Cookies.TryGetValue(AuthEndpoints.CookieName, out var token))
+                    ctx.Token = token;
+                return Task.CompletedTask;
+            },
+        };
         o.TokenValidationParameters = new TokenValidationParameters
         {
             ValidIssuer = jwt.Issuer,
@@ -57,8 +68,12 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 // Enum в JSON — строками в camelCase: "single", "kz", "approved" (а не 0, 1, 2).
+// NumberHandling.Strict: числа только числами ("5", а не "\"5\"") — тогда OpenAPI описывает их как number.
 builder.Services.ConfigureHttpJsonOptions(o =>
-    o.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
+{
+    o.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
+    o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+});
 
 // Разрешаем фронту (Next.js на :3000) обращаться к API.
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p

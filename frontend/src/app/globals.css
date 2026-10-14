@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Цвета интерфейса — в одном месте. Тёмная тема включается по настройке системы. */
+:root {
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --foreground: #1a1d23;
+  --muted: #667085;
+  --border: #e4e7ec;
+  --primary: #1f6feb;
+  --primary-foreground: #ffffff;
+  --success: #12805c;
+  --danger: #c4320a;
+  --warning: #b54708;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1115;
+    --surface: #171a21;
+    --foreground: #e6e8ec;
+    --muted: #98a2b3;
+    --border: #2a2f3a;
+    --primary: #4c8dff;
+    --primary-foreground: #ffffff;
+    --success: #32d583;
+    --danger: #f97066;
+    --warning: #fdb022;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Печать логинов/паролей: прячем навигацию и кнопки. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}

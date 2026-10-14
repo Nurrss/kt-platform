@@ -22,7 +22,7 @@ public static class QuestionEndpoints
         group.MapPost("/", async (SaveQuestionRequest request, QuestionService service, CancellationToken ct) =>
         {
             var question = await service.CreateAsync(request, ct);
-            return Results.Created($"/api/questions/{question.Id}", question);
+            return TypedResults.Created($"/api/questions/{question.Id}", question);
         });
 
         group.MapPut("/{id:guid}", (Guid id, SaveQuestionRequest request, QuestionService service, CancellationToken ct) =>
@@ -34,7 +34,7 @@ public static class QuestionEndpoints
         group.MapDelete("/{id:guid}", async (Guid id, QuestionService service, CancellationToken ct) =>
         {
             await service.DeleteAsync(id, ct);
-            return Results.NoContent();
+            return TypedResults.NoContent();
         });
 
         group.MapPost("/import", (ImportQuestionsRequest request, QuestionService service, CancellationToken ct) =>

@@ -2,18 +2,29 @@ using KtPlatform.Domain.Questions;
 
 namespace KtPlatform.Domain.Testing;
 
+/// <summary>Текст на трёх языках интерфейса.</summary>
+public record LocalizedText(string Kz, string Ru, string En)
+{
+    public string Get(Language language) => language switch
+    {
+        Language.Kz => Kz,
+        Language.En => En,
+        _ => Ru,
+    };
+}
+
 /// <summary>Блок шаблона: «20 вопросов типа single по 1 баллу».</summary>
 public record TemplateBlock(QuestionType Type, int Count, int Points);
 
 /// <summary>Раздел шаблона (дисциплина). Учитель выбирает, какой предмет банка ему соответствует.</summary>
-public record TemplateSection(string Key, string Title, IReadOnlyList<TemplateBlock> Blocks)
+public record TemplateSection(string Key, LocalizedText Title, IReadOnlyList<TemplateBlock> Blocks)
 {
     public int MaxScore => Blocks.Sum(b => b.Count * b.Points);
 }
 
 public record TestTemplate(
     string Key,
-    string Title,
+    LocalizedText Title,
     int DurationMinutes,
     int PassingScore,
     int SectionMinScore,
@@ -37,17 +48,19 @@ public static class TestTemplates
     /// </summary>
     public static readonly TestTemplate EntShortened = new(
         Key: "ent-shortened",
-        Title: "ЕНТ — сокращённые сроки обучения",
+        Title: new("ҰБТ — қысқартылған оқу мерзімі", "ЕНТ — сокращённые сроки обучения", "UNT — shortened programmes"),
         DurationMinutes: 120,
         PassingScore: 25,
         SectionMinScore: 5,
         Sections:
         [
-            new("general-professional", "Общепрофессиональная дисциплина",
+            new("general-professional",
+                new("Жалпы кәсіптік пән", "Общепрофессиональная дисциплина", "General professional subject"),
             [
                 new(QuestionType.Single, 20, 1),
             ]),
-            new("special", "Специальная дисциплина",
+            new("special",
+                new("Арнайы пән", "Специальная дисциплина", "Special subject"),
             [
                 new(QuestionType.Single, 20, 1),
                 new(QuestionType.Multiple, 10, 2),

@@ -7,7 +7,8 @@
 
 ```
 backend/     .NET 10 — модульный монолит (Domain / Application / Infrastructure / Api)
-frontend/    Next.js (будет)
+frontend/    Next.js 16 + TypeScript + Tailwind, интерфейс kz / ru / en
+scripts/     демо-данные и сквозная проверка API
 templates/   форматы тестов (ent-shortened.json — ЕНТ сокр.: 60 заданий, 70 баллов, 120 мин)
 ```
 
@@ -19,6 +20,13 @@ templates/   форматы тестов (ent-shortened.json — ЕНТ сокр
 docker compose up -d                       # PostgreSQL на localhost:5433
 cd backend
 dotnet run --project src/KtPlatform.Api    # API на http://localhost:5231
+```
+
+```bash
+cd frontend
+npm install
+npm run dev                                # http://localhost:3000
+python3 ../scripts/seed_demo.py            # демо-данные (учитель demo@kt.kz / Demo12345)
 ```
 
 - API UI: http://localhost:5231/scalar
@@ -43,10 +51,19 @@ dotnet run --project src/KtPlatform.Api    # API на http://localhost:5231
 - таймер на сервере (`Attempt.Deadline`), правильные ответы не отправляются студенту;
 - подсчёт баллов — `Domain/Exams/ExamScoring.cs` (покрыт тестами).
 
+## Фронтенд
+
+- Браузер ходит на `/api/...` своего домена, Next.js пересылает в .NET (`rewrites` в `next.config.ts`).
+- Токен — в httpOnly-cookie `kt_auth`: JavaScript его не видит.
+- Типы API генерируются из OpenAPI: `npm run api:types` (API должен быть запущен).
+- Переводы — `src/lib/i18n/messages/{ru,kz,en}.json`; `ru.json` — эталон ключей.
+
 ## Полезные команды
 
 ```bash
-dotnet test                                # тесты
+dotnet test                                # unit-тесты бэкенда
+python3 scripts/e2e_api.py                 # сквозная проверка API
+cd frontend && npm run typecheck && npm run lint && npm run build
 dotnet ef migrations add <Name> \
   -p src/KtPlatform.Infrastructure -s src/KtPlatform.Api -o Persistence/Migrations
 ```

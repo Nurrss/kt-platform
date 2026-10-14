@@ -23,13 +23,13 @@ public static class TestEndpoints
         group.MapPost("/from-template", async (CreateFromTemplateRequest request, TestService service, CancellationToken ct) =>
         {
             var test = await service.CreateFromTemplateAsync(request, ct);
-            return Results.Created($"/api/tests/{test.Id}", test);
+            return TypedResults.Created($"/api/tests/{test.Id}", test);
         });
 
         group.MapPost("/", async (SaveTestRequest request, TestService service, CancellationToken ct) =>
         {
             var test = await service.CreateAsync(request, ct);
-            return Results.Created($"/api/tests/{test.Id}", test);
+            return TypedResults.Created($"/api/tests/{test.Id}", test);
         });
 
         group.MapPut("/{id:guid}", (Guid id, SaveTestRequest request, TestService service, CancellationToken ct) =>
@@ -38,7 +38,7 @@ public static class TestEndpoints
         group.MapDelete("/{id:guid}", async (Guid id, TestService service, CancellationToken ct) =>
         {
             await service.DeleteAsync(id, ct);
-            return Results.NoContent();
+            return TypedResults.NoContent();
         });
     }
 }

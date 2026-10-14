@@ -119,24 +119,31 @@ public class StudentExamService(IAppDbContext db, ICurrentUser currentUser, IIde
     }
 
     /// <summary>
-    /// Собирает то, что видит студент. Порядок вопросов (внутри раздела) и вариантов
-    /// перемешан по ShuffleSeed попытки: у каждого студента свой, но стабильный
-    /// при обновлении страницы.
+    /// Собирает то, что видит студент. Порядок вопросов и вариантов перемешан по ShuffleSeed
+    /// попытки: у каждого студента свой, но стабильный при обновлении страницы.
+    /// Как в ЕНТ, внутри раздела вопросы идут блоками по типу (один ответ → несколько ответов →
+    /// ситуационные), а перемешиваются только внутри своего блока.
     /// </summary>
     private static AttemptViewDto ToView(Attempt attempt, ExamSession exam, DateTimeOffset now)
     {
         var random = new Random(attempt.ShuffleSeed);
-        var sections = exam.Content.Sections.Select(section =>
+        var sections = new List<StudentSectionDto>();
+        foreach (var section in exam.Content.Sections)
         {
-            var questions = section.Questions.Select(q =>
+            var questions = new List<StudentQuestionDto>();
+            foreach (var block in section.Questions.GroupBy(q => q.Type).OrderBy(g => g.Key))
             {
-                var options = q.Options.Select(o => new StudentOptionDto(o.Id, o.Text)).ToArray();
-                random.Shuffle(options);
-                return new StudentQuestionDto(q.Id, q.Type, q.Context, q.Text, q.Points, [.. options]);
-            }).ToArray();
-            random.Shuffle(questions);
-            return new StudentSectionDto(section.Title, [.. questions]);
-        }).ToList();
+                var blockQuestions = block.Select(q =>
+                {
+                    var options = q.Options.Select(o => new StudentOptionDto(o.Id, o.Text)).ToArray();
+                    random.Shuffle(options);
+                    return new StudentQuestionDto(q.Id, q.Type, q.Context, q.Text, q.Points, [.. options]);
+                }).ToArray();
+                random.Shuffle(blockQuestions);
+                questions.AddRange(blockQuestions);
+            }
+            sections.Add(new StudentSectionDto(section.Title, questions));
+        }
 
         var answers = attempt.Answers
             .Where(a => a.OptionIds.Count > 0)

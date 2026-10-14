@@ -17,7 +17,7 @@ public static class GroupEndpoints
         group.MapPost("/", async (SaveGroupRequest request, GroupService service, CancellationToken ct) =>
         {
             var created = await service.CreateAsync(request, ct);
-            return Results.Created($"/api/groups/{created.Id}", created);
+            return TypedResults.Created($"/api/groups/{created.Id}", created);
         });
 
         group.MapPut("/{id:guid}", (Guid id, SaveGroupRequest request, GroupService service, CancellationToken ct) =>
@@ -26,7 +26,7 @@ public static class GroupEndpoints
         group.MapDelete("/{id:guid}", async (Guid id, GroupService service, CancellationToken ct) =>
         {
             await service.DeleteAsync(id, ct);
-            return Results.NoContent();
+            return TypedResults.NoContent();
         });
 
         group.MapGet("/{id:guid}/students", (Guid id, GroupService service, CancellationToken ct) =>

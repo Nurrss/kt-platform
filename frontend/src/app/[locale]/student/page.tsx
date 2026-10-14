@@ -1,0 +1,114 @@
+"use client";
+
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
+import { Alert, Badge, Button, Card, EmptyState, ErrorAlert, Loading, PageHeader } from "@/components/ui";
+import { api, unwrap, type Schemas } from "@/lib/api/client";
+import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
+
+export default function MyExamsPage() {
+  const t = useT();
+  const exams = useQuery({
+    queryKey: ["my-exams"],
+    queryFn: () => unwrap(api.GET("/api/my/exams")),
+    refetchInterval: 60_000, // экзамен может открыться, пока страница открыта
+  });
+
+  return (
+    <>
+      <PageHeader title={t("student.title")} />
+      {exams.isPending ? (
+        <Loading />
+      ) : exams.error ? (
+        <ErrorAlert error={exams.error} />
+      ) : exams.data.length === 0 ? (
+        <EmptyState>{t("student.empty")}</EmptyState>
+      ) : (
+        <div className="space-y-3">
+          {exams.data.map((exam) => (
+            <ExamCard key={exam.id} exam={exam} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
+  const t = useT();
+  const href = useHref();
+  const router = useRouter();
+  const formatDate = useFormatDate();
+  const [confirming, setConfirming] = useState(false);
+
+  const start = useMutation({
+    mutationFn: () => unwrap(api.POST("/api/my/exams/{examId}/start", { params: { path: { examId: exam.id } } })),
+    onSuccess: (attempt) => router.push(href(`/student/attempts/${attempt.id}`)),
+  });
+
+  const openAttempt = () => router.push(href(`/student/attempts/${exam.attemptId}`));
+  const finished = exam.attemptStatus === "finished";
+  const inProgress = exam.attemptStatus === "inProgress" && exam.state === "open";
+
+  return (
+    <Card>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-semibold">{exam.title}</span>
+            <ExamStateBadge state={exam.state} />
+          </div>
+          <div className="mt-1 text-sm text-muted">
+            {t("student.info", { q: exam.questionCount, m: exam.durationMinutes, p: exam.maxScore })}
+          </div>
+          <div className="text-sm text-muted">
+            {exam.state === "upcoming"
+              ? t("student.startsAt", { date: formatDate(exam.startsAt) })
+              : t("student.endsAt", { date: formatDate(exam.endsAt) })}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {finished && exam.score != null && (
+            <>
+              <span className="text-lg font-semibold">
+                {exam.score} / {exam.maxScore}
+              </span>
+              <Badge tone={exam.passed ? "success" : "danger"}>
+                {exam.passed ? t("attempt.passed") : t("attempt.failed")}
+              </Badge>
+            </>
+          )}
+          {finished && exam.attemptId && (
+            <Button variant="secondary" onClick={openAttempt}>
+              {t("student.viewResult")}
+            </Button>
+          )}
+          {inProgress && <Button onClick={openAttempt}>{t("student.continue")}</Button>}
+          {!exam.attemptId && exam.state === "open" && !confirming && (
+            <Button onClick={() => setConfirming(true)}>{t("student.start")}</Button>
+          )}
+        </div>
+      </div>
+
+      {confirming && (
+        <div className="mt-4 space-y-3">
+          <Alert tone="info">{t("student.startConfirm")}</Alert>
+          <div className="flex gap-2">
+            <Button onClick={() => start.mutate()} loading={start.isPending}>
+              {t("student.start")}
+            </Button>
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
+              {t("common.cancel")}
+            </Button>
+          </div>
+        </div>
+      )}
+      <div className="mt-3 empty:hidden">
+        <ErrorAlert error={start.error} />
+      </div>
+    </Card>
+  );
+}

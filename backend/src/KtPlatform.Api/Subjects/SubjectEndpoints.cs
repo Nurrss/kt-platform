@@ -17,7 +17,7 @@ public static class SubjectEndpoints
         group.MapPost("/", async (SaveSubjectRequest request, SubjectService service, CancellationToken ct) =>
         {
             var subject = await service.CreateAsync(request, ct);
-            return Results.Created($"/api/subjects/{subject.Id}", subject);
+            return TypedResults.Created($"/api/subjects/{subject.Id}", subject);
         });
 
         group.MapPut("/{id:guid}", (Guid id, SaveSubjectRequest request, SubjectService service, CancellationToken ct) =>
@@ -26,7 +26,7 @@ public static class SubjectEndpoints
         group.MapDelete("/{id:guid}", async (Guid id, SubjectService service, CancellationToken ct) =>
         {
             await service.DeleteAsync(id, ct);
-            return Results.NoContent();
+            return TypedResults.NoContent();
         });
     }
 }
