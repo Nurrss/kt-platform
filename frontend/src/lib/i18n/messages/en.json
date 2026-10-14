@@ -26,16 +26,44 @@
     "prev": "Previous",
     "next": "Next",
     "notFound": "Page not found",
-    "goHome": "Go home"
+    "goHome": "Go home",
+    "close": "Close"
   },
   "enums": {
-    "questionType": { "single": "Single answer", "multiple": "Multiple answers", "situational": "Case study" },
-    "language": { "kz": "Kazakh", "ru": "Russian", "en": "English" },
-    "difficulty": { "easy": "Easy", "medium": "Medium", "hard": "Hard" },
-    "questionStatus": { "draft": "Draft", "approved": "Approved" },
-    "questionSource": { "manual": "Manual", "import": "Import", "ai": "AI" },
-    "examState": { "upcoming": "Upcoming", "open": "In progress", "closed": "Closed" },
-    "attemptStatus": { "notStarted": "Not started", "inProgress": "Taking", "finished": "Finished" }
+    "questionType": {
+      "single": "Single answer",
+      "multiple": "Multiple answers",
+      "situational": "Case study"
+    },
+    "language": {
+      "kz": "Kazakh",
+      "ru": "Russian",
+      "en": "English"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "questionStatus": {
+      "draft": "Draft",
+      "approved": "Approved"
+    },
+    "questionSource": {
+      "manual": "Manual",
+      "import": "Import",
+      "ai": "AI"
+    },
+    "examState": {
+      "upcoming": "Upcoming",
+      "open": "In progress",
+      "closed": "Closed"
+    },
+    "attemptStatus": {
+      "notStarted": "Not started",
+      "inProgress": "Taking",
+      "finished": "Finished"
+    }
   },
   "auth": {
     "loginTitle": "Sign in",
@@ -208,6 +236,8 @@
     "failed": "Not passed",
     "sectionsTitle": "By section",
     "sectionFailed": "below minimum",
-    "backToList": "Back to my exams"
+    "backToList": "Back to my exams",
+    "questions": "Questions",
+    "finishShort": "Finish"
   }
 }

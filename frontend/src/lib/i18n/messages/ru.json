@@ -26,16 +26,44 @@
     "prev": "Назад",
     "next": "Далее",
     "notFound": "Страница не найдена",
-    "goHome": "На главную"
+    "goHome": "На главную",
+    "close": "Закрыть"
   },
   "enums": {
-    "questionType": { "single": "Один ответ", "multiple": "Несколько ответов", "situational": "Ситуационная задача" },
-    "language": { "kz": "Казахский", "ru": "Русский", "en": "Английский" },
-    "difficulty": { "easy": "Лёгкий", "medium": "Средний", "hard": "Сложный" },
-    "questionStatus": { "draft": "Черновик", "approved": "Одобрен" },
-    "questionSource": { "manual": "Вручную", "import": "Импорт", "ai": "ИИ" },
-    "examState": { "upcoming": "Скоро", "open": "Идёт", "closed": "Завершён" },
-    "attemptStatus": { "notStarted": "Не начинал", "inProgress": "Сдаёт", "finished": "Завершил" }
+    "questionType": {
+      "single": "Один ответ",
+      "multiple": "Несколько ответов",
+      "situational": "Ситуационная задача"
+    },
+    "language": {
+      "kz": "Казахский",
+      "ru": "Русский",
+      "en": "Английский"
+    },
+    "difficulty": {
+      "easy": "Лёгкий",
+      "medium": "Средний",
+      "hard": "Сложный"
+    },
+    "questionStatus": {
+      "draft": "Черновик",
+      "approved": "Одобрен"
+    },
+    "questionSource": {
+      "manual": "Вручную",
+      "import": "Импорт",
+      "ai": "ИИ"
+    },
+    "examState": {
+      "upcoming": "Скоро",
+      "open": "Идёт",
+      "closed": "Завершён"
+    },
+    "attemptStatus": {
+      "notStarted": "Не начинал",
+      "inProgress": "Сдаёт",
+      "finished": "Завершил"
+    }
   },
   "auth": {
     "loginTitle": "Вход",
@@ -208,6 +236,8 @@
     "failed": "Экзамен не сдан",
     "sectionsTitle": "По разделам",
     "sectionFailed": "ниже минимума",
-    "backToList": "К списку экзаменов"
+    "backToList": "К списку экзаменов",
+    "questions": "Вопросы",
+    "finishShort": "Завершить"
   }
 }

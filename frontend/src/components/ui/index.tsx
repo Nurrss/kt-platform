@@ -86,7 +86,8 @@ export function ConfirmButton({
 }
 
 const fieldClass =
-  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
+  // text-base на телефоне: при шрифте меньше 16px iPhone приближает страницу при фокусе на поле.
+  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 sm:text-sm";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cx(fieldClass, props.className)} />;
@@ -172,7 +173,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold">{title}</h1>
+        <h1 className="text-xl font-semibold sm:text-2xl">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="no-print flex flex-wrap gap-2">{actions}</div>}
@@ -186,9 +187,9 @@ export function EmptyState({ children }: { children: ReactNode }) {
 
 export function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <Card className="p-4">
-      <div className="text-xs text-muted">{label}</div>
-      <div className="mt-1 text-2xl font-semibold">{value}</div>
+    <Card className="p-3 sm:p-4">
+      <div className="truncate text-xs text-muted">{label}</div>
+      <div className="mt-1 text-xl font-semibold sm:text-2xl">{value}</div>
     </Card>
   );
 }

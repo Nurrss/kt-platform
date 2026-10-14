@@ -53,7 +53,7 @@ function TestRow({ test }: { test: Schemas["TestSummaryDto"] }) {
   return (
     <Card className="p-4">
       <div className="flex flex-wrap items-center gap-4">
-        <div className="min-w-60 flex-1">
+        <div className="min-w-0 flex-1 basis-full sm:basis-60">
           <Link href={href(`/teacher/tests/${test.id}`)} className="font-semibold hover:text-primary">
             {test.title}
           </Link>
@@ -62,10 +62,12 @@ function TestRow({ test }: { test: Schemas["TestSummaryDto"] }) {
             {formatDate(test.createdAt, false)}
           </div>
         </div>
-        <Metric label={t("tests.questions")} value={test.questionCount} />
-        <Metric label={t("tests.maxScore")} value={test.maxScore} />
-        <Metric label={t("tests.duration")} value={`${test.durationMinutes} ${t("common.minutes")}`} />
-        <Metric label={t("tests.passingScore")} value={test.passingScore} />
+        <div className="grid w-full grid-cols-4 gap-2 sm:flex sm:w-auto sm:gap-4">
+          <Metric label={t("tests.questions")} value={test.questionCount} />
+          <Metric label={t("tests.maxScore")} value={test.maxScore} />
+          <Metric label={t("tests.duration")} value={`${test.durationMinutes} ${t("common.minutes")}`} />
+          <Metric label={t("tests.passingScore")} value={test.passingScore} />
+        </div>
         <div className="flex gap-2">
           <Link href={href(`/teacher/exams/new?testId=${test.id}`)}>
             <Button variant="secondary">{t("tests.assign")}</Button>

@@ -67,8 +67,8 @@ export default function QuestionsPage() {
         }
       />
 
-      <Card className="mb-4 grid gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
-        <Input placeholder={t("common.search")} value={filters.search} onChange={setFilter("search")} className="lg:col-span-1" />
+      <Card className="mb-4 grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
+        <Input placeholder={t("common.search")} value={filters.search} onChange={setFilter("search")} className="col-span-2 sm:col-span-3 lg:col-span-1" />
         <Select value={filters.subjectId} onChange={setFilter("subjectId")} aria-label={t("questions.subject")}>
           <option value="">{t("questions.subject")}: {t("common.all")}</option>
           {subjects.data?.map((s) => (

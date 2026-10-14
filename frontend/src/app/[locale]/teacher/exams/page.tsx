@@ -53,8 +53,8 @@ function ExamRow({ exam }: { exam: Schemas["ExamDto"] }) {
   return (
     <Card className="p-4">
       <div className="flex flex-wrap items-center gap-4">
-        <div className="min-w-64 flex-1">
-          <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1 basis-full sm:basis-64">
+          <div className="flex flex-wrap items-center gap-2">
             <Link href={href(`/teacher/exams/${exam.id}`)} className="font-semibold hover:text-primary">
               {exam.title}
             </Link>

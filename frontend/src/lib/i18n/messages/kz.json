@@ -26,16 +26,44 @@
     "prev": "Артқа",
     "next": "Келесі",
     "notFound": "Бет табылмады",
-    "goHome": "Басты бетке"
+    "goHome": "Басты бетке",
+    "close": "Жабу"
   },
   "enums": {
-    "questionType": { "single": "Бір жауап", "multiple": "Бірнеше жауап", "situational": "Жағдаяттық есеп" },
-    "language": { "kz": "Қазақ тілі", "ru": "Орыс тілі", "en": "Ағылшын тілі" },
-    "difficulty": { "easy": "Жеңіл", "medium": "Орташа", "hard": "Күрделі" },
-    "questionStatus": { "draft": "Жоба", "approved": "Мақұлданған" },
-    "questionSource": { "manual": "Қолмен", "import": "Импорт", "ai": "ЖИ" },
-    "examState": { "upcoming": "Жақында", "open": "Жүріп жатыр", "closed": "Аяқталды" },
-    "attemptStatus": { "notStarted": "Бастамаған", "inProgress": "Тапсыруда", "finished": "Аяқтады" }
+    "questionType": {
+      "single": "Бір жауап",
+      "multiple": "Бірнеше жауап",
+      "situational": "Жағдаяттық есеп"
+    },
+    "language": {
+      "kz": "Қазақ тілі",
+      "ru": "Орыс тілі",
+      "en": "Ағылшын тілі"
+    },
+    "difficulty": {
+      "easy": "Жеңіл",
+      "medium": "Орташа",
+      "hard": "Күрделі"
+    },
+    "questionStatus": {
+      "draft": "Жоба",
+      "approved": "Мақұлданған"
+    },
+    "questionSource": {
+      "manual": "Қолмен",
+      "import": "Импорт",
+      "ai": "ЖИ"
+    },
+    "examState": {
+      "upcoming": "Жақында",
+      "open": "Жүріп жатыр",
+      "closed": "Аяқталды"
+    },
+    "attemptStatus": {
+      "notStarted": "Бастамаған",
+      "inProgress": "Тапсыруда",
+      "finished": "Аяқтады"
+    }
   },
   "auth": {
     "loginTitle": "Кіру",
@@ -208,6 +236,8 @@
     "failed": "Емтихан тапсырылмады",
     "sectionsTitle": "Бөлімдер бойынша",
     "sectionFailed": "минимумнан төмен",
-    "backToList": "Емтихандар тізіміне"
+    "backToList": "Емтихандар тізіміне",
+    "questions": "Сұрақтар",
+    "finishShort": "Аяқтау"
   }
 }
