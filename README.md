@@ -9,6 +9,7 @@
 backend/     .NET 10 — модульный монолит (Domain / Application / Infrastructure / Api)
 frontend/    Next.js 16 + TypeScript + Tailwind, интерфейс kz / ru / en
 scripts/     демо-данные и сквозная проверка API
+deploy/      Caddyfile и резервное копирование (инструкция — DEPLOY.md)
 templates/   форматы тестов (ent-shortened.json — ЕНТ сокр.: 60 заданий, 70 баллов, 120 мин)
 ```
 

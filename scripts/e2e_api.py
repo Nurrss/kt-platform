@@ -1,9 +1,13 @@
 """Сквозная проверка API: учитель → вопросы → тест по шаблону ЕНТ → группа → экзамен →
 студенты сдают → результаты → безопасность. Запуск: python3 scripts/e2e_api.py (API на :5231)."""
-import json, random, subprocess, urllib.request, urllib.error
+import json, os, random, ssl, subprocess, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
-U = "http://localhost:5231"
+# По умолчанию — локальный API. Для проверки продакшен-сборки:
+#   KT_URL=https://localhost:8443 KT_INSECURE=1 KT_DB_CONTAINER=ktprod-db-1 python3 scripts/e2e_api.py
+U = os.environ.get("KT_URL", "http://localhost:5231")
+DB_CONTAINER = os.environ.get("KT_DB_CONTAINER", "kt-postgres")
+SSL = ssl._create_unverified_context() if os.environ.get("KT_INSECURE") else None
 ok_count = 0
 
 def call(method, path, body=None, token=None):
@@ -11,7 +15,7 @@ def call(method, path, body=None, token=None):
     req.add_header("Content-Type", "application/json")
     if token: req.add_header("Authorization", "Bearer " + token)
     try:
-        with urllib.request.urlopen(req) as r:
+        with urllib.request.urlopen(req, context=SSL) as r:
             raw = r.read(); return r.status, json.loads(raw) if raw else None
     except urllib.error.HTTPError as e:
         raw = e.read(); return e.code, json.loads(raw) if raw else None
@@ -125,7 +129,7 @@ check(res2["score"] == 52 and not res2["passed"], f"52 балла (≥25), но 
 print("7. Студент 3: начал и пропал → время вышло")
 v3 = must(*call("POST", f"/api/my/exams/{exam['id']}/start", token=S3))
 answer(S3, v3["id"], v3["sections"][1]["questions"][0])
-subprocess.run(["docker", "exec", "kt-postgres", "psql", "-U", "kt", "-d", "kt_platform", "-qc",
+subprocess.run(["docker", "exec", DB_CONTAINER, "psql", "-U", "kt", "-d", "kt_platform", "-qc",
     f"update attempts set deadline = now() - interval '1 hour' where id = '{v3['id']}'"], check=True)
 st, e = call("PUT", f"/api/my/attempts/{v3['id']}/answers", {"questionId": v3["sections"][1]["questions"][1]["id"], "optionIds": []}, S3)
 check(st == 400 and "Время вышло" in e["title"], "ответ после дедлайна → 400 «Время вышло», попытка закрыта")

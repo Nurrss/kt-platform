@@ -28,6 +28,9 @@ builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 var jwt = builder.Configuration.GetSection(JwtOptions.Section).Get<JwtOptions>()
     ?? throw new InvalidOperationException("Не задана секция Jwt в настройках.");
+// Короткий ключ HMAC-SHA256 небезопасен — лучше не запуститься, чем работать со слабым ключом.
+if (string.IsNullOrEmpty(jwt.Key) || jwt.Key.Length < 32)
+    throw new InvalidOperationException("Jwt:Key должен быть не короче 32 символов (в продакшене — переменная Jwt__Key).");
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.Section));
 builder.Services.AddSingleton<JwtTokenService>();
 

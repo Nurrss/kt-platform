@@ -130,7 +130,7 @@ public static class AuthEndpoints
         http.Response.Cookies.Append(CookieName, token, new CookieOptions
         {
             HttpOnly = true,
-            Secure = http.Request.IsHttps,
+            Secure = options.SecureCookie || http.Request.IsHttps,
             // Strict: браузер не отправит cookie с чужого сайта — защита от CSRF.
             SameSite = SameSiteMode.Strict,
             Expires = DateTimeOffset.UtcNow.AddMinutes(options.ExpiresMinutes),

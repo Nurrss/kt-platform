@@ -9,4 +9,10 @@ public class JwtOptions
     public string Audience { get; set; } = "kt-platform";
     public string Key { get; set; } = null!; // секретный ключ, минимум 32 символа
     public int ExpiresMinutes { get; set; } = 480;
+
+    /// <summary>
+    /// Отправлять cookie только по HTTPS. В продакшене true: API стоит за Caddy,
+    /// который принимает HTTPS, а в API запрос приходит уже по HTTP.
+    /// </summary>
+    public bool SecureCookie { get; set; }
 }
