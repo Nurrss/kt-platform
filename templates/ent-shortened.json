@@ -1,0 +1,30 @@
+{
+  "id": "ent-shortened",
+  "name": {
+    "kz": "ҰБТ — қысқартылған оқу мерзімі (колледж түлектері)",
+    "ru": "ЕНТ — сокращённые сроки обучения (выпускники колледжей)",
+    "en": "UNT — shortened programs (college graduates)"
+  },
+  "source": "https://testcenter.kz/?page_id=16204&lang=ru",
+  "durationMinutes": 120,
+  "maxScore": 70,
+  "passingScore": { "default": 25, "pedagogical": 35, "perSectionMin": 5 },
+  "sections": [
+    {
+      "key": "general-professional",
+      "name": { "kz": "Жалпы кәсіптік пән", "ru": "Общепрофессиональная дисциплина", "en": "General professional subject" },
+      "blocks": [
+        { "type": "single", "count": 20, "options": 4, "points": 1 }
+      ]
+    },
+    {
+      "key": "special",
+      "name": { "kz": "Арнайы пән", "ru": "Специальная дисциплина", "en": "Special subject" },
+      "blocks": [
+        { "type": "single", "count": 20, "options": 4, "points": 1 },
+        { "type": "multiple", "count": 10, "options": 6, "points": 2, "note": "частичные баллы: уточнить правило НЦТ" },
+        { "type": "situational", "count": 10, "options": 4, "points": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Локальная инфраструктура для разработки.
+# Запуск: docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    container_name: kt-postgres
+    environment:
+      POSTGRES_USER: kt
+      POSTGRES_PASSWORD: kt_dev_password
+      POSTGRES_DB: kt_platform
+    ports:
+      - "5433:5432" # 5433 снаружи, т.к. 5432 занят локальным PostgreSQL
+    volumes:
+      - kt-pgdata:/var/lib/postgresql/data
+
+volumes:
+  kt-pgdata:

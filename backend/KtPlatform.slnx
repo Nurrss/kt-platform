@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KtPlatform.Api/KtPlatform.Api.csproj" />
+    <Project Path="src/KtPlatform.Application/KtPlatform.Application.csproj" />
+    <Project Path="src/KtPlatform.Domain/KtPlatform.Domain.csproj" />
+    <Project Path="src/KtPlatform.Infrastructure/KtPlatform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KtPlatform.Domain.Tests/KtPlatform.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
