@@ -1,7 +1,10 @@
 using KtPlatform.Application.Common;
+using KtPlatform.Domain.Exams;
+using KtPlatform.Domain.Groups;
 using KtPlatform.Domain.Organizations;
 using KtPlatform.Domain.Questions;
 using KtPlatform.Domain.Subjects;
+using KtPlatform.Domain.Testing;
 using KtPlatform.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -18,6 +21,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
     public DbSet<Organization> Organizations => Set<Organization>();
     public DbSet<Subject> Subjects => Set<Subject>();
     public DbSet<Question> Questions => Set<Question>();
+    public DbSet<Group> Groups => Set<Group>();
+    public DbSet<Test> Tests => Set<Test>();
+    public DbSet<ExamSession> ExamSessions => Set<ExamSession>();
+    public DbSet<Attempt> Attempts => Set<Attempt>();
 
     // EF Core подставляет значение этого свойства в каждый запрос (см. фильтры ниже).
     private Guid? CurrentOrganizationId => currentUser.OrganizationId;
@@ -34,6 +41,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
         // Даже если в сервисе забыть фильтр, чужие данные не утекут.
         builder.Entity<Subject>().HasQueryFilter(s => s.OrganizationId == CurrentOrganizationId);
         builder.Entity<Question>().HasQueryFilter(q => q.OrganizationId == CurrentOrganizationId);
+        builder.Entity<Group>().HasQueryFilter(g => g.OrganizationId == CurrentOrganizationId);
+        builder.Entity<Test>().HasQueryFilter(t => t.OrganizationId == CurrentOrganizationId);
+        builder.Entity<ExamSession>().HasQueryFilter(e => e.OrganizationId == CurrentOrganizationId);
+        builder.Entity<Attempt>().HasQueryFilter(a => a.OrganizationId == CurrentOrganizationId);
 
         builder.Entity<AppUser>(e =>
         {
@@ -41,6 +52,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
             e.HasOne<Organization>()
                 .WithMany()
                 .HasForeignKey(u => u.OrganizationId)
+                .OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<Group>()
+                .WithMany()
+                .HasForeignKey(u => u.GroupId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }

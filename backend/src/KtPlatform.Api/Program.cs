@@ -3,8 +3,12 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using KtPlatform.Api.Auth;
 using KtPlatform.Api.Common;
+using KtPlatform.Api.Exams;
+using KtPlatform.Api.Groups;
 using KtPlatform.Api.Questions;
+using KtPlatform.Api.Students;
 using KtPlatform.Api.Subjects;
+using KtPlatform.Api.Testing;
 using KtPlatform.Application;
 using KtPlatform.Application.Common;
 using KtPlatform.Infrastructure;
@@ -80,6 +84,10 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" })).WithTags("System"
 app.MapAuthEndpoints();
 app.MapSubjectEndpoints();
 app.MapQuestionEndpoints();
+app.MapGroupEndpoints();
+app.MapTestEndpoints();
+app.MapExamEndpoints();
+app.MapStudentEndpoints();
 
 await DbSeeder.SeedAsync(app.Services);
 

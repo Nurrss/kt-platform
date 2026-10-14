@@ -25,6 +25,24 @@ dotnet run --project src/KtPlatform.Api    # API на http://localhost:5231
 - Миграции применяются автоматически при старте.
 - Админ (dev): `admin@kt.local` / `Admin12345`
 
+## API (кратко)
+
+| Кто | Эндпоинты |
+|---|---|
+| Все | `POST /api/auth/login` (email учителя или логин студента), `GET /api/auth/me` |
+| Учитель | `POST /api/auth/register-teacher` |
+| Учитель | `/api/subjects`, `/api/questions` (+ `/import`, `/{id}/approve`) |
+| Учитель | `/api/groups` (+ `/{id}/students`, `/{id}/students/{sid}/reset-password`) |
+| Учитель | `/api/test-templates`, `/api/tests` (+ `/from-template`) |
+| Учитель | `/api/exams` (+ `/{id}/results`) |
+| Студент | `/api/my/exams`, `/api/my/exams/{id}/start`, `/api/my/attempts/{id}` (+ `/answers`, `/finish`) |
+
+Ключевые правила:
+- данные колледжей изолированы глобальным фильтром EF Core по `OrganizationId`;
+- экзамен хранит снимок теста — правки банка не влияют на назначенный экзамен;
+- таймер на сервере (`Attempt.Deadline`), правильные ответы не отправляются студенту;
+- подсчёт баллов — `Domain/Exams/ExamScoring.cs` (покрыт тестами).
+
 ## Полезные команды
 
 ```bash

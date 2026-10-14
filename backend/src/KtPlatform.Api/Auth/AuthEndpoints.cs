@@ -8,9 +8,10 @@ using Microsoft.AspNetCore.Identity;
 namespace KtPlatform.Api.Auth;
 
 public record RegisterTeacherRequest(string FullName, string Email, string Password, string OrganizationName);
-public record LoginRequest(string Email, string Password);
+/// <summary>Login — email (учитель) или логин вида st123456 (студент).</summary>
+public record LoginRequest(string Login, string Password);
 public record AuthResponse(string AccessToken, UserResponse User);
-public record UserResponse(Guid Id, string FullName, string Email, Guid? OrganizationId, IList<string> Roles);
+public record UserResponse(Guid Id, string FullName, string Login, string? Email, Guid? OrganizationId, Guid? GroupId, IList<string> Roles);
 
 /// <summary>Эндпоинты входа и регистрации: /api/auth/...</summary>
 public static class AuthEndpoints
@@ -39,6 +40,10 @@ public static class AuthEndpoints
             {
                 ["request"] = ["ФИО и название организации обязательны."],
             });
+
+        // Email у учителей должен быть уникальным (у студентов email нет — см. настройки Identity).
+        if (await userManager.FindByEmailAsync(request.Email) is not null)
+            return Results.Conflict(new { title = "Пользователь с таким email уже существует." });
 
         // Организация и пользователь создаются в одной транзакции: либо оба, либо никто.
         await using var transaction = await db.Database.BeginTransactionAsync();
@@ -73,9 +78,10 @@ public static class AuthEndpoints
         UserManager<AppUser> userManager,
         JwtTokenService tokens)
     {
-        var user = await userManager.FindByEmailAsync(request.Email);
+        var login = request.Login?.Trim() ?? "";
+        var user = await userManager.FindByNameAsync(login) ?? await userManager.FindByEmailAsync(login);
 
-        // Одинаковый ответ для «нет пользователя» и «неверный пароль» — чтобы нельзя было угадывать email.
+        // Одинаковый ответ для «нет пользователя» и «неверный пароль» — чтобы нельзя было угадывать логины.
         if (user is null || !await userManager.CheckPasswordAsync(user, request.Password))
             return Results.Unauthorized();
 
@@ -94,5 +100,5 @@ public static class AuthEndpoints
     }
 
     private static UserResponse ToResponse(AppUser user, IList<string> roles) =>
-        new(user.Id, user.FullName, user.Email!, user.OrganizationId, roles);
+        new(user.Id, user.FullName, user.UserName!, user.Email, user.OrganizationId, user.GroupId, roles);
 }

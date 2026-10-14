@@ -22,9 +22,10 @@ public class JwtTokenService(IOptions<JwtOptions> options)
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new(JwtRegisteredClaimNames.Email, user.Email!),
             new(JwtRegisteredClaimNames.Name, user.FullName),
         };
+        if (user.Email is not null)
+            claims.Add(new Claim(JwtRegisteredClaimNames.Email, user.Email));
         if (user.OrganizationId is { } orgId)
             claims.Add(new Claim(OrganizationClaim, orgId.ToString()));
         claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));

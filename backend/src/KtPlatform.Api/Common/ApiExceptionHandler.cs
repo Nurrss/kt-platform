@@ -2,6 +2,8 @@ using KtPlatform.Application.Common;
 using KtPlatform.Domain.Common;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace KtPlatform.Api.Common;
 
@@ -25,6 +27,9 @@ public class ApiExceptionHandler(IProblemDetailsService problemDetails) : IExcep
             ForbiddenException ex => Problem(StatusCodes.Status403Forbidden, ex.Message),
             ConflictException ex => Problem(StatusCodes.Status409Conflict, ex.Message),
             BadHttpRequestException => Problem(StatusCodes.Status400BadRequest, "Некорректный запрос."),
+            // Нарушение уникального индекса (например, два одновременных «Начать экзамен»).
+            DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } =>
+                Problem(StatusCodes.Status409Conflict, "Запись уже существует. Обновите страницу и повторите."),
             _ => null, // неизвестная ошибка → стандартный 500
         };
         if (problem is null)

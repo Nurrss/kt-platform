@@ -12,4 +12,7 @@ public class AppUser : IdentityUser<Guid>
 
     /// <summary>К какому колледжу относится пользователь (null — только у админа платформы).</summary>
     public Guid? OrganizationId { get; set; }
+
+    /// <summary>Группа студента (у учителей и админов — null).</summary>
+    public Guid? GroupId { get; set; }
 }

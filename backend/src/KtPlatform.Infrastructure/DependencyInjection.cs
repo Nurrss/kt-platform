@@ -30,10 +30,14 @@ public static class DependencyInjection
             {
                 o.Password.RequiredLength = 8;
                 o.Password.RequireNonAlphanumeric = false;
-                o.User.RequireUniqueEmail = true;
+                // У студентов нет email (вход по логину), поэтому уникальность email
+                // проверяем сами при регистрации учителя.
+                o.User.RequireUniqueEmail = false;
             })
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<AppDbContext>();
+
+        services.AddScoped<IIdentityService, IdentityService>();
 
         return services;
     }

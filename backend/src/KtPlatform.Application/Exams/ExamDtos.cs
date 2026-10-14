@@ -1,0 +1,43 @@
+using KtPlatform.Domain.Exams;
+
+namespace KtPlatform.Application.Exams;
+
+/// <summary>Состояние экзамена относительно текущего времени.</summary>
+public enum ExamState
+{
+    Upcoming,
+    Open,
+    Closed,
+}
+
+public record CreateExamRequest(Guid TestId, Guid GroupId, DateTimeOffset StartsAt, DateTimeOffset EndsAt);
+
+public record ExamDto(
+    Guid Id,
+    string Title,
+    Guid TestId,
+    Guid GroupId,
+    string GroupName,
+    DateTimeOffset StartsAt,
+    DateTimeOffset EndsAt,
+    int DurationMinutes,
+    int QuestionCount,
+    int MaxScore,
+    int PassingScore,
+    ExamState State);
+
+/// <summary>Строка результатов: один студент группы.</summary>
+public record ExamResultRowDto(
+    Guid StudentId,
+    string FullName,
+    string Login,
+    AttemptStatus? AttemptStatus, // null — не начинал
+    DateTimeOffset? StartedAt,
+    DateTimeOffset? FinishedAt,
+    int? Score,
+    bool? Passed,
+    List<SectionScore>? Sections);
+
+public record ExamResultsSummaryDto(int Students, int Started, int Finished, int Passed, double? AverageScore);
+
+public record ExamResultsDto(ExamDto Exam, ExamResultsSummaryDto Summary, List<ExamResultRowDto> Rows);
