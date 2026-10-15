@@ -83,7 +83,9 @@
     "registerButton": "Create account",
     "haveAccount": "Already have an account?",
     "loginLink": "Sign in",
-    "blocked": "This account is blocked. Contact the administrator."
+    "blocked": "This account is blocked. Contact the administrator.",
+    "tooManyAttempts": "Too many failed attempts. Wait 5 minutes and try again.",
+    "sessionExpired": "Your session has expired. Sign in again — saved answers are kept."
   },
   "nav": {
     "subjects": "Subjects",

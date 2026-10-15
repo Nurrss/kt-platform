@@ -91,19 +91,37 @@ public static class AuthEndpoints
         HttpContext http,
         UserManager<AppUser> userManager,
         JwtTokenService tokens,
-        IOptions<JwtOptions> jwtOptions)
+        IOptions<JwtOptions> jwtOptions,
+        TimeProvider clock)
     {
         var login = request.Login?.Trim() ?? "";
         var user = await userManager.FindByNameAsync(login) ?? await userManager.FindByEmailAsync(login);
-
-        // Одинаковый ответ для «нет пользователя» и «неверный пароль» — чтобы нельзя было угадывать логины.
-        if (user is null || !await userManager.CheckPasswordAsync(user, request.Password))
+        if (user is null)
             return TypedResults.Unauthorized();
 
+        var blocked = UserStatus.IsBlocked(user, clock.GetUtcNow());
+
+        // Защита от подбора пароля: после 5 неверных паролей подряд — пауза 5 минут
+        // (настройки Lockout в Identity). Проверяем ДО пароля, иначе перебор продолжится.
+        if (!blocked && await userManager.IsLockedOutAsync(user))
+            return TypedResults.Problem(statusCode: StatusCodes.Status429TooManyRequests,
+                title: "Слишком много неверных попыток. Попробуйте через несколько минут.");
+
+        if (!await userManager.CheckPasswordAsync(user, request.Password))
+        {
+            // Для заблокированного админом счётчик не трогаем: Identity перезаписал бы
+            // «вечную» блокировку на 5 минут — фактически разблокировал бы пользователя.
+            if (!blocked)
+                await userManager.AccessFailedAsync(user);
+            // Одинаковый ответ для «нет пользователя» и «неверный пароль» — чтобы нельзя было угадывать логины.
+            return TypedResults.Unauthorized();
+        }
+
         // Блокировку сообщаем только после верного пароля — чтобы по ней нельзя было проверять логины.
-        if (await userManager.IsLockedOutAsync(user))
+        if (blocked)
             return TypedResults.Problem(statusCode: StatusCodes.Status403Forbidden, title: "Аккаунт заблокирован.");
 
+        await userManager.ResetAccessFailedCountAsync(user);
         return TypedResults.Ok(await SignInAsync(http, user, userManager, tokens, jwtOptions.Value));
     }
 
@@ -131,17 +149,25 @@ public static class AuthEndpoints
         var roles = await userManager.GetRolesAsync(user);
         var token = tokens.CreateToken(user, roles);
 
+        AppendAuthCookie(http, token, options);
+
+        return new AuthResponse(token, ToResponse(user, roles));
+    }
+
+    /// <summary>
+    /// Кладёт токен в httpOnly-cookie.
+    /// SameSite=Lax: cookie отправляется при переходе по ссылке с другого сайта (WhatsApp, Telegram, почта),
+    /// но НЕ отправляется с чужих сайтов в POST/PUT/DELETE — этого достаточно для защиты от CSRF,
+    /// потому что все изменения в API идут только этими методами.
+    /// </summary>
+    public static void AppendAuthCookie(HttpContext http, string token, JwtOptions options) =>
         http.Response.Cookies.Append(CookieName, token, new CookieOptions
         {
             HttpOnly = true,
             Secure = options.SecureCookie || http.Request.IsHttps,
-            // Strict: браузер не отправит cookie с чужого сайта — защита от CSRF.
-            SameSite = SameSiteMode.Strict,
+            SameSite = SameSiteMode.Lax,
             Expires = DateTimeOffset.UtcNow.AddMinutes(options.ExpiresMinutes),
         });
-
-        return new AuthResponse(token, ToResponse(user, roles));
-    }
 
     private static UserResponse ToResponse(AppUser user, IList<string> roles) =>
         new(user.Id, user.FullName, user.UserName!, user.Email, user.OrganizationId, user.GroupId, roles);

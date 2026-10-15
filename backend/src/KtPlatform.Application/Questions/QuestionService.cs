@@ -33,6 +33,7 @@ public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
         var total = await query.CountAsync(ct);
         var items = await query
             .OrderByDescending(q => q.CreatedAt)
+            .ThenBy(q => q.Id) // второй ключ: при одинаковой дате порядок страниц стабилен
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(ct); // ← здесь SQL уходит в базу

@@ -8,6 +8,7 @@ using KtPlatform.Infrastructure.Identity;
 using KtPlatform.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace KtPlatform.Infrastructure.Admin;
 
@@ -15,18 +16,22 @@ namespace KtPlatform.Infrastructure.Admin;
 /// Запросы админ-панели. ВАЖНО: здесь сознательно используется IgnoreQueryFilters() —
 /// админ платформы видит все колледжи. Доступ к этому сервису есть только у роли Admin.
 /// </summary>
-public class AdminService(AppDbContext db, UserManager<AppUser> userManager, ICurrentUser currentUser, TimeProvider clock)
+public class AdminService(
+    AppDbContext db, UserManager<AppUser> userManager, ICurrentUser currentUser, TimeProvider clock, IMemoryCache cache)
     : IAdminService
 {
     public async Task<AdminStatsDto> GetStatsAsync(CancellationToken ct)
     {
         var weekAgo = clock.GetUtcNow().AddDays(-7);
-        var roles = await UserRolesAsync(ct);
+        var byRole = await UsersByRoleQuery(organizationId: null)
+            .GroupBy(x => x.Role)
+            .Select(g => new { Role = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.Role, x => x.Count, ct);
 
         return new AdminStatsDto(
             Organizations: await db.Organizations.CountAsync(ct),
-            Teachers: roles.Count(r => r.Value == Roles.Teacher),
-            Students: roles.Count(r => r.Value == Roles.Student),
+            Teachers: byRole.GetValueOrDefault(Roles.Teacher),
+            Students: byRole.GetValueOrDefault(Roles.Student),
             Questions: await db.Questions.IgnoreQueryFilters().CountAsync(ct),
             ApprovedQuestions: await db.Questions.IgnoreQueryFilters().CountAsync(q => q.Status == QuestionStatus.Approved, ct),
             Tests: await db.Tests.IgnoreQueryFilters().CountAsync(ct),
@@ -45,8 +50,8 @@ public class AdminService(AppDbContext db, UserManager<AppUser> userManager, ICu
             var s = search.Trim().ToLower();
             query = query.Where(o => o.Name.ToLower().Contains(s));
         }
-        var organizations = await query.OrderByDescending(o => o.CreatedAt).ToListAsync(ct);
-        var counts = await CountsByOrganizationAsync(ct);
+        var organizations = await query.OrderByDescending(o => o.CreatedAt).ThenBy(o => o.Id).ToListAsync(ct);
+        var counts = await CountsByOrganizationAsync(organizationId: null, ct);
 
         return organizations.Select(o => ToDto(o.Id, o.Name, o.CreatedAt, counts)).ToList();
     }
@@ -55,7 +60,7 @@ public class AdminService(AppDbContext db, UserManager<AppUser> userManager, ICu
     {
         var org = await db.Organizations.FirstOrDefaultAsync(o => o.Id == id, ct)
             ?? throw new NotFoundException("Колледж не найден.");
-        var counts = await CountsByOrganizationAsync(ct);
+        var counts = await CountsByOrganizationAsync(id, ct);
 
         var teachers = (await ListUsersAsync(new AdminUserFilter(null, Roles.Teacher, id, 1, 500), ct)).Items.ToList();
 
@@ -113,7 +118,12 @@ public class AdminService(AppDbContext db, UserManager<AppUser> userManager, ICu
         }
 
         var total = await query.CountAsync(ct);
-        var users = await query.OrderByDescending(u => u.CreatedAt).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        // ThenBy(Id): у многих пользователей может быть одинаковая дата — без второго ключа
+        // порядок между страницами нестабилен (кто-то повторится, кто-то пропадёт).
+        var users = await query
+            .OrderByDescending(u => u.CreatedAt).ThenBy(u => u.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .ToListAsync(ct);
         return new PagedResult<AdminUserDto>(await ToDtosAsync(users, ct), total, page, pageSize);
     }
 
@@ -130,29 +140,50 @@ public class AdminService(AppDbContext db, UserManager<AppUser> userManager, ICu
         if (await userManager.IsInRoleAsync(user, Roles.Admin))
             throw new DomainException("Нельзя заблокировать администратора платформы.");
 
-        await userManager.SetLockoutEnabledAsync(user, true);
-        await userManager.SetLockoutEndDateAsync(user, blocked ? DateTimeOffset.MaxValue : null);
+        // Оба поля меняем в памяти и сохраняем ОДНИМ UpdateAsync — либо всё, либо ничего.
+        user.LockoutEnabled = true;
+        user.LockoutEnd = blocked ? UserStatus.BlockedUntil(clock.GetUtcNow()) : null;
+        if (!blocked)
+            user.AccessFailedCount = 0;
+        var result = await userManager.UpdateAsync(user);
+        if (!result.Succeeded)
+            throw new DomainException(string.Join(" ", result.Errors.Select(e => e.Description)));
+
+        // Сбрасываем кэш «пользователь активен», чтобы блокировка подействовала сразу.
+        cache.Remove(UserStatus.CacheKey(user.Id));
         return (await ToDtosAsync([user], ct))[0];
     }
 
-    /// <summary>Роль каждого пользователя (если ролей несколько — берём первую).</summary>
-    private async Task<Dictionary<Guid, string>> UserRolesAsync(CancellationToken ct, IReadOnlyCollection<Guid>? onlyUsers = null)
-    {
-        var query = from ur in db.UserRoles
-                    join r in db.Roles on ur.RoleId equals r.Id
-                    select new { ur.UserId, r.Name };
-        if (onlyUsers is not null)
-            query = query.Where(x => onlyUsers.Contains(x.UserId));
+    /// <summary>Пользователи с их ролью (SQL: users JOIN user_roles JOIN roles).</summary>
+    private IQueryable<UserWithRole> UsersByRoleQuery(Guid? organizationId) =>
+        from u in db.Users
+        join ur in db.UserRoles on u.Id equals ur.UserId
+        join r in db.Roles on ur.RoleId equals r.Id
+        where organizationId == null || u.OrganizationId == organizationId
+        // Инициализация свойств (а не конструктор): только так EF Core может дальше делать GROUP BY в SQL.
+        select new UserWithRole { UserId = u.Id, OrganizationId = u.OrganizationId, Role = r.Name! };
 
-        var rows = await query.ToListAsync(ct);
-        return rows.GroupBy(x => x.UserId).ToDictionary(g => g.Key, g => g.First().Name!);
+    private class UserWithRole
+    {
+        public Guid UserId { get; init; }
+        public Guid? OrganizationId { get; init; }
+        public string Role { get; init; } = null!;
     }
 
     private async Task<List<AdminUserDto>> ToDtosAsync(List<AppUser> users, CancellationToken ct)
     {
         var ids = users.Select(u => u.Id).ToList();
-        var roles = await UserRolesAsync(ct, ids);
-        var orgNames = await db.Organizations.ToDictionaryAsync(o => o.Id, o => o.Name, ct);
+        var roles = (await (from ur in db.UserRoles
+                            join r in db.Roles on ur.RoleId equals r.Id
+                            where ids.Contains(ur.UserId)
+                            select new { ur.UserId, r.Name })
+                .ToListAsync(ct))
+            .GroupBy(x => x.UserId)
+            .ToDictionary(g => g.Key, g => g.First().Name!); // если ролей несколько — берём первую
+        var orgIds = users.Where(u => u.OrganizationId != null).Select(u => u.OrganizationId!.Value).Distinct().ToList();
+        var orgNames = await db.Organizations
+            .Where(o => orgIds.Contains(o.Id))
+            .ToDictionaryAsync(o => o.Id, o => o.Name, ct);
         var groupIds = users.Where(u => u.GroupId != null).Select(u => u.GroupId!.Value).Distinct().ToList();
         var groupNames = await db.Groups.IgnoreQueryFilters()
             .Where(g => groupIds.Contains(g.Id))
@@ -166,32 +197,38 @@ public class AdminService(AppDbContext db, UserManager<AppUser> userManager, ICu
             u.OrganizationId is { } o ? orgNames.GetValueOrDefault(o) : null,
             u.GroupId is { } g ? groupNames.GetValueOrDefault(g) : null,
             u.CreatedAt,
-            u.LockoutEnd is { } end && end > now)).ToList();
+            UserStatus.IsBlocked(u, now))).ToList();
     }
 
     private record OrgCounts(
         Dictionary<Guid, int> Teachers, Dictionary<Guid, int> Students, Dictionary<Guid, int> Questions,
         Dictionary<Guid, int> Exams, Dictionary<Guid, int> Attempts);
 
-    /// <summary>Счётчики по всем колледжам — по одному GROUP BY на таблицу.</summary>
-    private async Task<OrgCounts> CountsByOrganizationAsync(CancellationToken ct)
+    /// <summary>
+    /// Счётчики по колледжам — GROUP BY в базе, в память попадают только итоги.
+    /// organizationId: считать только для одного колледжа (страница колледжа).
+    /// </summary>
+    private async Task<OrgCounts> CountsByOrganizationAsync(Guid? organizationId, CancellationToken ct)
     {
-        var roles = await UserRolesAsync(ct);
-        var users = await db.Users.Where(u => u.OrganizationId != null)
-            .Select(u => new { u.Id, OrganizationId = u.OrganizationId!.Value })
+        var people = await UsersByRoleQuery(organizationId)
+            .Where(x => x.OrganizationId != null)
+            .GroupBy(x => new { OrganizationId = x.OrganizationId!.Value, x.Role })
+            .Select(g => new { g.Key.OrganizationId, g.Key.Role, Count = g.Count() })
             .ToListAsync(ct);
-        Dictionary<Guid, int> ByRole(string role) => users
-            .Where(u => roles.GetValueOrDefault(u.Id) == role)
-            .GroupBy(u => u.OrganizationId)
-            .ToDictionary(g => g.Key, g => g.Count());
+        Dictionary<Guid, int> ByRole(string role) =>
+            people.Where(x => x.Role == role).ToDictionary(x => x.OrganizationId, x => x.Count);
+
+        var questions = db.Questions.IgnoreQueryFilters().Where(q => organizationId == null || q.OrganizationId == organizationId);
+        var exams = db.ExamSessions.IgnoreQueryFilters().Where(e => organizationId == null || e.OrganizationId == organizationId);
+        var attempts = db.Attempts.IgnoreQueryFilters()
+            .Where(a => a.Status == AttemptStatus.Finished && (organizationId == null || a.OrganizationId == organizationId));
 
         return new OrgCounts(
             ByRole(Roles.Teacher),
             ByRole(Roles.Student),
-            await db.Questions.IgnoreQueryFilters().GroupBy(q => q.OrganizationId).ToDictionaryAsync(g => g.Key, g => g.Count(), ct),
-            await db.ExamSessions.IgnoreQueryFilters().GroupBy(e => e.OrganizationId).ToDictionaryAsync(g => g.Key, g => g.Count(), ct),
-            await db.Attempts.IgnoreQueryFilters().Where(a => a.Status == AttemptStatus.Finished)
-                .GroupBy(a => a.OrganizationId).ToDictionaryAsync(g => g.Key, g => g.Count(), ct));
+            await questions.GroupBy(q => q.OrganizationId).ToDictionaryAsync(g => g.Key, g => g.Count(), ct),
+            await exams.GroupBy(e => e.OrganizationId).ToDictionaryAsync(g => g.Key, g => g.Count(), ct),
+            await attempts.GroupBy(a => a.OrganizationId).ToDictionaryAsync(g => g.Key, g => g.Count(), ct));
     }
 
     private static AdminOrganizationDto ToDto(Guid id, string name, DateTimeOffset createdAt, OrgCounts c) => new(

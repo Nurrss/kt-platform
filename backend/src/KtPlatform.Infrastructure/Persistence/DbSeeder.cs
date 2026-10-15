@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace KtPlatform.Infrastructure.Persistence;
 
@@ -33,12 +34,27 @@ public static class DbSeeder
             return;
 
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
-        if (await userManager.FindByEmailAsync(adminEmail) is not null)
+        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(DbSeeder));
+
+        var existing = await userManager.FindByEmailAsync(adminEmail);
+        if (existing is not null)
+        {
+            // Аккаунт с этим email уже есть, но это не админ (например, зарегистрирован как учитель).
+            // Роль сами не меняем — сообщаем, чтобы было понятно, почему /admin недоступна.
+            if (!await userManager.IsInRoleAsync(existing, Roles.Admin))
+                logger.LogWarning("Seed: пользователь {Email} уже существует, но не является админом. Укажите другой ADMIN_EMAIL.", adminEmail);
             return;
+        }
 
         var admin = new AppUser { UserName = adminEmail, Email = adminEmail, FullName = "Platform Admin" };
         var result = await userManager.CreateAsync(admin, adminPassword);
-        if (result.Succeeded)
-            await userManager.AddToRoleAsync(admin, Roles.Admin);
+        if (!result.Succeeded)
+        {
+            logger.LogError("Seed: не удалось создать админа {Email}: {Errors}", adminEmail,
+                string.Join(" ", result.Errors.Select(e => e.Description)));
+            return;
+        }
+        await userManager.AddToRoleAsync(admin, Roles.Admin);
+        logger.LogInformation("Seed: создан админ платформы {Email}.", adminEmail);
     }
 }

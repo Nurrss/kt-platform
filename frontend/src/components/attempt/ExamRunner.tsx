@@ -1,11 +1,12 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Alert, Badge, Button, Card, ErrorAlert, Spinner, cx } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { isSingleChoice } from "@/lib/enums";
-import { useT } from "@/lib/i18n/provider";
+import { useHref, useT } from "@/lib/i18n/provider";
 import { Timer } from "./Timer";
 import { useAnswerSaver, type Answers } from "./useAnswerSaver";
 
@@ -28,6 +29,7 @@ export function ExamRunner({
   onFinished: () => void;
 }) {
   const t = useT();
+  const href = useHref();
   const [answers, setAnswers] = useState<Answers>(() => ({ ...view.answers }));
   const [current, setCurrent] = useState(0);
   const [confirming, setConfirming] = useState(false);
@@ -107,7 +109,14 @@ export function ExamRunner({
         </Button>
       </Card>
 
-      {saver.failed && (
+      {saver.sessionExpired ? (
+        <Alert>
+          {t("auth.sessionExpired")}{" "}
+          <Link href={href("/login")} className="font-semibold underline">
+            {t("auth.loginLink")}
+          </Link>
+        </Alert>
+      ) : saver.failed && (
         <Alert>
           {t("attempt.saveError")}{" "}
           <button className="font-semibold underline" onClick={saver.retry}>

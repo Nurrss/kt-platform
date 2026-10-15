@@ -35,6 +35,10 @@ public static class DependencyInjection
                 // У студентов нет email (вход по логину), поэтому уникальность email
                 // проверяем сами при регистрации учителя.
                 o.User.RequireUniqueEmail = false;
+                // Защита от подбора пароля: 5 неверных попыток подряд → пауза 5 минут.
+                o.Lockout.MaxFailedAccessAttempts = 5;
+                o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+                o.Lockout.AllowedForNewUsers = true;
             })
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<AppDbContext>();

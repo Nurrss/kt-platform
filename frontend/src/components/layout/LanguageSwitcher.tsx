@@ -13,7 +13,8 @@ export function LanguageSwitcher() {
   function change(next: Locale) {
     document.cookie = `${localeCookie}=${next}; path=/; max-age=31536000; samesite=lax`;
     const rest = pathname.split("/").slice(2).join("/");
-    router.push(`/${next}${rest ? `/${rest}` : ""}`);
+    // window.location.search — чтобы не потерять параметры вроде ?testId=...
+    router.push(`/${next}${rest ? `/${rest}` : ""}${window.location.search}`);
   }
 
   return (

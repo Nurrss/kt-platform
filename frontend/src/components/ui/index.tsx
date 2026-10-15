@@ -194,4 +194,35 @@ export function Stat({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
+/**
+ * Переключатель страниц. Показывается, если страниц больше одной ИЛИ мы не на первой странице
+ * (например, удалили последний элемент на последней странице — нужна кнопка «Назад»).
+ */
+export function Pager({
+  page,
+  total,
+  pageSize,
+  onChange,
+}: {
+  page: number;
+  total: number;
+  pageSize: number;
+  onChange: (page: number) => void;
+}) {
+  const t = useT();
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  if (totalPages <= 1 && page <= 1) return null;
+  return (
+    <div className="mt-6 flex items-center justify-center gap-3">
+      <Button variant="secondary" disabled={page <= 1} onClick={() => onChange(Math.min(page - 1, totalPages))}>
+        {t("common.prev")}
+      </Button>
+      <span className="text-sm text-muted">{t("common.of", { a: page, b: totalPages })}</span>
+      <Button variant="secondary" disabled={page >= totalPages} onClick={() => onChange(page + 1)}>
+        {t("common.next")}
+      </Button>
+    </div>
+  );
+}
+
 export { cx };

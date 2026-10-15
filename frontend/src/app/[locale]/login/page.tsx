@@ -3,11 +3,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AuthCard } from "@/components/layout/AuthCard";
 import { Alert, Button, ErrorAlert, Field, Input } from "@/components/ui";
 import { ApiError, api, unwrap } from "@/lib/api/client";
-import { homePath } from "@/lib/auth";
+import { homePath, useMe } from "@/lib/auth";
 import { useHref, useT } from "@/lib/i18n/provider";
 
 export default function LoginPage() {
@@ -15,7 +15,13 @@ export default function LoginPage() {
   const href = useHref();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { data: me } = useMe();
   const [login, setLogin] = useState("");
+
+  // Уже вошёл (например, открыл ссылку на /login) — сразу в свой кабинет.
+  useEffect(() => {
+    if (me) router.replace(href(homePath(me)));
+  }, [me, router, href]);
   const [password, setPassword] = useState("");
 
   const signIn = useMutation({
@@ -29,6 +35,7 @@ export default function LoginPage() {
 
   const wrongCredentials = signIn.error instanceof ApiError && signIn.error.status === 401;
   const blocked = signIn.error instanceof ApiError && signIn.error.status === 403;
+  const tooMany = signIn.error instanceof ApiError && signIn.error.status === 429;
 
   return (
     <AuthCard
@@ -65,6 +72,8 @@ export default function LoginPage() {
           <Alert>{t("auth.invalidCredentials")}</Alert>
         ) : blocked ? (
           <Alert>{t("auth.blocked")}</Alert>
+        ) : tooMany ? (
+          <Alert>{t("auth.tooManyAttempts")}</Alert>
         ) : (
           <ErrorAlert error={signIn.error} />
         )}

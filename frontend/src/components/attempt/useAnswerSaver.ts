@@ -19,6 +19,7 @@ export function useAnswerSaver(attemptId: string, onTimeUp: () => void) {
   const latest = useRef<Answers>({}); // последнее выбранное значение по каждому вопросу
   const [pending, setPending] = useState(0);
   const [unsaved, setUnsaved] = useState<Set<string>>(new Set());
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   const send = useCallback(
     (questionId: string) => {
@@ -42,6 +43,9 @@ export function useAnswerSaver(attemptId: string, onTimeUp: () => void) {
         } catch (error) {
           if (error instanceof ApiError && error.status === 400) {
             onTimeUp(); // время вышло или попытка уже завершена
+          } else if (error instanceof ApiError && error.status === 401) {
+            setSessionExpired(true); // нужно войти заново; ответ остаётся «несохранённым»
+            setUnsaved((s) => new Set(s).add(questionId));
           } else {
             setUnsaved((s) => new Set(s).add(questionId));
           }
@@ -67,5 +71,5 @@ export function useAnswerSaver(attemptId: string, onTimeUp: () => void) {
   /** Дождаться, пока все запросы уйдут (перед завершением экзамена). */
   const flush = useCallback(() => queue.current, []);
 
-  return { save, retry, flush, saving: pending > 0, failed: unsaved.size > 0 && pending === 0 };
+  return { save, retry, flush, saving: pending > 0, failed: unsaved.size > 0 && pending === 0, sessionExpired };
 }

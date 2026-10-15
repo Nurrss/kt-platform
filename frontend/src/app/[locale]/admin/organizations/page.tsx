@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Card, EmptyState, ErrorAlert, Input, Loading, PageHeader } from "@/components/ui";
 import { api, unwrap } from "@/lib/api/client";
+import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
 export default function AdminOrganizationsPage() {
@@ -12,9 +13,11 @@ export default function AdminOrganizationsPage() {
   const href = useHref();
   const formatDate = useFormatDate();
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search);
   const organizations = useQuery({
-    queryKey: ["admin", "organizations", search],
-    queryFn: () => unwrap(api.GET("/api/admin/organizations", { params: { query: { search: search || undefined } } })),
+    queryKey: ["admin", "organizations", debouncedSearch],
+    queryFn: () =>
+      unwrap(api.GET("/api/admin/organizations", { params: { query: { search: debouncedSearch || undefined } } })),
     placeholderData: keepPreviousData,
   });
 

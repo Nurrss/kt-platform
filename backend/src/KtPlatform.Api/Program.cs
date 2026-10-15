@@ -17,6 +17,7 @@ using KtPlatform.Infrastructure.Identity;
 using KtPlatform.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 
@@ -53,14 +54,26 @@ builder.Services
                     ctx.Token = token;
                 return Task.CompletedTask;
             },
-            // Токен действует 8 часов. Чтобы блокировка (и удаление) пользователя срабатывали сразу,
-            // на каждом запросе проверяем, что пользователь существует и не заблокирован.
+            // Токен действует несколько часов. Чтобы блокировка (и удаление) пользователя срабатывали сразу,
+            // проверяем, что пользователь существует и не заблокирован админом. Результат кэшируем
+            // на 30 секунд, чтобы не ходить в базу на каждый клик студента; при блокировке кэш сбрасывается.
             OnTokenValidated = async ctx =>
             {
-                var userManager = ctx.HttpContext.RequestServices.GetRequiredService<UserManager<AppUser>>();
-                var id = ctx.Principal?.FindFirst("sub")?.Value;
-                var user = id is null ? null : await userManager.FindByIdAsync(id);
-                if (user is null || await userManager.IsLockedOutAsync(user))
+                if (!Guid.TryParse(ctx.Principal?.FindFirst("sub")?.Value, out var userId))
+                {
+                    ctx.Fail("Нет идентификатора пользователя.");
+                    return;
+                }
+
+                var services = ctx.HttpContext.RequestServices;
+                var cache = services.GetRequiredService<IMemoryCache>();
+                var active = await cache.GetOrCreateAsync(UserStatus.CacheKey(userId), async entry =>
+                {
+                    entry.AbsoluteExpirationRelativeToNow = UserStatus.CacheTtl;
+                    var user = await services.GetRequiredService<UserManager<AppUser>>().FindByIdAsync(userId.ToString());
+                    return user is not null && !UserStatus.IsBlocked(user, services.GetRequiredService<TimeProvider>().GetUtcNow());
+                });
+                if (!active)
                     ctx.Fail("Пользователь не найден или заблокирован.");
             },
         };
@@ -74,6 +87,7 @@ builder.Services
         };
     });
 builder.Services.AddAuthorization();
+builder.Services.AddMemoryCache();
 
 // UserManager.GetUserAsync ищет id пользователя в claim "sub".
 builder.Services.Configure<IdentityOptions>(o =>
@@ -109,6 +123,26 @@ if (app.Environment.IsDevelopment())
 app.UseExceptionHandler();
 app.UseCors();
 app.UseAuthentication();
+
+// Продление сессии: если вошедший пользователь активен, а токену осталось меньше половины срока,
+// выдаём новый. Так сессия не обрывается посреди экзамена у того, кто вошёл много часов назад.
+app.Use(async (ctx, next) =>
+{
+    if (ctx.User.Identity?.IsAuthenticated == true
+        && ctx.Request.Cookies.ContainsKey(AuthEndpoints.CookieName)
+        && long.TryParse(ctx.User.FindFirst("exp")?.Value, out var exp))
+    {
+        var tokens = ctx.RequestServices.GetRequiredService<JwtTokenService>();
+        var left = DateTimeOffset.FromUnixTimeSeconds(exp) - DateTimeOffset.UtcNow;
+        if (left < tokens.Lifetime / 2)
+        {
+            var options = ctx.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<JwtOptions>>().Value;
+            AuthEndpoints.AppendAuthCookie(ctx, tokens.Renew(ctx.User), options);
+        }
+    }
+    await next();
+});
+
 app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).WithTags("System");

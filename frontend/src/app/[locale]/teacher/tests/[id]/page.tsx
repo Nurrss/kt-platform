@@ -41,7 +41,7 @@ export default function TestPage() {
       </div>
       <div className="space-y-6">
         {data.sections.map((section, sectionIndex) => (
-          <Card key={section.title}>
+          <Card key={sectionIndex}>
             <div className="mb-3 font-semibold">{section.title}</div>
             <ol className="space-y-2">
               {section.items.map((item, i) => {

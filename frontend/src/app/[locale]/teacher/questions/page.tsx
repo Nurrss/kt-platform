@@ -3,9 +3,10 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
-import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorAlert, Input, Loading, PageHeader, Select } from "@/components/ui";
+import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorAlert, Input, Loading, PageHeader, Pager, Select } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { difficulties, languages, questionStatuses, questionTypes } from "@/lib/enums";
+import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
 import { useSubjects } from "@/lib/hooks/useSubjects";
 import { useHref, useT } from "@/lib/i18n/provider";
 
@@ -25,8 +26,11 @@ export default function QuestionsPage() {
     setPage(1);
   };
 
+  // Поиск — с паузой: запрос уходит, когда учитель перестал печатать.
+  const search = useDebouncedValue(filters.search);
+
   const questions = useQuery({
-    queryKey: ["questions", "list", filters, page],
+    queryKey: ["questions", "list", { ...filters, search }, page],
     queryFn: () =>
       unwrap(
         api.GET("/api/questions", {
@@ -38,7 +42,7 @@ export default function QuestionsPage() {
               Status: filters.status || undefined,
               Language: filters.language || undefined,
               Difficulty: filters.difficulty || undefined,
-              Search: filters.search || undefined,
+              Search: search || undefined,
               Page: page,
               PageSize: PAGE_SIZE,
             },
@@ -49,7 +53,6 @@ export default function QuestionsPage() {
   });
 
   const subjectName = (id: string) => subjects.data?.find((s) => s.id === id)?.name ?? "";
-  const totalPages = questions.data ? Math.max(1, Math.ceil(questions.data.total / PAGE_SIZE)) : 1;
 
   return (
     <>
@@ -88,7 +91,10 @@ export default function QuestionsPage() {
       ) : questions.error ? (
         <ErrorAlert error={questions.error} />
       ) : questions.data.items.length === 0 ? (
-        <EmptyState>{t("questions.empty")}</EmptyState>
+        <>
+          <EmptyState>{t("questions.empty")}</EmptyState>
+          <Pager page={page} total={questions.data.total} pageSize={PAGE_SIZE} onChange={setPage} />
+        </>
       ) : (
         <>
           <div className="mb-3 text-sm text-muted">{t("common.total", { n: questions.data.total })}</div>
@@ -97,17 +103,7 @@ export default function QuestionsPage() {
               <QuestionCard key={q.id} question={q} subjectName={subjectName(q.subjectId)} />
             ))}
           </div>
-          {totalPages > 1 && (
-            <div className="mt-6 flex items-center justify-center gap-3">
-              <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-                {t("common.prev")}
-              </Button>
-              <span className="text-sm text-muted">{t("common.of", { a: page, b: totalPages })}</span>
-              <Button variant="secondary" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
-                {t("common.next")}
-              </Button>
-            </div>
-          )}
+          <Pager page={page} total={questions.data.total} pageSize={PAGE_SIZE} onChange={setPage} />
         </>
       )}
     </>
