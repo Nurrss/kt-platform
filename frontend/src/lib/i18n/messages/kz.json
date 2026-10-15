@@ -82,7 +82,8 @@
     "passwordHint": "Кемінде 8 таңба: сан, кіші және бас әріп болуы керек",
     "registerButton": "Аккаунт құру",
     "haveAccount": "Аккаунтыңыз бар ма?",
-    "loginLink": "Кіру"
+    "loginLink": "Кіру",
+    "blocked": "Аккаунт бұғатталған. Әкімшіге хабарласыңыз."
   },
   "nav": {
     "subjects": "Пәндер",
@@ -239,5 +240,44 @@
     "backToList": "Емтихандар тізіміне",
     "questions": "Сұрақтар",
     "finishShort": "Аяқтау"
+  },
+  "admin": {
+    "title": "Платформаға шолу",
+    "organizations": "Колледждер",
+    "users": "Пайдаланушылар",
+    "statOrganizations": "Колледждер",
+    "statTeachers": "Оқытушылар",
+    "statStudents": "Студенттер",
+    "statQuestions": "Сұрақтар",
+    "statApproved": "мақұлданған: {n}",
+    "statTests": "Тесттер",
+    "statExams": "Емтихандар",
+    "statAttempts": "Тапсырулар",
+    "last7": "Соңғы 7 күнде",
+    "newOrganizations": "Жаңа колледждер",
+    "newUsers": "Жаңа пайдаланушылар",
+    "newAttempts": "Басталған емтихандар",
+    "created": "Құрылған",
+    "searchOrganizations": "Колледжді іздеу",
+    "searchUsers": "Аты, логин немесе email",
+    "role": "Рөлі",
+    "organization": "Колледж",
+    "group": "Топ",
+    "block": "Бұғаттау",
+    "unblock": "Бұғаттан шығару",
+    "blocked": "Бұғатталған",
+    "teachers": "Оқытушылар",
+    "groups": "Топтар",
+    "exams": "Емтихандар",
+    "allUsers": "Колледждің барлық пайдаланушылары",
+    "finished": "Тапсырғандар",
+    "passed": "Өткендер",
+    "average": "Орташа балл",
+    "empty": "Ештеңе табылмады",
+    "roles": {
+      "Teacher": "Оқытушы",
+      "Student": "Студент",
+      "Admin": "Әкімші"
+    }
   }
 }

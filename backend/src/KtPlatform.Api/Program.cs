@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using KtPlatform.Api.Admin;
 using KtPlatform.Api.Auth;
 using KtPlatform.Api.Common;
 using KtPlatform.Api.Exams;
@@ -12,8 +13,10 @@ using KtPlatform.Api.Testing;
 using KtPlatform.Application;
 using KtPlatform.Application.Common;
 using KtPlatform.Infrastructure;
+using KtPlatform.Infrastructure.Identity;
 using KtPlatform.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 
@@ -50,6 +53,16 @@ builder.Services
                     ctx.Token = token;
                 return Task.CompletedTask;
             },
+            // Токен действует 8 часов. Чтобы блокировка (и удаление) пользователя срабатывали сразу,
+            // на каждом запросе проверяем, что пользователь существует и не заблокирован.
+            OnTokenValidated = async ctx =>
+            {
+                var userManager = ctx.HttpContext.RequestServices.GetRequiredService<UserManager<AppUser>>();
+                var id = ctx.Principal?.FindFirst("sub")?.Value;
+                var user = id is null ? null : await userManager.FindByIdAsync(id);
+                if (user is null || await userManager.IsLockedOutAsync(user))
+                    ctx.Fail("Пользователь не найден или заблокирован.");
+            },
         };
         o.TokenValidationParameters = new TokenValidationParameters
         {
@@ -63,7 +76,7 @@ builder.Services
 builder.Services.AddAuthorization();
 
 // UserManager.GetUserAsync ищет id пользователя в claim "sub".
-builder.Services.Configure<Microsoft.AspNetCore.Identity.IdentityOptions>(o =>
+builder.Services.Configure<IdentityOptions>(o =>
     o.ClaimsIdentity.UserIdClaimType = "sub");
 
 builder.Services.AddOpenApi();
@@ -106,6 +119,7 @@ app.MapGroupEndpoints();
 app.MapTestEndpoints();
 app.MapExamEndpoints();
 app.MapStudentEndpoints();
+app.MapAdminEndpoints();
 
 await DbSeeder.SeedAsync(app.Services);
 

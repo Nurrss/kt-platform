@@ -32,7 +32,7 @@ python3 ../scripts/seed_demo.py            # демо-данные (учител
 
 - API UI: http://localhost:5231/scalar
 - Миграции применяются автоматически при старте.
-- Админ (dev): `admin@kt.local` / `Admin12345`
+- Админ платформы (dev): `admin@kt.local` / `Admin12345` → http://localhost:3000/ru/admin
 
 ## API (кратко)
 
@@ -45,6 +45,7 @@ python3 ../scripts/seed_demo.py            # демо-данные (учител
 | Учитель | `/api/test-templates`, `/api/tests` (+ `/from-template`) |
 | Учитель | `/api/exams` (+ `/{id}/results`) |
 | Студент | `/api/my/exams`, `/api/my/exams/{id}/start`, `/api/my/attempts/{id}` (+ `/answers`, `/finish`) |
+| Админ платформы | `/api/admin/stats`, `/api/admin/organizations` (+ `/{id}`), `/api/admin/users` (+ `/{id}/block`, `/unblock`) |
 
 Ключевые правила:
 - данные колледжей изолированы глобальным фильтром EF Core по `OrganizationId`;

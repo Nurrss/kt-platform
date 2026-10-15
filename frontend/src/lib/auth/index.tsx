@@ -22,6 +22,7 @@ export function useMe() {
 
 /** Куда отправить пользователя после входа. */
 export function homePath(me: Me): string {
+  if (me.roles.includes("Admin")) return "/admin";
   if (me.roles.includes("Teacher")) return "/teacher/exams";
   if (me.roles.includes("Student")) return "/student";
   return "/login";

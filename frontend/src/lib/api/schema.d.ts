@@ -1291,12 +1291,325 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminStatsDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    search?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminOrganizationDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/organizations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminOrganizationDetailsDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    search?: string;
+                    role?: string;
+                    organizationId?: string;
+                    page?: number;
+                    pageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfAdminUserDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{id}/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminUserDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{id}/unblock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminUserDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AddStudentsRequest: {
             fullNames: string[];
+        };
+        AdminExamDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            groupName: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            maxScore: number;
+            /** Format: int32 */
+            finishedAttempts: number;
+            /** Format: int32 */
+            passed: number;
+            /** Format: double */
+            averageScore: null | number;
+        };
+        AdminGroupDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int32 */
+            students: number;
+        };
+        AdminOrganizationDetailsDto: {
+            organization: components["schemas"]["AdminOrganizationDto"];
+            teachers: components["schemas"]["AdminUserDto"][];
+            groups: components["schemas"]["AdminGroupDto"][];
+            exams: components["schemas"]["AdminExamDto"][];
+        };
+        AdminOrganizationDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: int32 */
+            teachers: number;
+            /** Format: int32 */
+            students: number;
+            /** Format: int32 */
+            questions: number;
+            /** Format: int32 */
+            exams: number;
+            /** Format: int32 */
+            finishedAttempts: number;
+        };
+        AdminStatsDto: {
+            /** Format: int32 */
+            organizations: number;
+            /** Format: int32 */
+            teachers: number;
+            /** Format: int32 */
+            students: number;
+            /** Format: int32 */
+            questions: number;
+            /** Format: int32 */
+            approvedQuestions: number;
+            /** Format: int32 */
+            tests: number;
+            /** Format: int32 */
+            exams: number;
+            /** Format: int32 */
+            finishedAttempts: number;
+            /** Format: int32 */
+            newOrganizationsLast7Days: number;
+            /** Format: int32 */
+            newUsersLast7Days: number;
+            /** Format: int32 */
+            attemptsLast7Days: number;
+        };
+        AdminUserDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            login: string;
+            email: null | string;
+            role: string;
+            /** Format: uuid */
+            organizationId: null | string;
+            organizationName: null | string;
+            groupName: null | string;
+            /** Format: date-time */
+            createdAt: string;
+            blocked: boolean;
         };
         /** @enum {unknown} */
         AttemptStatus: "inProgress" | "finished" | null;
@@ -1472,6 +1785,15 @@ export interface components {
         OptionDto: {
             text: string;
             isCorrect: boolean;
+        };
+        PagedResultOfAdminUserDto: {
+            items: components["schemas"]["AdminUserDto"][];
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
         };
         PagedResultOfQuestionDto: {
             items: components["schemas"]["QuestionDto"][];

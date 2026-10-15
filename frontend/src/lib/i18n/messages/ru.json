@@ -82,7 +82,8 @@
     "passwordHint": "Не меньше 8 символов, есть цифра, строчная и заглавная буква",
     "registerButton": "Создать аккаунт",
     "haveAccount": "Уже есть аккаунт?",
-    "loginLink": "Войти"
+    "loginLink": "Войти",
+    "blocked": "Аккаунт заблокирован. Обратитесь к администратору."
   },
   "nav": {
     "subjects": "Предметы",
@@ -239,5 +240,44 @@
     "backToList": "К списку экзаменов",
     "questions": "Вопросы",
     "finishShort": "Завершить"
+  },
+  "admin": {
+    "title": "Обзор платформы",
+    "organizations": "Колледжи",
+    "users": "Пользователи",
+    "statOrganizations": "Колледжей",
+    "statTeachers": "Учителей",
+    "statStudents": "Студентов",
+    "statQuestions": "Вопросов",
+    "statApproved": "одобрено: {n}",
+    "statTests": "Тестов",
+    "statExams": "Экзаменов",
+    "statAttempts": "Сдач",
+    "last7": "За последние 7 дней",
+    "newOrganizations": "Новых колледжей",
+    "newUsers": "Новых пользователей",
+    "newAttempts": "Начатых экзаменов",
+    "created": "Создан",
+    "searchOrganizations": "Поиск колледжа",
+    "searchUsers": "Имя, логин или email",
+    "role": "Роль",
+    "organization": "Колледж",
+    "group": "Группа",
+    "block": "Заблокировать",
+    "unblock": "Разблокировать",
+    "blocked": "Заблокирован",
+    "teachers": "Учителя",
+    "groups": "Группы",
+    "exams": "Экзамены",
+    "allUsers": "Все пользователи колледжа",
+    "finished": "Сдавали",
+    "passed": "Сдали",
+    "average": "Средний балл",
+    "empty": "Ничего не найдено",
+    "roles": {
+      "Teacher": "Учитель",
+      "Student": "Студент",
+      "Admin": "Админ"
+    }
   }
 }

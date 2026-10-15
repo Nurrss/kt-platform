@@ -26,6 +26,9 @@ services:
       ConnectionStrings__Default: Host=db;Port=5432;Database=${POSTGRES_DB:-kt_platform};Username=${POSTGRES_USER:-kt};Password=${POSTGRES_PASSWORD}
       Jwt__Key: ${JWT_KEY:?Задайте JWT_KEY в .env}
       Jwt__SecureCookie: "true"
+      # Админ платформы создаётся при первом запуске (если такого email ещё нет).
+      Seed__AdminEmail: ${ADMIN_EMAIL:-}
+      Seed__AdminPassword: ${ADMIN_PASSWORD:-}
     depends_on:
       db:
         condition: service_healthy

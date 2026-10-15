@@ -28,6 +28,7 @@ export default function LoginPage() {
   });
 
   const wrongCredentials = signIn.error instanceof ApiError && signIn.error.status === 401;
+  const blocked = signIn.error instanceof ApiError && signIn.error.status === 403;
 
   return (
     <AuthCard
@@ -60,7 +61,13 @@ export default function LoginPage() {
             required
           />
         </Field>
-        {wrongCredentials ? <Alert>{t("auth.invalidCredentials")}</Alert> : <ErrorAlert error={signIn.error} />}
+        {wrongCredentials ? (
+          <Alert>{t("auth.invalidCredentials")}</Alert>
+        ) : blocked ? (
+          <Alert>{t("auth.blocked")}</Alert>
+        ) : (
+          <ErrorAlert error={signIn.error} />
+        )}
         <Button type="submit" className="w-full" loading={signIn.isPending}>
           {t("auth.loginButton")}
         </Button>

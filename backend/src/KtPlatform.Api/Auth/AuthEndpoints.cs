@@ -86,7 +86,7 @@ public static class AuthEndpoints
         return TypedResults.Ok(await SignInAsync(http, user, userManager, tokens, jwtOptions.Value));
     }
 
-    private static async Task<Results<Ok<AuthResponse>, UnauthorizedHttpResult>> Login(
+    private static async Task<Results<Ok<AuthResponse>, UnauthorizedHttpResult, ProblemHttpResult>> Login(
         LoginRequest request,
         HttpContext http,
         UserManager<AppUser> userManager,
@@ -99,6 +99,10 @@ public static class AuthEndpoints
         // Одинаковый ответ для «нет пользователя» и «неверный пароль» — чтобы нельзя было угадывать логины.
         if (user is null || !await userManager.CheckPasswordAsync(user, request.Password))
             return TypedResults.Unauthorized();
+
+        // Блокировку сообщаем только после верного пароля — чтобы по ней нельзя было проверять логины.
+        if (await userManager.IsLockedOutAsync(user))
+            return TypedResults.Problem(statusCode: StatusCodes.Status403Forbidden, title: "Аккаунт заблокирован.");
 
         return TypedResults.Ok(await SignInAsync(http, user, userManager, tokens, jwtOptions.Value));
     }

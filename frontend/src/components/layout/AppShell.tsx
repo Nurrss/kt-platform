@@ -8,7 +8,8 @@ import { useLogout, useMe } from "@/lib/auth";
 import { useHref, useT } from "@/lib/i18n/provider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-export type NavItem = { path: string; label: string };
+/** exact: подсвечивать только на этой странице (а не на всех вложенных, как /admin). */
+export type NavItem = { path: string; label: string; exact?: boolean };
 
 /**
  * Шапка с навигацией + содержимое страницы.
@@ -23,11 +24,11 @@ export function AppShell({ nav, children, wide }: { nav: NavItem[]; children: Re
   const logout = useLogout();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const isActive = (path: string) => pathname.startsWith(href(path));
-  const linkClass = (path: string) =>
+  const isActive = (item: NavItem) => (item.exact ? pathname === href(item.path) : pathname.startsWith(href(item.path)));
+  const linkClass = (item: NavItem) =>
     cx(
       "rounded-lg px-3 py-2 text-sm",
-      isActive(path) ? "bg-primary/10 font-medium text-primary" : "text-muted hover:bg-background",
+      isActive(item) ? "bg-primary/10 font-medium text-primary" : "text-muted hover:bg-background",
     );
 
   return (
@@ -40,7 +41,7 @@ export function AppShell({ nav, children, wide }: { nav: NavItem[]; children: Re
 
           <nav className="hidden flex-1 gap-1 lg:flex">
             {nav.map((item) => (
-              <Link key={item.path} href={href(item.path)} className={linkClass(item.path)}>
+              <Link key={item.path} href={href(item.path)} className={linkClass(item)}>
                 {item.label}
               </Link>
             ))}
@@ -68,7 +69,7 @@ export function AppShell({ nav, children, wide }: { nav: NavItem[]; children: Re
           <div className="border-t border-border px-4 pb-4 pt-2 lg:hidden">
             <nav className="flex flex-col gap-1">
               {nav.map((item) => (
-                <Link key={item.path} href={href(item.path)} className={linkClass(item.path)} onClick={() => setMenuOpen(false)}>
+                <Link key={item.path} href={href(item.path)} className={linkClass(item)} onClick={() => setMenuOpen(false)}>
                   {item.label}
                 </Link>
               ))}

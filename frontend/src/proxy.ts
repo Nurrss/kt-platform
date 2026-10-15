@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  const isPrivate = section === "teacher" || section === "student";
+  const isPrivate = section === "teacher" || section === "student" || section === "admin";
   if (isPrivate && !request.cookies.has("kt_auth")) {
     const url = request.nextUrl.clone();
     url.pathname = `/${first}/login`;

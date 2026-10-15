@@ -157,4 +157,23 @@ check(call("POST", "/api/auth/login", {"login": new["login"], "password": new["p
 me = must(*call("GET", "/api/auth/me", token=login(new)))
 check(me["roles"] == ["Student"] and me["groupId"] == grp, "/me студента: роль Student, группа ЭМ-22")
 
+print("11. Админ платформы")
+admin_login = os.environ.get("KT_ADMIN_LOGIN", "admin@kt.local")
+admin_password = os.environ.get("KT_ADMIN_PASSWORD", "Admin12345")
+st, admin = call("POST", "/api/auth/login", {"login": admin_login, "password": admin_password})
+if st != 200:
+    print("  (пропущено: нет админа; задайте KT_ADMIN_LOGIN / KT_ADMIN_PASSWORD)")
+else:
+    A = admin["accessToken"]
+    stats = must(*call("GET", "/api/admin/stats", token=A))
+    check(stats["organizations"] >= 2 and stats["students"] >= 3, f"сводка платформы: {stats['organizations']} колледжей, {stats['students']} студентов")
+    check(call("GET", "/api/admin/stats", token=T)[0] == 403, "учитель не видит админку")
+    sid = creds[1]["id"]
+    S2b = login(creds[1])
+    must(*call("POST", f"/api/admin/users/{sid}/block", token=A))
+    check(call("GET", "/api/my/exams", token=S2b)[0] == 401, "заблокированный студент выкинут сразу (старый токен не работает)")
+    check(call("POST", "/api/auth/login", {"login": creds[1]["login"], "password": creds[1]["password"]})[0] == 403, "заблокированный не может войти")
+    must(*call("POST", f"/api/admin/users/{sid}/unblock", token=A))
+    check(call("POST", "/api/auth/login", {"login": creds[1]["login"], "password": creds[1]["password"]})[0] == 200, "после разблокировки вход работает")
+
 print(f"\nВСЕ ПРОВЕРКИ ПРОШЛИ: {ok_count}")

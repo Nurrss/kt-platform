@@ -49,6 +49,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
         builder.Entity<AppUser>(e =>
         {
             e.Property(u => u.FullName).HasMaxLength(200).IsRequired();
+            // Для уже существующих пользователей миграция проставит текущее время.
+            e.Property(u => u.CreatedAt).HasDefaultValueSql("now()");
             e.HasOne<Organization>()
                 .WithMany()
                 .HasForeignKey(u => u.OrganizationId)

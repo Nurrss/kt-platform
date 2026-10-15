@@ -82,7 +82,8 @@
     "passwordHint": "At least 8 characters with a digit, a lowercase and an uppercase letter",
     "registerButton": "Create account",
     "haveAccount": "Already have an account?",
-    "loginLink": "Sign in"
+    "loginLink": "Sign in",
+    "blocked": "This account is blocked. Contact the administrator."
   },
   "nav": {
     "subjects": "Subjects",
@@ -239,5 +240,44 @@
     "backToList": "Back to my exams",
     "questions": "Questions",
     "finishShort": "Finish"
+  },
+  "admin": {
+    "title": "Platform overview",
+    "organizations": "Colleges",
+    "users": "Users",
+    "statOrganizations": "Colleges",
+    "statTeachers": "Teachers",
+    "statStudents": "Students",
+    "statQuestions": "Questions",
+    "statApproved": "approved: {n}",
+    "statTests": "Tests",
+    "statExams": "Exams",
+    "statAttempts": "Attempts",
+    "last7": "Last 7 days",
+    "newOrganizations": "New colleges",
+    "newUsers": "New users",
+    "newAttempts": "Exams started",
+    "created": "Created",
+    "searchOrganizations": "Search colleges",
+    "searchUsers": "Name, login or email",
+    "role": "Role",
+    "organization": "College",
+    "group": "Group",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blocked": "Blocked",
+    "teachers": "Teachers",
+    "groups": "Groups",
+    "exams": "Exams",
+    "allUsers": "All users of this college",
+    "finished": "Took it",
+    "passed": "Passed",
+    "average": "Average",
+    "empty": "Nothing found",
+    "roles": {
+      "Teacher": "Teacher",
+      "Student": "Student",
+      "Admin": "Admin"
+    }
   }
 }

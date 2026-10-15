@@ -15,4 +15,6 @@ public class AppUser : IdentityUser<Guid>
 
     /// <summary>Группа студента (у учителей и админов — null).</summary>
     public Guid? GroupId { get; set; }
+
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 }
