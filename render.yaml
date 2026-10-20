@@ -1,0 +1,27 @@
+# Render Blueprint: .NET API на бесплатном тарифе (инструкция — DEPLOY-FREE.md).
+# Render создаёт сервис по этому файлу: Dashboard → New → Blueprint → выбрать репозиторий.
+services:
+  - type: web
+    name: kt-platform-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # Контейнер слушает 8080 (ASPNETCORE_URLS в Dockerfile) — сообщаем Render.
+      - key: PORT
+        value: "8080"
+      # Строка подключения к Neon в формате Npgsql (не postgres://...), вписывается вручную.
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__SecureCookie
+        value: "true"
+      - key: Seed__AdminEmail
+        sync: false
+      - key: Seed__AdminPassword
+        sync: false

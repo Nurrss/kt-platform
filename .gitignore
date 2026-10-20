@@ -485,3 +485,7 @@ $RECYCLE.BIN/
 .env.*
 !.env.example
 backups/
+
+# Личные файлы (персональные данные: ФИО, ИИН) — не коммитить
+/test.html
+/photos/

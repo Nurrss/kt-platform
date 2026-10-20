@@ -1,0 +1,1104 @@
+[
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "Алгоритмнің әрбір қадамы орындаушыға түсінікті болуы тиіс. Бұл алгоритмнің қандай қасиеті?",
+    "options": [
+      {
+        "text": "дискреттілік",
+        "isCorrect": false
+      },
+      {
+        "text": "нәтижелілік",
+        "isCorrect": false
+      },
+      {
+        "text": "түсініктілік",
+        "isCorrect": true
+      },
+      {
+        "text": "жалпылық",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "Блок-схемада шартты тексеру блогы қандай фигурамен белгіленеді?",
+    "options": [
+      {
+        "text": "ромб",
+        "isCorrect": true
+      },
+      {
+        "text": "тіктөртбұрыш",
+        "isCorrect": false
+      },
+      {
+        "text": "параллелограмм",
+        "isCorrect": false
+      },
+      {
+        "text": "сопақ",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "Блок-схемада мәліметтерді енгізу және шығару блогы қандай фигурамен белгіленеді?",
+    "options": [
+      {
+        "text": "параллелограмм",
+        "isCorrect": true
+      },
+      {
+        "text": "ромб",
+        "isCorrect": false
+      },
+      {
+        "text": "сопақ",
+        "isCorrect": false
+      },
+      {
+        "text": "тіктөртбұрыш",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "Шартқа байланысты екі әрекеттің біреуі ғана орындалатын алгоритм",
+    "options": [
+      {
+        "text": "тармақталу алгоритмі",
+        "isCorrect": true
+      },
+      {
+        "text": "сызықтық алгоритм",
+        "isCorrect": false
+      },
+      {
+        "text": "рекурсивті алгоритм",
+        "isCorrect": false
+      },
+      {
+        "text": "циклдік алгоритм",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "Белгілі бір әрекеттер тобы бірнеше рет қайталанатын алгоритм",
+    "options": [
+      {
+        "text": "тармақталу алгоритмі",
+        "isCorrect": false
+      },
+      {
+        "text": "циклдік алгоритм",
+        "isCorrect": true
+      },
+      {
+        "text": "сызықтық алгоритм",
+        "isCorrect": false
+      },
+      {
+        "text": "таңдау алгоритмі",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Алгоритм түсінігі",
+    "text": "Шарты цикл денесі орындалмас бұрын тексерілетін C# циклі",
+    "options": [
+      {
+        "text": "break",
+        "isCorrect": false
+      },
+      {
+        "text": "while",
+        "isCorrect": true
+      },
+      {
+        "text": "do…while",
+        "isCorrect": false
+      },
+      {
+        "text": "switch",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "while циклінде шарт алдын ала тексеріледі; do…while циклінде — денесі орындалғаннан кейін."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Алгоритм түсінігі",
+    "text": "Алгоритмнің шектеулі қадам санынан кейін нәтижеге жетуі — бұл",
+    "options": [
+      {
+        "text": "түсініктілік",
+        "isCorrect": false
+      },
+      {
+        "text": "дискреттілік",
+        "isCorrect": false
+      },
+      {
+        "text": "анықтылық",
+        "isCorrect": false
+      },
+      {
+        "text": "нәтижелілік",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Бағдарламалау тілдері",
+    "text": "C# тілінде 0-ден 255-ке дейінгі бүтін сандарды сақтайтын базалық тип",
+    "options": [
+      {
+        "text": "short",
+        "isCorrect": false
+      },
+      {
+        "text": "byte",
+        "isCorrect": true
+      },
+      {
+        "text": "sbyte",
+        "isCorrect": false
+      },
+      {
+        "text": "char",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "sbyte: −128…127; byte: 0…255."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Бағдарламалау тілдері",
+    "text": "C# тілінде тек true немесе false мәнін қабылдайтын тип",
+    "options": [
+      {
+        "text": "bool",
+        "isCorrect": true
+      },
+      {
+        "text": "int",
+        "isCorrect": false
+      },
+      {
+        "text": "string",
+        "isCorrect": false
+      },
+      {
+        "text": "char",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Бағдарламалау тілдері",
+    "text": "Берілген бағдарлама нәтижесі:\nint a = 7, b = 2;\nConsole.WriteLine(a / b);",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": true
+      },
+      {
+        "text": "3.5",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Бүтін сандарды бөлгенде бөлшек бөлігі тасталады: 7 / 2 = 3."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Бағдарламалау тілдері",
+    "text": "Берілген бағдарлама нәтижесі:\nint x = 5;\nx += 3;\nx *= 2;\nConsole.WriteLine(x);",
+    "options": [
+      {
+        "text": "13",
+        "isCorrect": false
+      },
+      {
+        "text": "16",
+        "isCorrect": true
+      },
+      {
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "text": "11",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "x = 5 + 3 = 8, кейін 8 · 2 = 16."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Бағдарламалау тілдері",
+    "text": "Console.WriteLine(17 % 5); операторының нәтижесі",
+    "options": [
+      {
+        "text": "2",
+        "isCorrect": true
+      },
+      {
+        "text": "12",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "3.4",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "% — бөлгендегі қалдық: 17 = 5·3 + 2."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Бағдарламалау тілдері",
+    "text": "C# тіліндегі логикалық «ЖӘНЕ» операторы",
+    "options": [
+      {
+        "text": "==",
+        "isCorrect": false
+      },
+      {
+        "text": "!",
+        "isCorrect": false
+      },
+      {
+        "text": "||",
+        "isCorrect": false
+      },
+      {
+        "text": "&&",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Бағдарламалау тілдері",
+    "text": "for (int i = 0; i < 10; i += 2) циклі неше рет орындалады?",
+    "options": [
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": true
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "i = 0, 2, 4, 6, 8 — бес рет."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Бағдарламалау тілдері",
+    "text": "int n = (int)3.7; операторы орындалғаннан кейін n айнымалысының мәні",
+    "options": [
+      {
+        "text": "3.7",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": true
+      },
+      {
+        "text": "0",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Айқын түрлендіруде бөлшек бөлігі жай ғана тасталады (дөңгелектенбейді)."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Бағдарламалау тілдері",
+    "text": "C# тілінде string жолының ұзындығын қайтаратын қасиет",
+    "options": [
+      {
+        "text": "Size",
+        "isCorrect": false
+      },
+      {
+        "text": "Length",
+        "isCorrect": true
+      },
+      {
+        "text": "Count",
+        "isCorrect": false
+      },
+      {
+        "text": "Capacity",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Объектілі-бағытталған бағдарламалау негіздері",
+    "text": "Бір кластың өрістері мен әдістерін екінші класқа беру механизмі",
+    "options": [
+      {
+        "text": "мұрагерлік",
+        "isCorrect": true
+      },
+      {
+        "text": "абстракция",
+        "isCorrect": false
+      },
+      {
+        "text": "полиморфизм",
+        "isCorrect": false
+      },
+      {
+        "text": "инкапсуляция",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Объектілі-бағытталған бағдарламалау негіздері",
+    "text": "Класс деректерін сырттан жасырып, оларға тек ашық (public) әдістер арқылы қол жеткізуге мүмкіндік беретін ОББ принципі",
+    "options": [
+      {
+        "text": "полиморфизм",
+        "isCorrect": false
+      },
+      {
+        "text": "инкапсуляция",
+        "isCorrect": true
+      },
+      {
+        "text": "рекурсия",
+        "isCorrect": false
+      },
+      {
+        "text": "мұрагерлік",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Объектілі-бағытталған бағдарламалау негіздері",
+    "text": "C# тіліндегі class B : A { } жазбасының мағынасы",
+    "options": [
+      {
+        "text": "B — интерфейс, A — класс",
+        "isCorrect": false
+      },
+      {
+        "text": "A класы B класынан мұраланады",
+        "isCorrect": false
+      },
+      {
+        "text": "A мен B класстары біріктіріледі",
+        "isCorrect": false
+      },
+      {
+        "text": "B класы A класынан мұраланады",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Мәліметтер қоры қосымшасын әзірлеу",
+    "text": "SQL тілінде сұраныс нәтижесін сұрыптайтын сөйлем",
+    "options": [
+      {
+        "text": "GROUP BY",
+        "isCorrect": false
+      },
+      {
+        "text": "HAVING",
+        "isCorrect": false
+      },
+      {
+        "text": "WHERE",
+        "isCorrect": false
+      },
+      {
+        "text": "ORDER BY",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "Алгоритмнің қасиеттері",
+    "options": [
+      {
+        "text": "полиморфизм",
+        "isCorrect": false
+      },
+      {
+        "text": "компиляция",
+        "isCorrect": false
+      },
+      {
+        "text": "нәтижелілік",
+        "isCorrect": true
+      },
+      {
+        "text": "инкапсуляция",
+        "isCorrect": false
+      },
+      {
+        "text": "дискреттілік",
+        "isCorrect": true
+      },
+      {
+        "text": "түсініктілік",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алгоритм түсінігі",
+    "text": "C# тіліндегі цикл операторлары",
+    "options": [
+      {
+        "text": "break",
+        "isCorrect": false
+      },
+      {
+        "text": "switch",
+        "isCorrect": false
+      },
+      {
+        "text": "for",
+        "isCorrect": true
+      },
+      {
+        "text": "while",
+        "isCorrect": true
+      },
+      {
+        "text": "if",
+        "isCorrect": false
+      },
+      {
+        "text": "return",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Алгоритм түсінігі",
+    "text": "Берілген бағдарлама орындалғанда дұрыс тұжырымдар:\nint s = 0;\nfor (int i = 1; i <= 4; i++) s += i;\nConsole.WriteLine(s);",
+    "options": [
+      {
+        "text": "цикл 4 рет орындалады",
+        "isCorrect": true
+      },
+      {
+        "text": "экранға 10 шығады",
+        "isCorrect": true
+      },
+      {
+        "text": "экранға 4 шығады",
+        "isCorrect": false
+      },
+      {
+        "text": "цикл 5 рет орындалады",
+        "isCorrect": false
+      },
+      {
+        "text": "соңында s мәні 0-ге тең",
+        "isCorrect": false
+      },
+      {
+        "text": "экранға 24 шығады",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "s = 1 + 2 + 3 + 4 = 10; i = 1…4 — төрт қайталану."
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Бағдарламалау тілдері",
+    "text": "C# тіліндегі бүтін сан типтері",
+    "options": [
+      {
+        "text": "string",
+        "isCorrect": false
+      },
+      {
+        "text": "int",
+        "isCorrect": true
+      },
+      {
+        "text": "short",
+        "isCorrect": true
+      },
+      {
+        "text": "double",
+        "isCorrect": false
+      },
+      {
+        "text": "long",
+        "isCorrect": true
+      },
+      {
+        "text": "bool",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Бағдарламалау тілдері",
+    "text": "Берілген бағдарлама нәтижесі бойынша дұрыс тұжырымдар:\nint a = 10, b = 3;\nConsole.WriteLine(a % b);\nConsole.WriteLine(a / b);",
+    "options": [
+      {
+        "text": "екінші жолда 3.33 шығады",
+        "isCorrect": false
+      },
+      {
+        "text": "екінші жолда 3 шығады",
+        "isCorrect": true
+      },
+      {
+        "text": "бірінші жолда 1 шығады",
+        "isCorrect": true
+      },
+      {
+        "text": "бірінші жолда 3 шығады",
+        "isCorrect": false
+      },
+      {
+        "text": "екінші жолда 1 шығады",
+        "isCorrect": false
+      },
+      {
+        "text": "бағдарлама қате береді",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Бағдарламалау тілдері",
+    "text": "C# тілінде ерекше жағдайларды өңдеуге арналған кілттік сөздер",
+    "options": [
+      {
+        "text": "try",
+        "isCorrect": true
+      },
+      {
+        "text": "foreach",
+        "isCorrect": false
+      },
+      {
+        "text": "finally",
+        "isCorrect": true
+      },
+      {
+        "text": "static",
+        "isCorrect": false
+      },
+      {
+        "text": "catch",
+        "isCorrect": true
+      },
+      {
+        "text": "void",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Объектілі-бағытталған бағдарламалау негіздері",
+    "text": "Объектілі-бағытталған бағдарламалаудың негізгі принциптері",
+    "options": [
+      {
+        "text": "мұрагерлік",
+        "isCorrect": true
+      },
+      {
+        "text": "полиморфизм",
+        "isCorrect": true
+      },
+      {
+        "text": "инкапсуляция",
+        "isCorrect": true
+      },
+      {
+        "text": "интерпретация",
+        "isCorrect": false
+      },
+      {
+        "text": "компиляция",
+        "isCorrect": false
+      },
+      {
+        "text": "трансляция",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Объектілі-бағытталған бағдарламалау негіздері",
+    "text": "Берілген кодтағы класс өрістерін көрсетіңіз:\nclass Student {\n  public string Name;\n  public int Age;\n  public Student(string n) { Name = n; }\n  public void Print() { Console.WriteLine(Name); }\n}",
+    "options": [
+      {
+        "text": "public Student(string n)",
+        "isCorrect": false
+      },
+      {
+        "text": "Name = n;",
+        "isCorrect": false
+      },
+      {
+        "text": "public int Age;",
+        "isCorrect": true
+      },
+      {
+        "text": "class Student",
+        "isCorrect": false
+      },
+      {
+        "text": "public string Name;",
+        "isCorrect": true
+      },
+      {
+        "text": "public void Print()",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Өріс — класс ішінде жарияланған айнымалы; Student(string n) — конструктор, Print() — әдіс."
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Мәліметтер қоры қосымшасын әзірлеу",
+    "text": "SQL тіліндегі агрегаттық функциялар",
+    "options": [
+      {
+        "text": "SUM",
+        "isCorrect": true
+      },
+      {
+        "text": "SELECT",
+        "isCorrect": false
+      },
+      {
+        "text": "JOIN",
+        "isCorrect": false
+      },
+      {
+        "text": "WHERE",
+        "isCorrect": false
+      },
+      {
+        "text": "AVG",
+        "isCorrect": true
+      },
+      {
+        "text": "COUNT",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "type": "multiple",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Мәліметтер қоры қосымшасын әзірлеу",
+    "text": "SELECT * FROM Студенттер WHERE Курс = 2 ORDER BY Тегі; сұранысының нәтижесі бойынша дұрыс тұжырымдар",
+    "options": [
+      {
+        "text": "тек 2-курс студенттері шығады",
+        "isCorrect": true
+      },
+      {
+        "text": "нәтиже тегі бойынша өсу ретімен сұрыпталады",
+        "isCorrect": true
+      },
+      {
+        "text": "нәтиже кему ретімен сұрыпталады",
+        "isCorrect": false
+      },
+      {
+        "text": "кестенің барлық өрістері шығады",
+        "isCorrect": true
+      },
+      {
+        "text": "тек Тегі өрісі шығады",
+        "isCorrect": false
+      },
+      {
+        "text": "барлық курстың студенттері шығады",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "«Оқырман» кестесінен тегі «А» әрпінен басталатын барлық оқырмандарды шығаратын сұраныс",
+    "options": [
+      {
+        "text": "SELECT * FROM Оқырман WHERE Тегі = 'А'",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT * FROM Оқырман WHERE Тегі LIKE 'А%'",
+        "isCorrect": true
+      },
+      {
+        "text": "SELECT * FROM Оқырман WHERE Тегі LIKE '%А'",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT Оқырман WHERE Тегі LIKE 'А%'",
+        "isCorrect": false
+      }
+    ],
+    "context": "Колледж кітапханасының мәліметтер қорында үш кесте бар:\nКітап (ID, Атауы, Авторы, Жылы, Бағасы)\nОқырман (ID, Тегі, Аты, Тобы)\nБеру (ID, КітапID, ОқырманID, БерілгенКүні, ҚайтарылғанКүні)\nБайланыстар: Беру.КітапID → Кітап.ID, Беру.ОқырманID → Оқырман.ID. Кітап әлі қайтарылмаса, ҚайтарылғанКүні өрісі бос (NULL)."
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "«Кітап» кестесіндегі ең жоғары бағаны шығаратын сұраныс",
+    "options": [
+      {
+        "text": "SELECT * FROM Кітап MAX(Бағасы)",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT MAX(Бағасы) FROM Кітап",
+        "isCorrect": true
+      },
+      {
+        "text": "SELECT MIN(Бағасы) FROM Кітап",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT COUNT(Бағасы) FROM Кітап",
+        "isCorrect": false
+      }
+    ],
+    "context": "Колледж кітапханасының мәліметтер қорында үш кесте бар:\nКітап (ID, Атауы, Авторы, Жылы, Бағасы)\nОқырман (ID, Тегі, Аты, Тобы)\nБеру (ID, КітапID, ОқырманID, БерілгенКүні, ҚайтарылғанКүні)\nБайланыстар: Беру.КітапID → Кітап.ID, Беру.ОқырманID → Оқырман.ID. Кітап әлі қайтарылмаса, ҚайтарылғанКүні өрісі бос (NULL)."
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "«Беру» және «Кітап» кестелерін КітапID өрісі бойынша біріктіретін сұраныс",
+    "options": [
+      {
+        "text": "SELECT * FROM Беру INNER JOIN Кітап",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT * FROM Беру INNER JOIN Кітап ON Беру.КітапID = Кітап.ID",
+        "isCorrect": true
+      },
+      {
+        "text": "SELECT * FROM Беру INNER JOIN Кітап ON Беру.ОқырманID = Кітап.ID",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT * FROM Беру INNER JOIN Кітап ON Беру.ID = Кітап.ID",
+        "isCorrect": false
+      }
+    ],
+    "context": "Колледж кітапханасының мәліметтер қорында үш кесте бар:\nКітап (ID, Атауы, Авторы, Жылы, Бағасы)\nОқырман (ID, Тегі, Аты, Тобы)\nБеру (ID, КітапID, ОқырманID, БерілгенКүні, ҚайтарылғанКүні)\nБайланыстар: Беру.КітапID → Кітап.ID, Беру.ОқырманID → Оқырман.ID. Кітап әлі қайтарылмаса, ҚайтарылғанКүні өрісі бос (NULL)."
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "hard",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "Әлі қайтарылмаған кітаптар туралы жазбаларды шығаратын сұраныс",
+    "options": [
+      {
+        "text": "SELECT * FROM Беру WHERE ҚайтарылғанКүні IS NULL",
+        "isCorrect": true
+      },
+      {
+        "text": "SELECT * FROM Беру WHERE ҚайтарылғанКүні = NULL",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT * FROM Беру WHERE ҚайтарылғанКүні IS NOT NULL",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT * FROM Беру WHERE ҚайтарылғанКүні = 0",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "NULL мәнімен салыстыру тек IS NULL арқылы жасалады; «= NULL» ешбір жазбаны қайтармайды.",
+    "context": "Колледж кітапханасының мәліметтер қорында үш кесте бар:\nКітап (ID, Атауы, Авторы, Жылы, Бағасы)\nОқырман (ID, Тегі, Аты, Тобы)\nБеру (ID, КітапID, ОқырманID, БерілгенКүні, ҚайтарылғанКүні)\nБайланыстар: Беру.КітапID → Кітап.ID, Беру.ОқырманID → Оқырман.ID. Кітап әлі қайтарылмаса, ҚайтарылғанКүні өрісі бос (NULL)."
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "2020 жылдан кейін шыққан кітаптардың санын шығаратын сұраныс",
+    "options": [
+      {
+        "text": "SELECT * FROM Кітап WHERE Жылы > 2020",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT COUNT(*) FROM Кітап WHERE Жылы > 2020",
+        "isCorrect": true
+      },
+      {
+        "text": "SELECT SUM(Жылы) FROM Кітап WHERE Жылы > 2020",
+        "isCorrect": false
+      },
+      {
+        "text": "SELECT COUNT(*) FROM Кітап WHERE Жылы < 2020",
+        "isCorrect": false
+      }
+    ],
+    "context": "Колледж кітапханасының мәліметтер қорында үш кесте бар:\nКітап (ID, Атауы, Авторы, Жылы, Бағасы)\nОқырман (ID, Тегі, Аты, Тобы)\nБеру (ID, КітапID, ОқырманID, БерілгенКүні, ҚайтарылғанКүні)\nБайланыстар: Беру.КітапID → Кітап.ID, Беру.ОқырманID → Оқырман.ID. Кітап әлі қайтарылмаса, ҚайтарылғанКүні өрісі бос (NULL)."
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "Блок-схемада берілген функцияны табыңыз",
+    "options": [
+      {
+        "text": "y = x² + 2x − 2",
+        "isCorrect": false
+      },
+      {
+        "text": "y = 2x − 3, егер x ≥ 0; y = x² + 1, егер x < 0",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x² + 1, егер x < 0; y = 2x − 3, егер x ≥ 0",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x² + 1, егер x ≥ 0; y = 2x − 3, егер x < 0",
+        "isCorrect": true
+      }
+    ],
+    "context": "f функциясының блок-схемасы берілген:\n1) Басы\n2) x-ті енгізу\n3) x ≥ 0 шартын тексеру\n4) иә болса: y := x² + 1\n5) жоқ болса: y := 2x − 3\n6) y-ті шығару\n7) Соңы"
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "Берілген алгоритмнің түрі",
+    "options": [
+      {
+        "text": "сызықтық алгоритм",
+        "isCorrect": false
+      },
+      {
+        "text": "циклдік алгоритм",
+        "isCorrect": false
+      },
+      {
+        "text": "рекурсивті алгоритм",
+        "isCorrect": false
+      },
+      {
+        "text": "тармақталу алгоритмі",
+        "isCorrect": true
+      }
+    ],
+    "context": "f функциясының блок-схемасы берілген:\n1) Басы\n2) x-ті енгізу\n3) x ≥ 0 шартын тексеру\n4) иә болса: y := x² + 1\n5) жоқ болса: y := 2x − 3\n6) y-ті шығару\n7) Соңы"
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "x = −2 енгізілгенде экранға шығатын нәтиже",
+    "options": [
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "−1",
+        "isCorrect": false
+      },
+      {
+        "text": "−7",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "−2 < 0, сондықтан y = 2·(−2) − 3 = −7.",
+    "context": "f функциясының блок-схемасы берілген:\n1) Басы\n2) x-ті енгізу\n3) x ≥ 0 шартын тексеру\n4) иә болса: y := x² + 1\n5) жоқ болса: y := 2x − 3\n6) y-ті шығару\n7) Соңы"
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "x = 3 енгізілгенде экранға шығатын нәтиже",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "10",
+        "isCorrect": true
+      },
+      {
+        "text": "9",
+        "isCorrect": false
+      },
+      {
+        "text": "7",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "3 ≥ 0, сондықтан y = 3² + 1 = 10.",
+    "context": "f функциясының блок-схемасы берілген:\n1) Басы\n2) x-ті енгізу\n3) x ≥ 0 шартын тексеру\n4) иә болса: y := x² + 1\n5) жоқ болса: y := 2x − 3\n6) y-ті шығару\n7) Соңы"
+  },
+  {
+    "type": "situational",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Жағдаяттық тапсырмалар",
+    "text": "x айнымалысы шарт бойынша қай блокта тексеріледі?",
+    "options": [
+      {
+        "text": "2 блокта",
+        "isCorrect": false
+      },
+      {
+        "text": "3 блокта",
+        "isCorrect": true
+      },
+      {
+        "text": "4 блокта",
+        "isCorrect": false
+      },
+      {
+        "text": "6 блокта",
+        "isCorrect": false
+      }
+    ],
+    "context": "f функциясының блок-схемасы берілген:\n1) Басы\n2) x-ті енгізу\n3) x ≥ 0 шартын тексеру\n4) иә болса: y := x² + 1\n5) жоқ болса: y := 2x − 3\n6) y-ті шығару\n7) Соңы"
+  }
+]

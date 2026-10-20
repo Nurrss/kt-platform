@@ -1,0 +1,521 @@
+[
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Тригонометриялық функциялар",
+    "text": "Теңдеуді шешіңіз: cos x = 1/2",
+    "options": [
+      {
+        "text": "x = (−1)ⁿ·π/3 + πn, n ∈ Z",
+        "isCorrect": false
+      },
+      {
+        "text": "x = ±π/3 + πn, n ∈ Z",
+        "isCorrect": false
+      },
+      {
+        "text": "x = ±π/6 + 2πn, n ∈ Z",
+        "isCorrect": false
+      },
+      {
+        "text": "x = ±π/3 + 2πn, n ∈ Z",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "cos x = a теңдеуінің шешімі: x = ±arccos a + 2πn; arccos(1/2) = π/3."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Алғашқы функция және интеграл",
+    "text": "Интегралды есептеңіз: ∫ 6x²√x dx",
+    "options": [
+      {
+        "text": "(12/7)·x³√x + C",
+        "isCorrect": true
+      },
+      {
+        "text": "(12/5)·x²√x + C",
+        "isCorrect": false
+      },
+      {
+        "text": "3x³√x + C",
+        "isCorrect": false
+      },
+      {
+        "text": "(7/12)·x³√x + C",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "6x²√x = 6x^(5/2); ∫ = 6·x^(7/2)/(7/2) = (12/7)·x³√x + C."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Дәреже мен түбір. Дәрежелік функция",
+    "text": "Бөлшек бөліміндегі иррационалдықтан құтылыңыз: 6/(√5 − √2)",
+    "options": [
+      {
+        "text": "2√5 + 2√2",
+        "isCorrect": true
+      },
+      {
+        "text": "2√5 − 2√2",
+        "isCorrect": false
+      },
+      {
+        "text": "6√5 + 6√2",
+        "isCorrect": false
+      },
+      {
+        "text": "√5 + √2",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Алымы мен бөлімін (√5 + √2)-ге көбейтеміз: 6(√5 + √2)/(5 − 2) = 2(√5 + √2)."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Көрсеткіштік және логарифмдік функциялар",
+    "text": "y = log₂(x − 3) функциясының анықталу облысын табыңыз",
+    "options": [
+      {
+        "text": "(0; +∞)",
+        "isCorrect": false
+      },
+      {
+        "text": "[3; +∞)",
+        "isCorrect": false
+      },
+      {
+        "text": "(3; +∞)",
+        "isCorrect": true
+      },
+      {
+        "text": "(−∞; 3)",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Логарифм астындағы өрнек оң болуы керек: x − 3 > 0."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Көрсеткіштік және логарифмдік функциялар",
+    "text": "Теңдеуді шешіңіз: 2^(x+1) = 32",
+    "options": [
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "16",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "32 = 2⁵, сондықтан x + 1 = 5."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Туынды және оның қолданылуы",
+    "text": "f(x) = (2x + 1)/(x − 1) функциясының туындысын табыңыз",
+    "options": [
+      {
+        "text": "1/(x − 1)²",
+        "isCorrect": false
+      },
+      {
+        "text": "3/(x − 1)²",
+        "isCorrect": false
+      },
+      {
+        "text": "−3/(x − 1)²",
+        "isCorrect": true
+      },
+      {
+        "text": "−1/(x − 1)²",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "f′ = (2(x − 1) − (2x + 1))/(x − 1)² = −3/(x − 1)²."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Тригонометриялық функциялар",
+    "text": "Теңдеуді шешіңіз: arcsin(2x − 1) = π/6",
+    "options": [
+      {
+        "text": "−3/4",
+        "isCorrect": false
+      },
+      {
+        "text": "1/4",
+        "isCorrect": false
+      },
+      {
+        "text": "3/4",
+        "isCorrect": true
+      },
+      {
+        "text": "1/2",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "2x − 1 = sin(π/6) = 1/2, x = 3/4."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Функция, оның қасиеттері және графигі",
+    "text": "Берілген функциялардың ішінен жұп функцияны табыңыз",
+    "options": [
+      {
+        "text": "y = x⁴ − 3x²",
+        "isCorrect": true
+      },
+      {
+        "text": "y = 2x − 1",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x³ + x",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x² + x",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "f(−x) = f(x) орындалады: (−x)⁴ − 3(−x)² = x⁴ − 3x²."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Айналу денелері және олардың элементтері",
+    "text": "Цилиндрдің осьтік қимасы — диагоналі 8√2 см болатын шаршы. Цилиндрдің бүйір бетінің ауданын табыңыз.",
+    "options": [
+      {
+        "text": "32π см²",
+        "isCorrect": false
+      },
+      {
+        "text": "64π см²",
+        "isCorrect": true
+      },
+      {
+        "text": "128π см²",
+        "isCorrect": false
+      },
+      {
+        "text": "96π см²",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Шаршының қабырғасы 8: h = 8, r = 4. S бүйір = 2πrh = 64π."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "hard",
+    "topic": "Денелер көлемдері",
+    "text": "Теңбүйірлі трапецияның табандары 6 см және 10 см, ал биіктігі 3 см. Трапецияны оның табандарының орталары арқылы өтетін түзуден айналдырғанда пайда болған фигураның көлемін табыңыз.",
+    "options": [
+      {
+        "text": "51π см³",
+        "isCorrect": false
+      },
+      {
+        "text": "147π см³",
+        "isCorrect": false
+      },
+      {
+        "text": "49π см³",
+        "isCorrect": true
+      },
+      {
+        "text": "34π см³",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Қиық конус: r = 3, R = 5, h = 3. V = πh/3·(R² + Rr + r²) = π·(25 + 15 + 9) = 49π."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "hard",
+    "topic": "Денелер көлемдері",
+    "text": "Табан қабырғасы 6 см, ал бүйір қыры 5 см болатын дұрыс төртбұрышты пирамиданың көлемін табыңыз.",
+    "options": [
+      {
+        "text": "12√5 см³",
+        "isCorrect": false
+      },
+      {
+        "text": "12√7 см³",
+        "isCorrect": true
+      },
+      {
+        "text": "36√7 см³",
+        "isCorrect": false
+      },
+      {
+        "text": "4√7 см³",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "Табан диагоналінің жартысы 3√2; h = √(25 − 18) = √7. V = 1/3·36·√7 = 12√7."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Көпмүшелер",
+    "text": "Өрнекті стандарт түрдегі көпмүше ретінде жазыңыз: 4x³y² − x(3x²y² + xy³)",
+    "options": [
+      {
+        "text": "x²y³ − x³y²",
+        "isCorrect": false
+      },
+      {
+        "text": "7x³y² − x²y³",
+        "isCorrect": false
+      },
+      {
+        "text": "x³y² − x²y³",
+        "isCorrect": true
+      },
+      {
+        "text": "x³y² + x²y³",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "4x³y² − 3x³y² − x²y³ = x³y² − x²y³."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Туынды және оның қолданылуы",
+    "text": "x₀ = 4 нүктесінде y = √x + 1 функциясының графигіне жүргізілген жанаманың теңдеуін жазыңыз",
+    "options": [
+      {
+        "text": "y = x/4 + 2",
+        "isCorrect": true
+      },
+      {
+        "text": "y = 4x − 13",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x/4 + 3",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x/2 + 1",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "y(4) = 3, y′ = 1/(2√x), y′(4) = 1/4. y = 3 + (x − 4)/4 = x/4 + 2."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Дифференциалдық теңдеулер",
+    "text": "Теңдеуді шешіңіз: dy/dx = 2xy",
+    "options": [
+      {
+        "text": "y = C·e^(x²/2)",
+        "isCorrect": false
+      },
+      {
+        "text": "y = C·e^(2x)",
+        "isCorrect": false
+      },
+      {
+        "text": "y = x² + C",
+        "isCorrect": false
+      },
+      {
+        "text": "y = C·e^(x²)",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "dy/y = 2x dx ⇒ ln|y| = x² + C ⇒ y = C·e^(x²)."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Комплекс сандар",
+    "text": "(3 − 2i)(1 + i) көбейтіндісін табыңыз",
+    "options": [
+      {
+        "text": "3 − 2i",
+        "isCorrect": false
+      },
+      {
+        "text": "5 − i",
+        "isCorrect": false
+      },
+      {
+        "text": "1 + i",
+        "isCorrect": false
+      },
+      {
+        "text": "5 + i",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "3 + 3i − 2i − 2i² = 3 + i + 2 = 5 + i."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Дәреже мен түбір. Дәрежелік функция",
+    "text": "Амалдарды орындаңыз: ∛(9 + √17) · ∛(9 − √17)",
+    "options": [
+      {
+        "text": "4",
+        "isCorrect": true
+      },
+      {
+        "text": "8",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "64",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "∛((9 + √17)(9 − √17)) = ∛(81 − 17) = ∛64 = 4."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "easy",
+    "topic": "Алғашқы функция және интеграл",
+    "text": "Анықталмаған интегралды есептеңіз: ∫ (3x² − 4x + 2) dx",
+    "options": [
+      {
+        "text": "x³ − 2x² + 2x + C",
+        "isCorrect": true
+      },
+      {
+        "text": "x³ − 4x² + 2x + C",
+        "isCorrect": false
+      },
+      {
+        "text": "6x − 4 + C",
+        "isCorrect": false
+      },
+      {
+        "text": "x³ − 2x² + C",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Дифференциалдық теңдеулер",
+    "text": "Теңдеуді шешіңіз: y″ − 7y′ + 12y = 0",
+    "options": [
+      {
+        "text": "y = C₁e^(−3x) + C₂e^(−4x)",
+        "isCorrect": false
+      },
+      {
+        "text": "y = e^(3x)(C₁cos 4x + C₂sin 4x)",
+        "isCorrect": false
+      },
+      {
+        "text": "y = (C₁x + C₂)e^(3x)",
+        "isCorrect": false
+      },
+      {
+        "text": "y = C₁e^(3x) + C₂e^(4x)",
+        "isCorrect": true
+      }
+    ],
+    "explanation": "Сипаттауыш теңдеу k² − 7k + 12 = 0, k₁ = 3, k₂ = 4."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "medium",
+    "topic": "Айналу денелері және олардың элементтері",
+    "text": "Конустың осьтік қимасы — қабырғасы 10 см болатын теңқабырғалы үшбұрыш. Конустың толық бетінің ауданын табыңыз.",
+    "options": [
+      {
+        "text": "25π см²",
+        "isCorrect": false
+      },
+      {
+        "text": "100π см²",
+        "isCorrect": false
+      },
+      {
+        "text": "75π см²",
+        "isCorrect": true
+      },
+      {
+        "text": "50π см²",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "r = 5, l = 10. S = πr(r + l) = π·5·15 = 75π."
+  },
+  {
+    "type": "single",
+    "language": "kz",
+    "difficulty": "hard",
+    "topic": "Тригонометриялық функциялар",
+    "text": "Функцияның анықталу облысын табыңыз: y = √(2cos x − 1)",
+    "options": [
+      {
+        "text": "[π/3 + 2πn; 5π/3 + 2πn], n ∈ Z",
+        "isCorrect": false
+      },
+      {
+        "text": "[−π/3 + 2πn; π/3 + 2πn], n ∈ Z",
+        "isCorrect": true
+      },
+      {
+        "text": "(−π/3 + 2πn; π/3 + 2πn), n ∈ Z",
+        "isCorrect": false
+      },
+      {
+        "text": "[−π/6 + 2πn; π/6 + 2πn], n ∈ Z",
+        "isCorrect": false
+      }
+    ],
+    "explanation": "2cos x − 1 ≥ 0 ⇒ cos x ≥ 1/2."
+  }
+]
