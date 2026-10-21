@@ -95,7 +95,9 @@
     "feature3": "Topic breakdown shows students what to work on",
     "feature4": "Question statistics catch wrong answer keys",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "joiningCollege": "You are joining “{name}”",
+    "inviteInvalid": "The invite link is invalid or has expired. You can register without it or ask your colleague for a new one."
   },
   "nav": {
     "subjects": "Subjects",
@@ -103,7 +105,8 @@
     "groups": "Groups",
     "tests": "Tests",
     "exams": "Exams",
-    "myExams": "My exams"
+    "myExams": "My exams",
+    "college": "College"
   },
   "subjects": {
     "title": "Subjects",
@@ -375,5 +378,83 @@
       "negativeDiscrimination": "Strong students get it wrong more often than weak ones — a common sign of a wrong key.",
       "popularDistractor": "A wrong option is chosen more often than the correct one — the key may be mixed up."
     }
+  },
+  "audit": {
+    "question": {
+      "created": "added a question",
+      "updated": "edited a question",
+      "deleted": "deleted a question",
+      "approved": "approved a question"
+    },
+    "questions": {
+      "imported": "imported questions:"
+    },
+    "subject": {
+      "created": "created a subject",
+      "renamed": "renamed a subject",
+      "deleted": "deleted a subject"
+    },
+    "group": {
+      "created": "created a group",
+      "renamed": "renamed a group",
+      "deleted": "deleted a group"
+    },
+    "students": {
+      "added": "added students to group"
+    },
+    "student": {
+      "passwordReset": "reset the password of"
+    },
+    "test": {
+      "created": "built a test",
+      "updated": "edited a test",
+      "deleted": "deleted a test"
+    },
+    "exam": {
+      "created": "assigned an exam",
+      "deleted": "deleted an exam"
+    },
+    "library": {
+      "imported": "added the ready bank"
+    },
+    "organization": {
+      "renamed": "renamed the college to"
+    },
+    "invite": {
+      "created": "created an invite link",
+      "revoked": "revoked the invite link"
+    },
+    "teacher": {
+      "joined": "joined the college",
+      "disabled": "disabled teacher",
+      "enabled": "enabled teacher",
+      "madeOwner": "made co-owner"
+    }
+  },
+  "college": {
+    "subtitle": "Teachers of a college work together: shared groups, questions and exams.",
+    "rename": "Rename",
+    "teachers": "Teachers",
+    "audit": "Activity log",
+    "you": "you",
+    "owner": "Owner",
+    "disabled": "Disabled",
+    "since": "since {date}",
+    "enable": "Enable",
+    "disable": "Disable",
+    "makeOwner": "Make co-owner",
+    "notOwnerHint": "Only the owner can invite colleagues and manage the college.",
+    "inviteTitle": "Invite a colleague",
+    "inviteText": "Send the link via WhatsApp or Telegram. Your colleague will register straight into your college.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "linkOnce": "Save the link now: it will not be shown again — you can only create a new one.",
+    "activeLink": "An invite link is active. If you lost it, create a new one (the old one will stop working).",
+    "validUntil": "Valid until {date}",
+    "createLink": "Create link",
+    "newLink": "New link",
+    "revoke": "Revoke",
+    "auditEmptyTitle": "The log is empty",
+    "auditEmpty": "Teacher actions will appear here: exams, questions, groups and passwords."
   }
 }
