@@ -149,8 +149,35 @@ public class StudentExamService(IAppDbContext db, ICurrentUser currentUser, IIde
             .Where(a => a.OptionIds.Count > 0)
             .ToDictionary(a => a.QuestionId, a => a.OptionIds.ToList());
 
-        var result = attempt.Status == AttemptStatus.Finished ? attempt.GetResult() : null;
+        var finished = attempt.Status == AttemptStatus.Finished;
         return new AttemptViewDto(attempt.Id, exam.Id, exam.Title, attempt.Status, attempt.StartedAt,
-            attempt.Deadline, now, sections, answers, result);
+            attempt.Deadline, now, sections, answers,
+            finished ? attempt.GetResult() : null,
+            finished ? BuildReview(attempt, exam, sections, now) : null);
+    }
+
+    private static AttemptReviewDto BuildReview(
+        Attempt attempt, ExamSession exam, List<StudentSectionDto> sections, DateTimeOffset now)
+    {
+        var scores = AttemptReview.ScoreQuestions(exam.Content, attempt.AnswerMap());
+        var scoreById = scores.ToDictionary(s => s.QuestionId);
+        var revealed = exam.AnswersRevealed(now);
+
+        var questions = new List<ReviewQuestionDto>();
+        var number = 0; // сквозная нумерация, как на экране экзамена
+        foreach (var section in sections)
+        {
+            foreach (var shown in section.Questions)
+            {
+                var q = exam.Content.FindQuestion(shown.Id)!;
+                var score = scoreById[q.Id];
+                questions.Add(new ReviewQuestionDto(q.Id, ++number, score.Score, score.MaxScore,
+                    revealed ? q.Options.Where(o => o.IsCorrect).Select(o => o.Id).ToList() : null,
+                    revealed ? q.Explanation : null));
+            }
+        }
+
+        var availableAt = !revealed && exam.RevealAnswersAfterClose ? exam.EndsAt : (DateTimeOffset?)null;
+        return new AttemptReviewDto(revealed, availableAt, questions, AttemptReview.ScoreTopics(exam.Content, scores));
     }
 }

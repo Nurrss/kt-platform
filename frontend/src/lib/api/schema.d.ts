@@ -1611,6 +1611,13 @@ export interface components {
             createdAt: string;
             blocked: boolean;
         };
+        AttemptReviewDto: {
+            answersRevealed: boolean;
+            /** Format: date-time */
+            answersAvailableAt: null | string;
+            questions: components["schemas"]["ReviewQuestionDto"][];
+            topics: components["schemas"]["TopicScore"][];
+        };
         /** @enum {unknown} */
         AttemptStatus: "inProgress" | "finished" | null;
         AttemptViewDto: {
@@ -1631,6 +1638,7 @@ export interface components {
                 [key: string]: string[];
             };
             result: null | components["schemas"]["ExamResult"];
+            review: null | components["schemas"]["AttemptReviewDto"];
         };
         AuthResponse: {
             accessToken: string;
@@ -1645,6 +1653,8 @@ export interface components {
             startsAt: string;
             /** Format: date-time */
             endsAt: string;
+            /** @default true */
+            revealAnswersAfterClose: boolean;
         };
         CreateFromTemplateRequest: {
             templateKey: string;
@@ -1678,6 +1688,7 @@ export interface components {
             /** Format: int32 */
             passingScore: number;
             state: components["schemas"]["ExamState"];
+            revealAnswersAfterClose: boolean;
         };
         ExamResult: {
             /** Format: int32 */
@@ -1845,6 +1856,18 @@ export interface components {
             email: string;
             password: string;
             organizationName: string;
+        };
+        ReviewQuestionDto: {
+            /** Format: uuid */
+            questionId: string;
+            /** Format: int32 */
+            number: number;
+            /** Format: int32 */
+            score: number;
+            /** Format: int32 */
+            maxScore: number;
+            correctOptionIds: null | string[];
+            explanation: null | string;
         };
         SaveAnswerRequest: {
             /** Format: uuid */
@@ -2021,6 +2044,16 @@ export interface components {
             sections: components["schemas"]["TemplateSection"][];
             /** Format: int32 */
             maxScore?: number;
+        };
+        TopicScore: {
+            section: string;
+            topic: null | string;
+            /** Format: int32 */
+            questions: number;
+            /** Format: int32 */
+            score: number;
+            /** Format: int32 */
+            maxScore: number;
         };
         UserResponse: {
             /** Format: uuid */

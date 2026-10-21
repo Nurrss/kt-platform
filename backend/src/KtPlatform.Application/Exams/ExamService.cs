@@ -31,7 +31,7 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
 
         var now = clock.GetUtcNow();
         var exam = ExamSession.Create(currentUser.RequireUserId(), group.Id, test, questions,
-            request.StartsAt, request.EndsAt, now);
+            request.StartsAt, request.EndsAt, now, request.RevealAnswersAfterClose);
 
         db.ExamSessions.Add(exam);
         await db.SaveChangesAsync(ct);
@@ -92,5 +92,6 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
 
     private static ExamDto ToDto(ExamSession e, string groupName, DateTimeOffset now) => new(
         e.Id, e.Title, e.TestId, e.GroupId, groupName, e.StartsAt, e.EndsAt, e.DurationMinutes,
-        e.Content.Sections.Sum(s => s.Questions.Count), e.Content.MaxScore, e.PassingScore, StateOf(e, now));
+        e.Content.Sections.Sum(s => s.Questions.Count), e.Content.MaxScore, e.PassingScore, StateOf(e, now),
+        e.RevealAnswersAfterClose);
 }

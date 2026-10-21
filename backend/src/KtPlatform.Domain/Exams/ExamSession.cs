@@ -24,12 +24,18 @@ public class ExamSession : Entity
     public ExamContent Content { get; private set; } = null!;
     public DateTimeOffset CreatedAt { get; private set; }
 
+    /// <summary>
+    /// Показывать студентам правильные ответы и пояснения после окончания экзамена.
+    /// До окончания ключи не показываются никогда — иначе первый сдавший перешлёт их остальным.
+    /// </summary>
+    public bool RevealAnswersAfterClose { get; private set; }
+
     private ExamSession() { }
 
     /// <param name="questions">Вопросы теста из банка (по Id).</param>
     public static ExamSession Create(
         Guid authorId, Guid groupId, Test test, IReadOnlyDictionary<Guid, Question> questions,
-        DateTimeOffset startsAt, DateTimeOffset endsAt, DateTimeOffset now)
+        DateTimeOffset startsAt, DateTimeOffset endsAt, DateTimeOffset now, bool revealAnswersAfterClose = true)
     {
         if (endsAt <= startsAt)
             throw new DomainException("Время окончания должно быть позже времени начала.");
@@ -49,7 +55,8 @@ public class ExamSession : Entity
 
                 examQuestions.Add(new ExamQuestion(
                     q.Id, q.Type, q.Context, q.Text, q.Explanation, item.Points,
-                    q.Options.OrderBy(o => o.Order).Select(o => new ExamOption(o.Id, o.Text, o.IsCorrect)).ToList()));
+                    q.Options.OrderBy(o => o.Order).Select(o => new ExamOption(o.Id, o.Text, o.IsCorrect)).ToList(),
+                    q.Topic));
             }
             sections.Add(new ExamSection(section.Title, examQuestions));
         }
@@ -68,10 +75,14 @@ public class ExamSession : Entity
             SectionMinScore = test.SectionMinScore,
             Content = new ExamContent(sections),
             CreatedAt = now,
+            RevealAnswersAfterClose = revealAnswersAfterClose,
         };
     }
 
     public bool IsOpen(DateTimeOffset now) => now >= StartsAt && now < EndsAt;
+
+    /// <summary>Можно ли уже показывать студентам правильные ответы.</summary>
+    public bool AnswersRevealed(DateTimeOffset now) => RevealAnswersAfterClose && now >= EndsAt;
 
     private static string Shorten(string text) => text.Length <= 60 ? text : text[..60] + "…";
 }

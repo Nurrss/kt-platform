@@ -10,7 +10,8 @@ public enum ExamState
     Closed,
 }
 
-public record CreateExamRequest(Guid TestId, Guid GroupId, DateTimeOffset StartsAt, DateTimeOffset EndsAt);
+public record CreateExamRequest(
+    Guid TestId, Guid GroupId, DateTimeOffset StartsAt, DateTimeOffset EndsAt, bool RevealAnswersAfterClose = true);
 
 public record ExamDto(
     Guid Id,
@@ -24,7 +25,8 @@ public record ExamDto(
     int QuestionCount,
     int MaxScore,
     int PassingScore,
-    ExamState State);
+    ExamState State,
+    bool RevealAnswersAfterClose);
 
 /// <summary>Строка результатов: один студент группы.</summary>
 public record ExamResultRowDto(

@@ -15,7 +15,8 @@ public record ExamQuestion(
     string Text,
     string? Explanation,
     int Points,
-    List<ExamOption> Options);
+    List<ExamOption> Options,
+    string? Topic = null); // в экзаменах, назначенных до появления тем в снимке, — null
 
 public record ExamSection(string Title, List<ExamQuestion> Questions)
 {

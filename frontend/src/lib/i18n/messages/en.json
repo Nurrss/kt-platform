@@ -203,7 +203,9 @@
     "score": "Score",
     "result": "Result",
     "passed": "Passed",
-    "failed": "Failed"
+    "failed": "Failed",
+    "revealAnswers": "Show students the correct answers after the exam ends",
+    "revealAnswersHint": "Until then, students only see their own answer and score for each question."
   },
   "student": {
     "title": "My exams",
@@ -241,7 +243,20 @@
     "sectionFailed": "below minimum",
     "backToList": "Back to my exams",
     "questions": "Questions",
-    "finishShort": "Finish"
+    "finishShort": "Finish",
+    "topicsTitle": "By topic",
+    "noTopic": "No topic",
+    "reviewTitle": "Your answers",
+    "answersRevealed": "Correct answers are available. Tap a question number to see the review.",
+    "answersAt": "Tap a question number to see your answer. Correct answers will be shown after the exam ends: {date}.",
+    "answersHidden": "Tap a question number to see your answer. The teacher does not show correct answers for this exam.",
+    "legendFull": "full score",
+    "legendPartial": "partial",
+    "legendZero": "0 points",
+    "yourChoice": "your choice",
+    "yourAnswer": "Your answer",
+    "noAnswer": "no answer",
+    "explanation": "Explanation"
   },
   "admin": {
     "title": "Platform overview",

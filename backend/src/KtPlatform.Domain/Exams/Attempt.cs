@@ -121,8 +121,7 @@ public class Attempt : Entity
         if (Status == AttemptStatus.Finished)
             return GetResult();
 
-        var answers = _answers.ToDictionary(a => a.QuestionId, a => (IReadOnlyCollection<Guid>)a.OptionIds);
-        var result = ExamScoring.Score(session.Content, answers, session.PassingScore, session.SectionMinScore);
+        var result = ExamScoring.Score(session.Content, AnswerMap(), session.PassingScore, session.SectionMinScore);
 
         Status = AttemptStatus.Finished;
         // Если попытку закрыли «задним числом» (истекла) — фиксируем время дедлайна, а не текущее.
@@ -133,6 +132,10 @@ public class Attempt : Entity
         SectionScores = result.Sections;
         return result;
     }
+
+    /// <summary>Ответы студента: вопрос → выбранные варианты.</summary>
+    public IReadOnlyDictionary<Guid, IReadOnlyCollection<Guid>> AnswerMap() =>
+        _answers.ToDictionary(a => a.QuestionId, a => (IReadOnlyCollection<Guid>)a.OptionIds);
 
     public ExamResult GetResult()
     {

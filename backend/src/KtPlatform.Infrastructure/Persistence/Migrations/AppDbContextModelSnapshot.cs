@@ -137,6 +137,10 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("passing_score");
 
+                    b.Property<bool>("RevealAnswersAfterClose")
+                        .HasColumnType("boolean")
+                        .HasColumnName("reveal_answers_after_close");
+
                     b.Property<int>("SectionMinScore")
                         .HasColumnType("integer")
                         .HasColumnName("section_min_score");

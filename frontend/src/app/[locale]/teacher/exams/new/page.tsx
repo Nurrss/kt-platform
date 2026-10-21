@@ -36,6 +36,7 @@ export default function NewExamPage() {
   const [window_] = useState(defaultWindow);
   const [startsAt, setStartsAt] = useState(window_.start);
   const [endsAt, setEndsAt] = useState(window_.end);
+  const [revealAnswers, setRevealAnswers] = useState(true);
 
   const effectiveTestId = testId || tests.data?.[0]?.id || "";
   const effectiveGroupId = groupId || groups.data?.[0]?.id || "";
@@ -50,6 +51,7 @@ export default function NewExamPage() {
             // Местное время из поля → ISO с часовым поясом; сервер хранит в UTC.
             startsAt: new Date(startsAt).toISOString(),
             endsAt: new Date(endsAt).toISOString(),
+            revealAnswersAfterClose: revealAnswers,
           },
         }),
       ),
@@ -102,6 +104,18 @@ export default function NewExamPage() {
                 <Input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} required />
               </Field>
             </div>
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 size-4 accent-[var(--primary)]"
+                checked={revealAnswers}
+                onChange={(e) => setRevealAnswers(e.target.checked)}
+              />
+              <span>
+                {t("exams.revealAnswers")}
+                <span className="block text-muted">{t("exams.revealAnswersHint")}</span>
+              </span>
+            </label>
           </Card>
           <Alert tone="info">{t("exams.windowHint")}</Alert>
           <ErrorAlert error={create.error} />

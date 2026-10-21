@@ -43,7 +43,27 @@ public record AttemptViewDto(
     DateTimeOffset ServerNow, // фронт сверяет свои часы с сервером для таймера
     List<StudentSectionDto> Sections,
     Dictionary<Guid, List<Guid>> Answers,
-    ExamResult? Result);
+    ExamResult? Result,
+    AttemptReviewDto? Review); // только у завершённой попытки
+
+/// <summary>
+/// Разбор вопроса после экзамена. Number — номер вопроса, как его видел студент (сквозной по всем разделам).
+/// CorrectOptionIds и Explanation заполнены, только когда экзамен закрыт и учитель разрешил показывать ключи.
+/// </summary>
+public record ReviewQuestionDto(
+    Guid QuestionId,
+    int Number,
+    int Score,
+    int MaxScore,
+    List<Guid>? CorrectOptionIds,
+    string? Explanation);
+
+/// <param name="AnswersAvailableAt">Когда откроются правильные ответы; null — уже открыты или учитель их не показывает.</param>
+public record AttemptReviewDto(
+    bool AnswersRevealed,
+    DateTimeOffset? AnswersAvailableAt,
+    List<ReviewQuestionDto> Questions,
+    IReadOnlyList<TopicScore> Topics);
 
 public record SaveAnswerRequest(Guid QuestionId, List<Guid> OptionIds);
 

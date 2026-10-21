@@ -31,7 +31,7 @@ export default function AttemptPage() {
   if (attempt.error) return <ErrorAlert error={attempt.error} />;
 
   const { view, clockOffset } = attempt.data;
-  if (view.status === "finished" && view.result) return <AttemptResult title={view.examTitle} result={view.result} />;
+  if (view.status === "finished" && view.result) return <AttemptResult view={view} />;
 
   return <ExamRunner view={view} clockOffset={clockOffset} onFinished={reload} />;
 }
