@@ -76,6 +76,14 @@ gunzip -c backups/kt_2026-10-15_0300.sql.gz | \
   docker compose -f docker-compose.prod.yml exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
+## Мониторинг: уведомления в Telegram
+
+1. В [@BotFather](https://t.me/BotFather): `/newbot` → токен бота.
+2. Напишите своему боту любое сообщение, затем откройте
+   `https://api.telegram.org/bot<ТОКЕН>/getUpdates` — в ответе `"chat":{"id": ...}` — это chat id.
+3. Ошибки сервера (500): в `.env` впишите `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`, затем
+   `docker compose -f docker-compose.prod.yml up -d`. Одинаковые ошибки приходят не чаще раза в 10 минут.
+
 ## Логи и диагностика
 
 ```bash

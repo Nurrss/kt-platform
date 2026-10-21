@@ -57,6 +57,19 @@ npx wrangler deploy
 `/health` не обращается к базе — Neon при этом спокойно засыпает и не тратит лимит.
 Первый запрос к базе после простоя может занять ~1 секунду.
 
+## Мониторинг: уведомления в Telegram
+
+Бот и chat id — как в [DEPLOY.md](DEPLOY.md) (раздел «Мониторинг»). Дальше:
+
+- **Ошибки сервера (500):** Render → kt-platform-api → Environment → добавить
+  `Alerts__TelegramBotToken` и `Alerts__TelegramChatId`.
+- **Сайт не отвечает:** keep-alive Worker пришлёт сообщение, если `/health` не ответил:
+  ```bash
+  cd deploy/keepalive
+  npx wrangler secret put TELEGRAM_BOT_TOKEN
+  npx wrangler secret put TELEGRAM_CHAT_ID
+  ```
+
 ## Обновление
 
 `git push` в основную ветку — Render и Vercel пересобирают всё сами.

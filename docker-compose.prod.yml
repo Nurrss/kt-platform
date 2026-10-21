@@ -29,6 +29,9 @@ services:
       # Админ платформы создаётся при первом запуске (если такого email ещё нет).
       Seed__AdminEmail: ${ADMIN_EMAIL:-}
       Seed__AdminPassword: ${ADMIN_PASSWORD:-}
+      # Необязательно: уведомления об ошибках сервера в Telegram (см. DEPLOY.md → Мониторинг).
+      Alerts__TelegramBotToken: ${TELEGRAM_BOT_TOKEN:-}
+      Alerts__TelegramChatId: ${TELEGRAM_CHAT_ID:-}
     depends_on:
       db:
         condition: service_healthy

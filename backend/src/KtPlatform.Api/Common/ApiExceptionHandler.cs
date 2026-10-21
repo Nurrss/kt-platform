@@ -11,7 +11,7 @@ namespace KtPlatform.Api.Common;
 /// Превращает наши исключения в понятные HTTP-ответы (формат ProblemDetails).
 /// Благодаря этому в эндпоинтах не нужен try/catch.
 /// </summary>
-public class ApiExceptionHandler(IProblemDetailsService problemDetails) : IExceptionHandler
+public class ApiExceptionHandler(IProblemDetailsService problemDetails, TelegramAlerts alerts) : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
     {
@@ -33,7 +33,10 @@ public class ApiExceptionHandler(IProblemDetailsService problemDetails) : IExcep
             _ => null, // неизвестная ошибка → стандартный 500
         };
         if (problem is null)
+        {
+            alerts.ServerError(context, exception); // непредвиденная ошибка — сообщаем разработчику
             return false;
+        }
 
         context.Response.StatusCode = problem.Status!.Value;
         return await problemDetails.TryWriteAsync(new ProblemDetailsContext
