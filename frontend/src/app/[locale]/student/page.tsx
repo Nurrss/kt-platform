@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { ArrowRight, CalendarClock, ClipboardList, Eye, FileText, Play } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
@@ -24,7 +25,7 @@ export default function MyExamsPage() {
       ) : exams.error ? (
         <ErrorAlert error={exams.error} />
       ) : exams.data.length === 0 ? (
-        <EmptyState>{t("student.empty")}</EmptyState>
+        <EmptyState icon={ClipboardList}>{t("student.empty")}</EmptyState>
       ) : (
         <div className="space-y-3">
           {/* Сначала то, что можно сдавать прямо сейчас, — ученику не нужно искать. */}
@@ -62,14 +63,16 @@ function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
     <Card className={cx(isActionable(exam) && "border-primary shadow-sm")}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-lg font-semibold">{exam.title}</span>
             <ExamStateBadge state={exam.state} />
           </div>
-          <div className="mt-1 text-sm text-muted">
+          <div className="mt-2 flex items-center gap-2 text-sm text-muted">
+            <FileText className="size-4 shrink-0" aria-hidden />
             {t("student.info", { q: exam.questionCount, m: exam.durationMinutes, p: exam.maxScore })}
           </div>
-          <div className="text-sm text-muted">
+          <div className="mt-1 flex items-center gap-2 text-sm text-muted">
+            <CalendarClock className="size-4 shrink-0" aria-hidden />
             {exam.state === "upcoming"
               ? t("student.startsAt", { date: formatDate(exam.startsAt) })
               : t("student.endsAt", { date: formatDate(exam.endsAt) })}
@@ -79,7 +82,7 @@ function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
         <div className="flex items-center gap-3">
           {finished && exam.score != null && (
             <>
-              <span className="text-lg font-semibold">
+              <span className="text-lg font-semibold tabular-nums">
                 {exam.score} / {exam.maxScore}
               </span>
               <Badge tone={exam.passed ? "success" : "danger"}>
@@ -89,12 +92,18 @@ function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
           )}
           {finished && exam.attemptId && (
             <Button variant="secondary" onClick={openAttempt}>
-              {t("student.viewResult")}
+              <Eye aria-hidden /> {t("student.viewResult")}
             </Button>
           )}
-          {inProgress && <Button onClick={openAttempt}>{t("student.continue")}</Button>}
+          {inProgress && (
+            <Button onClick={openAttempt}>
+              {t("student.continue")} <ArrowRight aria-hidden />
+            </Button>
+          )}
           {!exam.attemptId && exam.state === "open" && !confirming && (
-            <Button onClick={() => setConfirming(true)}>{t("student.start")}</Button>
+            <Button onClick={() => setConfirming(true)}>
+              <Play aria-hidden /> {t("student.start")}
+            </Button>
           )}
         </div>
       </div>
@@ -104,7 +113,7 @@ function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
           <Alert tone="info">{t("student.startConfirm")}</Alert>
           <div className="flex gap-2">
             <Button onClick={() => start.mutate()} loading={start.isPending}>
-              {t("student.start")}
+              <Play aria-hidden /> {t("student.start")}
             </Button>
             <Button variant="secondary" onClick={() => setConfirming(false)}>
               {t("common.cancel")}

@@ -1,9 +1,10 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, CalendarDays, ClipboardList, Plus, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
-import { Button, Card, ConfirmButton, ErrorAlert, Loading, PageHeader } from "@/components/ui";
+import { Button, Card, ConfirmButton, EmptyState, ErrorAlert, Loading, PageHeader, ProgressBar } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
@@ -19,7 +20,9 @@ export default function ExamsPage() {
         subtitle={t("exams.subtitle")}
         actions={
           <Link href={href("/teacher/exams/new")}>
-            <Button>+ {t("exams.new")}</Button>
+            <Button>
+              <Plus aria-hidden /> {t("exams.new")}
+            </Button>
           </Link>
         }
       />
@@ -28,11 +31,23 @@ export default function ExamsPage() {
       ) : exams.error ? (
         <ErrorAlert error={exams.error} />
       ) : exams.data.length === 0 ? (
-        <FirstExam />
+        <EmptyState
+          icon={ClipboardList}
+          title={t("exams.firstTitle")}
+          action={
+            <Link href={href("/teacher/exams/new")}>
+              <Button size="lg">
+                {t("exams.firstButton")} <ArrowRight aria-hidden />
+              </Button>
+            </Link>
+          }
+        >
+          {t("exams.firstHint")}
+        </EmptyState>
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {exams.data.map((exam) => (
-            <ExamRow key={exam.id} exam={exam} />
+            <ExamCard key={exam.id} exam={exam} />
           ))}
         </div>
       )}
@@ -40,22 +55,7 @@ export default function ExamsPage() {
   );
 }
 
-/** Пустой кабинет: одна понятная кнопка вместо пустой таблицы. */
-function FirstExam() {
-  const t = useT();
-  const href = useHref();
-  return (
-    <Card className="mx-auto max-w-xl py-10 text-center">
-      <div className="text-lg font-semibold">{t("exams.firstTitle")}</div>
-      <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t("exams.firstHint")}</p>
-      <Link href={href("/teacher/exams/new")} className="mt-5 inline-block">
-        <Button>{t("exams.firstButton")} →</Button>
-      </Link>
-    </Card>
-  );
-}
-
-function ExamRow({ exam }: { exam: Schemas["ExamDto"] }) {
+function ExamCard({ exam }: { exam: Schemas["ExamDto"] }) {
   const t = useT();
   const href = useHref();
   const formatDate = useFormatDate();
@@ -66,34 +66,48 @@ function ExamRow({ exam }: { exam: Schemas["ExamDto"] }) {
   });
 
   return (
-    <Card className="p-4">
-      <div className="flex flex-wrap items-center gap-4">
-        <div className="min-w-0 flex-1 basis-full sm:basis-64">
-          <div className="flex flex-wrap items-center gap-2">
-            <Link href={href(`/teacher/exams/${exam.id}`)} className="font-semibold hover:text-primary">
-              {exam.title}
-            </Link>
-            <ExamStateBadge state={exam.state} />
-          </div>
-          <div className="mt-1 text-sm text-muted">
-            {exam.groupName} · {formatDate(exam.startsAt)} — {formatDate(exam.endsAt)}
-          </div>
-          <div className="text-xs text-muted">
-            {t("student.info", { q: exam.questionCount, m: exam.durationMinutes, p: exam.maxScore })}
-          </div>
+    <Card className="flex flex-col gap-4 p-4 transition-colors hover:border-border-strong">
+      <div className="flex items-start justify-between gap-3">
+        <Link href={href(`/teacher/exams/${exam.id}`)} className="min-w-0 font-semibold hover:text-primary">
+          <span className="line-clamp-2">{exam.title}</span>
+        </Link>
+        <ExamStateBadge state={exam.state} />
+      </div>
+
+      <div className="space-y-1.5 text-sm text-muted">
+        <div className="flex items-center gap-2">
+          <Users className="size-4 shrink-0" aria-hidden />
+          <span className="truncate">{exam.groupName}</span>
         </div>
-        <div className="flex gap-2">
-          <Link href={href(`/teacher/exams/${exam.id}`)}>
-            <Button variant="secondary">{t("exams.results")}</Button>
-          </Link>
-          <ConfirmButton onConfirm={() => remove.mutate()} loading={remove.isPending}>
-            {t("common.delete")}
-          </ConfirmButton>
+        <div className="flex items-center gap-2">
+          <CalendarDays className="size-4 shrink-0" aria-hidden />
+          <span className="truncate">
+            {formatDate(exam.startsAt)} — {formatDate(exam.endsAt)}
+          </span>
         </div>
       </div>
-      <div className="mt-2 empty:hidden">
-        <ErrorAlert error={remove.error} />
+
+      <div>
+        <div className="mb-1.5 flex justify-between text-xs text-muted">
+          <span>{t("exams.progress")}</span>
+          <span className="tabular-nums">
+            {exam.finishedCount} / {exam.studentCount}
+          </span>
+        </div>
+        <ProgressBar value={exam.finishedCount} max={exam.studentCount} tone={exam.state === "closed" ? "neutral" : "primary"} />
       </div>
+
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
+        <ConfirmButton size="sm" onConfirm={() => remove.mutate()} loading={remove.isPending}>
+          <Trash2 aria-hidden /> {t("common.delete")}
+        </ConfirmButton>
+        <Link href={href(`/teacher/exams/${exam.id}`)}>
+          <Button variant="secondary" size="sm">
+            {t("exams.results")} <ArrowRight aria-hidden />
+          </Button>
+        </Link>
+      </div>
+      <ErrorAlert error={remove.error} />
     </Card>
   );
 }

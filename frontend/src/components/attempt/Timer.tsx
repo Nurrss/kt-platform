@@ -1,5 +1,6 @@
 "use client";
 
+import { Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cx } from "@/components/ui";
 
@@ -37,7 +38,13 @@ export function Timer({ deadline, clockOffset, onExpire }: { deadline: string; c
 
   const warning = left !== null && left < 5 * 60 * 1000;
   return (
-    <span className={cx("font-mono text-xl font-semibold tabular-nums", warning ? "text-danger" : "text-foreground")}>
+    <span
+      className={cx(
+        "inline-flex items-center gap-1.5 font-mono text-xl font-semibold tabular-nums",
+        warning ? "animate-pulse text-danger" : "text-foreground",
+      )}
+    >
+      <Clock className="size-4 shrink-0 opacity-60" aria-hidden />
       {left === null ? "--:--" : format(left)}
     </span>
   );

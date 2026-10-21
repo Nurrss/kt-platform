@@ -1,45 +1,85 @@
 @import "tailwindcss";
 
-/* Цвета интерфейса — в одном месте. Тёмная тема включается по настройке системы. */
+/*
+ * Цвета интерфейса — в одном месте. Тема задаётся атрибутом data-theme на <html>:
+ * его ставит скрипт в layout ещё до отрисовки (выбор пользователя или настройка системы).
+ * Без JavaScript работает настройка системы (@media ниже).
+ */
 :root {
-  --background: #f6f7f9;
+  color-scheme: light;
+  --background: #f4f6f9;
   --surface: #ffffff;
-  --foreground: #1a1d23;
-  --muted: #667085;
-  --border: #e4e7ec;
-  --primary: #1f6feb;
+  --surface-muted: #f8fafc;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
   --primary-foreground: #ffffff;
-  --success: #12805c;
-  --danger: #c4320a;
-  --warning: #b54708;
+  --success: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b0e14;
+  --surface: #131721;
+  --surface-muted: #181d29;
+  --foreground: #e6e9ef;
+  --muted: #8e97a8;
+  --border: #242a37;
+  --border-strong: #333b4c;
+  --primary: #5b8dff;
+  --primary-hover: #7aa2ff;
+  --primary-foreground: #0b0e14;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --shadow: none;
+}
+
+/* Без JavaScript (или до первого выбора) — по настройке системы. Значения те же, что выше. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f1115;
-    --surface: #171a21;
-    --foreground: #e6e8ec;
-    --muted: #98a2b3;
-    --border: #2a2f3a;
-    --primary: #4c8dff;
-    --primary-foreground: #ffffff;
-    --success: #32d583;
-    --danger: #f97066;
-    --warning: #fdb022;
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #0b0e14;
+    --surface: #131721;
+    --surface-muted: #181d29;
+    --foreground: #e6e9ef;
+    --muted: #8e97a8;
+    --border: #242a37;
+    --border-strong: #333b4c;
+    --primary: #5b8dff;
+    --primary-hover: #7aa2ff;
+    --primary-foreground: #0b0e14;
+    --success: #34d399;
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --shadow: none;
   }
 }
+
+/* dark: в Tailwind — по выбранной теме, а не только по системе. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
+  --shadow-card: var(--shadow);
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -48,10 +88,28 @@ body {
   color: var(--foreground);
 }
 
-/* Печать логинов/паролей: прячем навигацию и кнопки. */
+/* Плавная смена темы, но без анимации при загрузке страницы. */
+html.theme-ready body,
+html.theme-ready .bg-surface,
+html.theme-ready .border-border {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* Печать логинов/паролей: прячем навигацию и кнопки, печатаем в светлых цветах. */
 @media print {
   .no-print {
     display: none !important;
+  }
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --foreground: #000000;
+    --muted: #444444;
+    --border: #cccccc;
   }
   body {
     background: white;

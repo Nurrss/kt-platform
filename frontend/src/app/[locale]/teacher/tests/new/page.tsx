@@ -60,7 +60,7 @@ export default function NewTestPage() {
 
   return (
     <>
-      <PageHeader title={t("tests.newTitle")} />
+      <PageHeader back={{ href: href("/teacher/tests"), label: t("tests.title") }} title={t("tests.newTitle")} />
       <form
         className="max-w-2xl space-y-4"
         onSubmit={(e) => {
@@ -78,7 +78,7 @@ export default function NewTestPage() {
               ))}
             </Select>
           </Field>
-          <div className="rounded-lg bg-background p-3 text-sm text-muted">
+          <div className="rounded-lg border border-border bg-surface-muted p-3 text-sm text-muted">
             {t("tests.templateInfo", {
               q: questionCount,
               p: maxScore,

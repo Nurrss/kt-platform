@@ -27,7 +27,8 @@
     "next": "Next",
     "notFound": "Page not found",
     "goHome": "Go home",
-    "close": "Close"
+    "close": "Close",
+    "menu": "Menu"
   },
   "enums": {
     "questionType": {
@@ -86,7 +87,15 @@
     "loginLink": "Sign in",
     "blocked": "This account is blocked. Contact the administrator.",
     "tooManyAttempts": "Too many failed attempts. Wait 5 minutes and try again.",
-    "sessionExpired": "Your session has expired. Sign in again — saved answers are kept."
+    "sessionExpired": "Your session has expired. Sign in again — saved answers are kept.",
+    "heroTitle": "College UNT practice tests in minutes",
+    "heroText": "A ready-made question bank, online exams and a detailed review of results.",
+    "feature1": "Ready UNT-format question bank — nothing to prepare",
+    "feature2": "Server-side timer and autosave — no answer gets lost",
+    "feature3": "Topic breakdown shows students what to work on",
+    "feature4": "Question statistics catch wrong answer keys",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "nav": {
     "subjects": "Subjects",
@@ -210,7 +219,10 @@
     "revealAnswersHint": "Until then, students only see their own answer and score for each question.",
     "firstTitle": "Create your first exam",
     "firstHint": "A ready-made UNT question bank is already here — just pick a group and a time. It takes a couple of minutes.",
-    "firstButton": "New exam"
+    "firstButton": "New exam",
+    "progress": "Finished",
+    "tabStudents": "Students",
+    "tabQuestions": "Questions"
   },
   "student": {
     "title": "My exams",
@@ -327,5 +339,41 @@
     "createdTitle": "Exam created",
     "createdHint": "Give the students of “{group}” their logins and passwords — they are shown only now. Printing the cards is easiest.",
     "toExam": "Go to the exam"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "roles": {
+    "admin": "Platform admin",
+    "teacher": "Teacher",
+    "student": "Student"
+  },
+  "stats": {
+    "emptyTitle": "No data yet",
+    "emptyText": "Statistics will appear once students finish the exam.",
+    "fewAttempts": "Finished attempts: {n}. Questions will be flagged after {min} attempts — with fewer, conclusions are random.",
+    "flaggedSummary": "Questions worth checking: {n}. The usual cause is a wrong answer key or unclear wording.",
+    "allGood": "Attempts: {n}. No suspicious questions found.",
+    "onlyFlagged": "Only flagged ({n})",
+    "correct": "Correct",
+    "discrimination": "Discrimination",
+    "discriminationHint": "How much more often strong students answer correctly than weak ones. Good is 0.3 and above; below zero is a red flag.",
+    "choices": "How students answered",
+    "key": "Correct answer",
+    "flag": {
+      "tooHard": "Too hard",
+      "tooEasy": "Too easy",
+      "negativeDiscrimination": "Strong students miss it",
+      "popularDistractor": "Wrong option more popular"
+    },
+    "flagHint": {
+      "tooHard": "Fewer than 20% answered correctly: check the key or simplify the wording.",
+      "tooEasy": "Almost everyone answered correctly: the question does not test anything.",
+      "negativeDiscrimination": "Strong students get it wrong more often than weak ones — a common sign of a wrong key.",
+      "popularDistractor": "A wrong option is chosen more often than the correct one — the key may be mixed up."
+    }
   }
 }

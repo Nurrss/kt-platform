@@ -1,14 +1,16 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Tags } from "lucide-react";
 import { useState } from "react";
 import { Button, Card, ConfirmButton, EmptyState, ErrorAlert, Input, Loading, PageHeader } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useSubjects } from "@/lib/hooks/useSubjects";
-import { useT } from "@/lib/i18n/provider";
+import { useHref, useT } from "@/lib/i18n/provider";
 
 export default function SubjectsPage() {
   const t = useT();
+  const href = useHref();
   const queryClient = useQueryClient();
   const subjects = useSubjects();
   const [name, setName] = useState("");
@@ -25,7 +27,11 @@ export default function SubjectsPage() {
 
   return (
     <>
-      <PageHeader title={t("subjects.title")} subtitle={t("subjects.subtitle")} />
+      <PageHeader
+        back={{ href: href("/teacher/questions"), label: t("nav.questions") }}
+        title={t("subjects.title")}
+        subtitle={t("subjects.subtitle")}
+      />
 
       <form
         className="mb-6 flex gap-2"
@@ -48,7 +54,7 @@ export default function SubjectsPage() {
       ) : subjects.error ? (
         <ErrorAlert error={subjects.error} />
       ) : subjects.data.length === 0 ? (
-        <EmptyState>{t("subjects.empty")}</EmptyState>
+        <EmptyState icon={Tags}>{t("subjects.empty")}</EmptyState>
       ) : (
         <div className="space-y-2">
           {subjects.data.map((s) => (

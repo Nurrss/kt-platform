@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, FileJson, Upload } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Alert, Button, Card, ErrorAlert, Field, Loading, PageHeader, Select, Textarea } from "@/components/ui";
@@ -106,9 +107,9 @@ export default function ImportQuestionsPage() {
             <Field label="JSON">
               <Textarea value={json} onChange={(e) => setJson(e.target.value)} className="min-h-80 font-mono text-xs" required />
             </Field>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-primary">
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border-strong px-3 text-sm font-medium text-primary hover:bg-primary/5">
               <input type="file" accept=".json,application/json" className="hidden" onChange={(e) => loadFile(e.target.files?.[0])} />
-              📄 {t("import.file")}
+              <FileJson className="size-4" aria-hidden /> {t("import.file")}
             </label>
           </Card>
 
@@ -116,8 +117,8 @@ export default function ImportQuestionsPage() {
           {importQuestions.isSuccess && (
             <Alert tone="success">
               {t("import.success", { n: importQuestions.data.imported })}{" "}
-              <Link href={href("/teacher/questions")} className="underline">
-                {t("questions.title")} →
+              <Link href={href("/teacher/questions")} className="inline-flex items-center gap-1 font-medium underline">
+                {t("questions.title")} <ArrowRight className="size-3.5" aria-hidden />
               </Link>
             </Alert>
           )}
@@ -136,13 +137,13 @@ export default function ImportQuestionsPage() {
           )}
 
           <Button type="submit" loading={importQuestions.isPending} disabled={!effectiveSubjectId}>
-            {t("import.button")}
+            <Upload aria-hidden /> {t("import.button")}
           </Button>
         </form>
 
         <Card className="h-fit">
           <div className="mb-2 text-sm font-medium">{t("import.example")}</div>
-          <pre className="overflow-x-auto whitespace-pre text-xs text-muted">{example}</pre>
+          <pre className="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs whitespace-pre text-muted">{example}</pre>
         </Card>
       </div>
     </>

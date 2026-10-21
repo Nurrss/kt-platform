@@ -1,6 +1,7 @@
 "use client";
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check, Circle, CircleCheck, FileStack, Library, Pencil, Plus, Search, Tags, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorAlert, Input, Loading, PageHeader, Pager, Select } from "@/components/ui";
@@ -61,23 +62,34 @@ export default function QuestionsPage() {
         actions={
           <>
             <Link href={href("/teacher/subjects")}>
-              <Button variant="ghost">{t("nav.subjects")}</Button>
+              <Button variant="ghost">
+                <Tags aria-hidden /> {t("nav.subjects")}
+              </Button>
             </Link>
             <Link href={href("/teacher/tests")}>
-              <Button variant="ghost">{t("nav.tests")}</Button>
+              <Button variant="ghost">
+                <FileStack aria-hidden /> {t("nav.tests")}
+              </Button>
             </Link>
             <Link href={href("/teacher/questions/import")}>
-              <Button variant="secondary">{t("questions.import")}</Button>
+              <Button variant="secondary">
+                <Upload aria-hidden /> {t("questions.import")}
+              </Button>
             </Link>
             <Link href={href("/teacher/questions/new")}>
-              <Button>+ {t("questions.new")}</Button>
+              <Button>
+                <Plus aria-hidden /> {t("questions.new")}
+              </Button>
             </Link>
           </>
         }
       />
 
       <Card className="mb-4 grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-6">
-        <Input placeholder={t("common.search")} value={filters.search} onChange={setFilter("search")} className="col-span-2 sm:col-span-3 lg:col-span-1" />
+        <div className="relative col-span-2 sm:col-span-3 lg:col-span-1">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <Input placeholder={t("common.search")} value={filters.search} onChange={setFilter("search")} className="pl-9" />
+        </div>
         <Select value={filters.subjectId} onChange={setFilter("subjectId")} aria-label={t("questions.subject")}>
           <option value="">{t("questions.subject")}: {t("common.all")}</option>
           {subjects.data?.map((s) => (
@@ -98,7 +110,7 @@ export default function QuestionsPage() {
         <ErrorAlert error={questions.error} />
       ) : questions.data.items.length === 0 ? (
         <>
-          <EmptyState>{t("questions.empty")}</EmptyState>
+          <EmptyState icon={Library}>{t("questions.empty")}</EmptyState>
           <Pager page={page} total={questions.data.total} pageSize={PAGE_SIZE} onChange={setPage} />
         </>
       ) : (
@@ -165,8 +177,8 @@ function QuestionCard({ question: q, subjectName }: { question: Schemas["Questio
 
   return (
     <Card className="p-4">
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <Badge tone={q.status === "approved" ? "success" : "warning"}>{t(`enums.questionStatus.${q.status}`)}</Badge>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        {q.status === "draft" && <Badge tone="warning">{t(`enums.questionStatus.${q.status}`)}</Badge>}
         <Badge tone="primary">{t(`enums.questionType.${q.type}`)}</Badge>
         <Badge>{t(`enums.language.${q.language}`)}</Badge>
         <Badge>{t(`enums.difficulty.${q.difficulty}`)}</Badge>
@@ -175,26 +187,33 @@ function QuestionCard({ question: q, subjectName }: { question: Schemas["Questio
           {q.topic && ` · ${q.topic}`}
         </span>
       </div>
-      {q.context && <p className="mb-2 whitespace-pre-wrap rounded-lg bg-background p-3 text-sm text-muted">{q.context}</p>}
+      {q.context && <p className="mb-2 rounded-lg bg-surface-muted p-3 text-sm whitespace-pre-wrap text-muted">{q.context}</p>}
       <p className="whitespace-pre-wrap font-medium">{q.text}</p>
-      <ul className="mt-2 space-y-1 text-sm">
+      <ul className="mt-3 space-y-1.5 text-sm">
         {q.options.map((o, i) => (
-          <li key={i} className={o.isCorrect ? "font-medium text-success" : "text-muted"}>
-            {o.isCorrect ? "✓" : "○"} {o.text}
+          <li key={i} className={o.isCorrect ? "flex gap-2 font-medium text-success" : "flex gap-2 text-muted"}>
+            {o.isCorrect ? (
+              <CircleCheck className="mt-0.5 size-4 shrink-0" aria-label={t("stats.key")} />
+            ) : (
+              <Circle className="mt-0.5 size-4 shrink-0" aria-hidden />
+            )}
+            <span>{o.text}</span>
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
         {q.status === "draft" && (
-          <Button onClick={() => approve.mutate()} loading={approve.isPending}>
-            {t("questions.approve")}
+          <Button size="sm" onClick={() => approve.mutate()} loading={approve.isPending}>
+            <Check aria-hidden /> {t("questions.approve")}
           </Button>
         )}
         <Link href={href(`/teacher/questions/${q.id}`)}>
-          <Button variant="ghost">{t("common.edit")}</Button>
+          <Button variant="ghost" size="sm">
+            <Pencil aria-hidden /> {t("common.edit")}
+          </Button>
         </Link>
-        <ConfirmButton onConfirm={() => remove.mutate()} loading={remove.isPending}>
-          {t("common.delete")}
+        <ConfirmButton size="sm" onConfirm={() => remove.mutate()} loading={remove.isPending}>
+          <Trash2 aria-hidden /> {t("common.delete")}
         </ConfirmButton>
       </div>
       <div className="mt-2 empty:hidden">

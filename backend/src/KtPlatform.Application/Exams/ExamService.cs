@@ -11,8 +11,15 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
     {
         var exams = await db.ExamSessions.AsNoTracking().OrderByDescending(e => e.StartsAt).ToListAsync(ct);
         var groupNames = await db.Groups.ToDictionaryAsync(g => g.Id, g => g.Name, ct);
+        var studentCounts = await identity.CountStudentsByGroupAsync(currentUser.RequireOrganizationId(), ct);
+        var finishedCounts = await db.Attempts
+            .Where(a => a.Status == AttemptStatus.Finished)
+            .GroupBy(a => a.ExamSessionId)
+            .Select(g => new { g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.Key, x => x.Count, ct);
         var now = clock.GetUtcNow();
-        return exams.Select(e => ToDto(e, groupNames.GetValueOrDefault(e.GroupId, "?"), now)).ToList();
+        return exams.Select(e => ToDto(e, groupNames.GetValueOrDefault(e.GroupId, "?"), now,
+            studentCounts.GetValueOrDefault(e.GroupId), finishedCounts.GetValueOrDefault(e.Id))).ToList();
     }
 
     /// <summary>
@@ -35,7 +42,8 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
 
         db.ExamSessions.Add(exam);
         await db.SaveChangesAsync(ct);
-        return ToDto(exam, group.Name, now);
+        var students = await identity.ListStudentsAsync(exam.OrganizationId, group.Id, ct);
+        return ToDto(exam, group.Name, now, students.Count, 0);
     }
 
     public async Task DeleteAsync(Guid id, CancellationToken ct)
@@ -80,7 +88,7 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
             finished.Count(a => a.Passed == true),
             finished.Count > 0 ? Math.Round(finished.Average(a => a.Score!.Value), 1) : null);
 
-        return new ExamResultsDto(ToDto(exam, group?.Name ?? "?", now), summary, rows);
+        return new ExamResultsDto(ToDto(exam, group?.Name ?? "?", now, students.Count, finished.Count), summary, rows);
     }
 
     public async Task<ExamQuestionStatsDto> GetQuestionStatsAsync(Guid id, CancellationToken ct)
@@ -100,8 +108,8 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
     internal static ExamState StateOf(ExamSession e, DateTimeOffset now) =>
         now < e.StartsAt ? ExamState.Upcoming : now < e.EndsAt ? ExamState.Open : ExamState.Closed;
 
-    private static ExamDto ToDto(ExamSession e, string groupName, DateTimeOffset now) => new(
+    private static ExamDto ToDto(ExamSession e, string groupName, DateTimeOffset now, int studentCount, int finishedCount) => new(
         e.Id, e.Title, e.TestId, e.GroupId, groupName, e.StartsAt, e.EndsAt, e.DurationMinutes,
         e.Content.Sections.Sum(s => s.Questions.Count), e.Content.MaxScore, e.PassingScore, StateOf(e, now),
-        e.RevealAnswersAfterClose);
+        e.RevealAnswersAfterClose, studentCount, finishedCount);
 }

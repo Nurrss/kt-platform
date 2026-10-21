@@ -2,10 +2,11 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowRight, CalendarClock, FileCheck2, FolderOpen, Library, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { CredentialsCard } from "@/components/groups/CredentialsCard";
-import { Alert, Button, Card, ErrorAlert, Field, Input, Loading, PageHeader, Select, Textarea, cx } from "@/components/ui";
+import { Alert, Button, Card, Checkbox, ErrorAlert, Field, Input, Loading, PageHeader, Select, Textarea, cx } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { languages } from "@/lib/enums";
 import { useGroups, useTemplates, useTests } from "@/lib/hooks/useLists";
@@ -67,12 +68,14 @@ function Wizard({
   const locale = useLocale();
   const router = useRouter();
   const queryClient = useQueryClient();
+  // Со страницы теста приходят с ?testId=… — сразу выбираем этот тест.
+  const presetTestId = useSearchParams().get("testId") ?? "";
 
-  const [source, setSource] = useState<Source>("pack");
+  const [source, setSource] = useState<Source>(presetTestId ? "test" : "pack");
   const [packKey, setPackKey] = useState("");
   const [language, setLanguage] = useState<Schemas["Language"]>(locale === "en" ? "en" : locale);
   const [sectionSubjects, setSectionSubjects] = useState<Record<string, string>>({});
-  const [testId, setTestId] = useState("");
+  const [testId, setTestId] = useState(presetTestId);
   const [title, setTitle] = useState("");
 
   const [groupMode, setGroupMode] = useState<"existing" | "new">("existing");
@@ -138,7 +141,7 @@ function Wizard({
 
   return (
     <>
-      <PageHeader title={t("wizard.title")} subtitle={t("wizard.subtitle")} />
+      <PageHeader back={{ href: href("/teacher/exams"), label: t("exams.title") }} title={t("wizard.title")} subtitle={t("wizard.subtitle")} />
       <form
         className="max-w-2xl space-y-4"
         onSubmit={(e) => {
@@ -149,10 +152,10 @@ function Wizard({
         {/* ① Что сдаём */}
         <Step n={1} title={t("wizard.whatTitle")}>
           <div className="grid gap-2 sm:grid-cols-3">
-            <Choice active={source === "pack"} onClick={() => setSource("pack")} title={t("wizard.sourcePack")} hint={t("wizard.sourcePackHint")} />
-            <Choice active={source === "own"} onClick={() => setSource("own")} title={t("wizard.sourceOwn")} hint={t("wizard.sourceOwnHint")} />
+            <Choice icon={Library} active={source === "pack"} onClick={() => setSource("pack")} title={t("wizard.sourcePack")} hint={t("wizard.sourcePackHint")} />
+            <Choice icon={FolderOpen} active={source === "own"} onClick={() => setSource("own")} title={t("wizard.sourceOwn")} hint={t("wizard.sourceOwnHint")} />
             {tests.length > 0 && (
-              <Choice active={source === "test"} onClick={() => setSource("test")} title={t("wizard.sourceTest")} hint={t("wizard.sourceTestHint")} />
+              <Choice icon={FileCheck2} active={source === "test"} onClick={() => setSource("test")} title={t("wizard.sourceTest")} hint={t("wizard.sourceTestHint")} />
             )}
           </div>
 
@@ -169,7 +172,7 @@ function Wizard({
                   </Select>
                 </Field>
               ) : (
-                <div className="rounded-lg bg-background p-3 text-sm font-medium">{pack.title[locale]}</div>
+                <div className="rounded-lg border border-border bg-surface-muted p-3 text-sm font-medium">{pack.title[locale]}</div>
               )}
               <p className="text-sm text-muted">
                 {t("wizard.packInfo", { q: pack.questionCount, p: pack.maxScore, m: pack.durationMinutes, lang: t(`enums.language.${pack.language}`) })}
@@ -181,8 +184,8 @@ function Wizard({
             (subjects.length === 0 ? (
               <Alert tone="info">
                 {t("wizard.noSubjects")}{" "}
-                <Link href={href("/teacher/questions")} className="font-semibold underline">
-                  {t("nav.questions")} →
+                <Link href={href("/teacher/questions")} className="inline-flex items-center gap-1 font-semibold underline">
+                  {t("nav.questions")} <ArrowRight className="size-3.5" aria-hidden />
                 </Link>
               </Alert>
             ) : (
@@ -237,8 +240,8 @@ function Wizard({
         <Step n={2} title={t("wizard.whoTitle")}>
           {hasGroups && (
             <div className="grid gap-2 sm:grid-cols-2">
-              <Choice active={groupMode === "existing"} onClick={() => setGroupMode("existing")} title={t("wizard.groupExisting")} />
-              <Choice active={groupMode === "new"} onClick={() => setGroupMode("new")} title={t("wizard.groupNew")} />
+              <Choice icon={Users} active={groupMode === "existing"} onClick={() => setGroupMode("existing")} title={t("wizard.groupExisting")} />
+              <Choice icon={UserPlus} active={groupMode === "new"} onClick={() => setGroupMode("new")} title={t("wizard.groupNew")} />
             </div>
           )}
           {effectiveGroupMode === "existing" ? (
@@ -273,24 +276,21 @@ function Wizard({
               <Input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} required />
             </Field>
           </div>
-          <p className="text-sm text-muted">{t("exams.windowHint")}</p>
-          <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 size-4 accent-[var(--primary)]"
-              checked={revealAnswers}
-              onChange={(e) => setRevealAnswers(e.target.checked)}
-            />
-            <span>
-              {t("exams.revealAnswers")}
-              <span className="block text-muted">{t("exams.revealAnswersHint")}</span>
-            </span>
-          </label>
+          <p className="flex gap-2 text-sm text-muted">
+            <CalendarClock className="mt-0.5 size-4 shrink-0" aria-hidden />
+            {t("exams.windowHint")}
+          </p>
+          <Checkbox
+            checked={revealAnswers}
+            onChange={setRevealAnswers}
+            label={t("exams.revealAnswers")}
+            hint={t("exams.revealAnswersHint")}
+          />
         </Step>
 
         <ErrorAlert error={create.error} />
-        <Button type="submit" loading={create.isPending} disabled={source === "own" && subjects.length === 0}>
-          {t("exams.create")}
+        <Button type="submit" size="lg" loading={create.isPending} disabled={source === "own" && subjects.length === 0}>
+          {t("exams.create")} <ArrowRight aria-hidden />
         </Button>
       </form>
     </>
@@ -301,7 +301,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   return (
     <Card className="space-y-4">
       <div className="flex items-center gap-3">
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums">
           {n}
         </span>
         <span className="font-semibold">{title}</span>
@@ -311,19 +311,41 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   );
 }
 
-function Choice({ active, onClick, title, hint }: { active: boolean; onClick: () => void; title: string; hint?: string }) {
+function Choice({
+  icon: Icon,
+  active,
+  onClick,
+  title,
+  hint,
+}: {
+  icon: LucideIcon;
+  active: boolean;
+  onClick: () => void;
+  title: string;
+  hint?: string;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={active}
       className={cx(
-        "rounded-lg border px-3 py-2.5 text-left text-sm transition",
-        active ? "border-primary bg-primary/10" : "border-border hover:border-primary/50",
+        "flex gap-3 rounded-xl border p-3 text-left text-sm transition-colors",
+        active ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border hover:border-border-strong hover:bg-surface-muted",
       )}
     >
-      <div className="font-medium">{title}</div>
-      {hint && <div className="mt-0.5 text-xs text-muted">{hint}</div>}
+      <span
+        className={cx(
+          "flex size-8 shrink-0 items-center justify-center rounded-lg",
+          active ? "bg-primary text-primary-foreground" : "bg-surface-muted text-muted",
+        )}
+      >
+        <Icon className="size-4" aria-hidden />
+      </span>
+      <span className="min-w-0">
+        <span className="block font-medium">{title}</span>
+        {hint && <span className="mt-0.5 block text-xs text-muted">{hint}</span>}
+      </span>
     </button>
   );
 }
@@ -340,7 +362,9 @@ function Created({ result }: { result: QuickResult }) {
         <CredentialsCard credentials={result.newStudents} groupName={result.exam.groupName} />
       </div>
       <Link href={href(`/teacher/exams/${result.exam.id}`)} className="no-print">
-        <Button>{t("wizard.toExam")} →</Button>
+        <Button>
+          {t("wizard.toExam")} <ArrowRight aria-hidden />
+        </Button>
       </Link>
     </>
   );

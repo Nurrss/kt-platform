@@ -1,9 +1,10 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, Flag, LayoutGrid, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Alert, Badge, Button, Card, ErrorAlert, Spinner, cx } from "@/components/ui";
+import { Alert, Badge, Button, Card, ErrorAlert, IconButton, Spinner, cx } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { isSingleChoice } from "@/lib/enums";
 import { useHref, useT } from "@/lib/i18n/provider";
@@ -104,6 +105,7 @@ export function ExamRunner({
           <Timer deadline={view.deadline} clockOffset={clockOffset} onExpire={handleExpire} />
         </div>
         <Button variant="secondary" onClick={() => setConfirming(true)} disabled={finishing} className="shrink-0 px-3 sm:px-4">
+          <Flag aria-hidden />
           <span className="sm:hidden">{t("attempt.finishShort")}</span>
           <span className="hidden sm:inline">{t("attempt.finish")}</span>
         </Button>
@@ -130,7 +132,7 @@ export function ExamRunner({
           <p className="mb-3">{t("attempt.finishConfirm", { n: questions.length - answeredCount })}</p>
           <div className="flex gap-2">
             <Button onClick={() => finish.mutate()} loading={finishing}>
-              {t("attempt.finishYes")}
+              <CheckCircle2 aria-hidden /> {t("attempt.finishYes")}
             </Button>
             <Button variant="secondary" onClick={() => setConfirming(false)} disabled={finishing}>
               {t("common.cancel")}
@@ -160,14 +162,14 @@ export function ExamRunner({
       {/* Телефон/планшет: нижняя панель навигации */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-5xl items-center gap-2">
-          <Button variant="secondary" onClick={goPrev} disabled={!goPrev} className="px-5" aria-label={t("attempt.prev")}>
-            ←
+          <Button variant="secondary" size="lg" onClick={goPrev} disabled={!goPrev} className="px-4" aria-label={t("attempt.prev")}>
+            <ArrowLeft aria-hidden />
           </Button>
-          <Button variant="secondary" onClick={() => setNavigatorOpen(true)} className="flex-1">
-            {t("attempt.questions")} · {question?.number}/{questions.length}
+          <Button variant="secondary" size="lg" onClick={() => setNavigatorOpen(true)} className="flex-1">
+            <LayoutGrid aria-hidden /> {t("attempt.questions")} · {question?.number}/{questions.length}
           </Button>
-          <Button variant="secondary" onClick={goNext} disabled={!goNext} className="px-5" aria-label={t("attempt.next")}>
-            →
+          <Button variant="secondary" size="lg" onClick={goNext} disabled={!goNext} className="px-4" aria-label={t("attempt.next")}>
+            <ArrowRight aria-hidden />
           </Button>
         </div>
       </div>
@@ -181,9 +183,7 @@ export function ExamRunner({
           >
             <div className="mb-3 flex items-center justify-between">
               <span className="font-semibold">{t("attempt.answered", { a: answeredCount, b: questions.length })}</span>
-              <Button variant="ghost" onClick={() => setNavigatorOpen(false)} aria-label={t("common.close")}>
-                ✕
-              </Button>
+              <IconButton icon={X} label={t("common.close")} onClick={() => setNavigatorOpen(false)} />
             </div>
             <Navigator {...navigatorProps} />
           </div>
@@ -203,13 +203,13 @@ function SaveStatus({ saving, failed }: { saving: boolean; failed: boolean }) {
     );
   if (failed)
     return (
-      <span className="text-danger" title={t("attempt.saveError")}>
-        ⚠
+      <span className="flex items-center text-danger" title={t("attempt.saveError")}>
+        <AlertTriangle className="size-4" aria-label={t("attempt.saveError")} />
       </span>
     );
   return (
-    <span className="text-success" title={t("attempt.saved")}>
-      ✓ <span className="hidden sm:inline">{t("attempt.saved")}</span>
+    <span className="flex items-center gap-1 text-success" title={t("attempt.saved")}>
+      <Check className="size-4" aria-hidden /> <span className="hidden sm:inline">{t("attempt.saved")}</span>
     </span>
   );
 }
@@ -239,7 +239,7 @@ function QuestionView({
         <Badge>{t("attempt.points", { n: q.points })}</Badge>
       </div>
 
-      {q.context && <div className="whitespace-pre-wrap rounded-lg bg-background p-4 text-sm leading-relaxed">{q.context}</div>}
+      {q.context && <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm leading-relaxed whitespace-pre-wrap">{q.context}</div>}
       <p className="whitespace-pre-wrap text-base sm:text-lg">{q.text}</p>
       <p className="text-sm text-muted">{single ? t("attempt.chooseOne") : t("attempt.chooseMany")}</p>
 
@@ -253,8 +253,8 @@ function QuestionView({
               onClick={() => onChoose(option.id)}
               aria-pressed={checked}
               className={cx(
-                "flex min-h-12 w-full items-start gap-3 rounded-lg border px-4 py-3 text-left transition",
-                checked ? "border-primary bg-primary/10" : "border-border hover:border-primary/50",
+                "flex min-h-12 w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors",
+                checked ? "border-primary bg-primary/10 ring-1 ring-primary" : "border-border hover:border-border-strong hover:bg-surface-muted",
               )}
             >
               <span
@@ -275,10 +275,10 @@ function QuestionView({
       {/* На телефоне эти кнопки в нижней панели */}
       <div className="hidden justify-between pt-2 lg:flex">
         <Button variant="secondary" onClick={onPrev} disabled={!onPrev}>
-          ← {t("attempt.prev")}
+          <ArrowLeft aria-hidden /> {t("attempt.prev")}
         </Button>
         <Button variant="secondary" onClick={onNext} disabled={!onNext}>
-          {t("attempt.next")} →
+          {t("attempt.next")} <ArrowRight aria-hidden />
         </Button>
       </div>
     </Card>

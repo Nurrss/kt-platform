@@ -1,6 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Inbox } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Card, EmptyState, ErrorAlert, Input, Loading, PageHeader } from "@/components/ui";
@@ -35,7 +36,7 @@ export default function AdminOrganizationsPage() {
       ) : organizations.error ? (
         <ErrorAlert error={organizations.error} />
       ) : organizations.data.length === 0 ? (
-        <EmptyState>{t("admin.empty")}</EmptyState>
+        <EmptyState icon={Inbox}>{t("admin.empty")}</EmptyState>
       ) : (
         <div className="space-y-3">
           {organizations.data.map((o) => (

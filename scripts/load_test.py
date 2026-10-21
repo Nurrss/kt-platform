@@ -55,6 +55,7 @@ quick = call("POST", "/api/exams/quick", {"title": f"Нагрузка {N}", "pac
                                          "startsAt": (now - timedelta(minutes=1)).isoformat(),
                                          "endsAt": (now + timedelta(hours=3)).isoformat()}, T)
 print(f"{U}: {N} студентов, экзамен {quick['exam']['questionCount']} вопросов")
+print(f"Учитель для просмотра результатов: load-{sfx}@kt.test / Load{sfx}x")
 
 started = time.perf_counter()
 with ThreadPoolExecutor(max_workers=N) as pool:

@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Card } from "@/components/ui";
+import { KeyRound, Printer, X } from "lucide-react";
+import { Button, Card, IconButton } from "@/components/ui";
 import type { Schemas } from "@/lib/api/client";
 import { useT } from "@/lib/i18n/provider";
 
@@ -26,7 +27,8 @@ export function CredentialsCard({
     <Card className="mb-6 border-primary print:border-0 print:p-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 print:hidden">
         <div>
-          <div className="font-semibold">
+          <div className="flex items-center gap-2 font-semibold">
+            <KeyRound className="size-[18px] text-muted" aria-hidden />
             {t("groups.credentialsTitle")}
             {groupName && ` — ${groupName}`}
           </div>
@@ -34,12 +36,10 @@ export function CredentialsCard({
         </div>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={() => window.print()}>
-            🖨 {t("groups.printCards")}
+            <Printer aria-hidden /> {t("groups.printCards")}
           </Button>
           {onClose && (
-            <Button variant="ghost" onClick={onClose} aria-label={t("common.close")}>
-              ✕
-            </Button>
+            <IconButton icon={X} label={t("common.close")} onClick={onClose} />
           )}
         </div>
       </div>

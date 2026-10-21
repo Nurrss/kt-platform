@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { Send } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Badge, Button, Card, ErrorAlert, Loading, PageHeader, Stat } from "@/components/ui";
@@ -25,11 +26,14 @@ export default function TestPage() {
   return (
     <>
       <PageHeader
+        back={{ href: href("/teacher/tests"), label: t("tests.title") }}
         title={data.title}
         subtitle={t(`enums.language.${data.language}`)}
         actions={
           <Link href={href(`/teacher/exams/new?testId=${data.id}`)}>
-            <Button>{t("tests.assign")}</Button>
+            <Button>
+              <Send aria-hidden /> {t("tests.assign")}
+            </Button>
           </Link>
         }
       />

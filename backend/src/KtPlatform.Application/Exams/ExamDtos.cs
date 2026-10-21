@@ -26,7 +26,9 @@ public record ExamDto(
     int MaxScore,
     int PassingScore,
     ExamState State,
-    bool RevealAnswersAfterClose);
+    bool RevealAnswersAfterClose,
+    int StudentCount,   // сейчас в группе
+    int FinishedCount); // завершили попытку
 
 /// <summary>Строка результатов: один студент группы.</summary>
 public record ExamResultRowDto(

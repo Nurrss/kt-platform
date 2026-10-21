@@ -1178,6 +1178,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exams/{id}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExamQuestionStatsDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/my/exams": {
         parameters: {
             query?: never;
@@ -1763,6 +1800,17 @@ export interface components {
             passingScore: number;
             state: components["schemas"]["ExamState"];
             revealAnswersAfterClose: boolean;
+            /** Format: int32 */
+            studentCount: number;
+            /** Format: int32 */
+            finishedCount: number;
+        };
+        ExamQuestionStatsDto: {
+            /** Format: int32 */
+            attempts: number;
+            /** Format: int32 */
+            minAttemptsForFlags: number;
+            questions: components["schemas"]["ItemStat"][];
         };
         ExamResult: {
             /** Format: int32 */
@@ -1835,6 +1883,24 @@ export interface components {
             ids: string[];
         };
         /** @enum {unknown} */
+        ItemFlag: "tooHard" | "tooEasy" | "negativeDiscrimination" | "popularDistractor";
+        ItemStat: {
+            /** Format: uuid */
+            questionId: string;
+            section: string;
+            type: components["schemas"]["QuestionType"];
+            topic: null | string;
+            text: string;
+            /** Format: int32 */
+            points: number;
+            /** Format: double */
+            difficulty: number;
+            /** Format: double */
+            discrimination: null | number;
+            options: components["schemas"]["OptionStat"][];
+            flags: components["schemas"]["ItemFlag"][];
+        };
+        /** @enum {unknown} */
         Language: "kz" | "ru" | "en";
         LibraryPackDto: {
             key: string;
@@ -1882,6 +1948,14 @@ export interface components {
         OptionDto: {
             text: string;
             isCorrect: boolean;
+        };
+        OptionStat: {
+            /** Format: uuid */
+            optionId: string;
+            text: string;
+            isCorrect: boolean;
+            /** Format: int32 */
+            chosen: number;
         };
         PagedResultOfAdminUserDto: {
             items: components["schemas"]["AdminUserDto"][];

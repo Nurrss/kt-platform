@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { htmlLang, isLocale, locales } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { themeScript } from "@/lib/theme-script";
 import { Providers } from "../providers";
 import "../globals.css";
 
@@ -24,7 +25,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={htmlLang[locale]} className={inter.variable}>
+    // suppressHydrationWarning: скрипт темы ставит data-theme на <html> до гидрации — это ожидаемо.
+    <html lang={htmlLang[locale]} className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen font-sans antialiased">
         <Providers locale={locale} messages={getMessages(locale)}>
           {children}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthCard } from "@/components/layout/AuthCard";
-import { Button, ErrorAlert, Field, Input } from "@/components/ui";
+import { Button, ErrorAlert, Field, Input, PasswordInput } from "@/components/ui";
 import { api, unwrap } from "@/lib/api/client";
 import { homePath } from "@/lib/auth";
 import { useHref, useT } from "@/lib/i18n/provider";
@@ -33,7 +33,7 @@ export default function RegisterPage() {
       footer={
         <>
           {t("auth.haveAccount")}{" "}
-          <Link href={href("/login")} className="text-primary hover:underline">
+          <Link href={href("/login")} className="font-medium text-primary hover:underline">
             {t("auth.loginLink")}
           </Link>
         </>
@@ -53,8 +53,7 @@ export default function RegisterPage() {
           <Input type="email" value={form.email} onChange={set("email")} autoComplete="email" required />
         </Field>
         <Field label={t("auth.password")} hint={t("auth.passwordHint")}>
-          <Input
-            type="password"
+          <PasswordInput
             value={form.password}
             onChange={set("password")}
             autoComplete="new-password"
@@ -63,7 +62,7 @@ export default function RegisterPage() {
           />
         </Field>
         <ErrorAlert error={register.error} />
-        <Button type="submit" className="w-full" loading={register.isPending}>
+        <Button type="submit" size="lg" className="w-full" loading={register.isPending}>
           {t("auth.registerButton")}
         </Button>
       </form>

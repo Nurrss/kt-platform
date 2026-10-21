@@ -31,7 +31,7 @@ export default function EditQuestionPage() {
   const error = subjects.error ?? question.error;
   return (
     <>
-      <PageHeader title={t("questions.editTitle")} />
+      <PageHeader back={{ href: href("/teacher/questions"), label: t("nav.questions") }} title={t("questions.editTitle")} />
       {error ? (
         <ErrorAlert error={error} />
       ) : !subjects.data || !question.data ? (

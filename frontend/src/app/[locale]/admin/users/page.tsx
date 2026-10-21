@@ -1,6 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Inbox } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { UserRow } from "@/components/admin/UserRow";
@@ -78,7 +79,7 @@ function UsersList({ organizationId }: { organizationId?: string }) {
         <ErrorAlert error={users.error} />
       ) : users.data.items.length === 0 ? (
         <>
-          <EmptyState>{t("admin.empty")}</EmptyState>
+          <EmptyState icon={Inbox}>{t("admin.empty")}</EmptyState>
           <Pager page={page} total={users.data.total} pageSize={PAGE_SIZE} onChange={setPage} />
         </>
       ) : (

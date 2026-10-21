@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { FileStack, Plus, Send } from "lucide-react";
 import Link from "next/link";
 import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorAlert, Loading, PageHeader } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
@@ -15,11 +16,14 @@ export default function TestsPage() {
   return (
     <>
       <PageHeader
+        back={{ href: href("/teacher/questions"), label: t("nav.questions") }}
         title={t("tests.title")}
         subtitle={t("tests.subtitle")}
         actions={
           <Link href={href("/teacher/tests/new")}>
-            <Button>+ {t("tests.new")}</Button>
+            <Button>
+              <Plus aria-hidden /> {t("tests.new")}
+            </Button>
           </Link>
         }
       />
@@ -28,7 +32,7 @@ export default function TestsPage() {
       ) : tests.error ? (
         <ErrorAlert error={tests.error} />
       ) : tests.data.length === 0 ? (
-        <EmptyState>{t("tests.empty")}</EmptyState>
+        <EmptyState icon={FileStack}>{t("tests.empty")}</EmptyState>
       ) : (
         <div className="space-y-3">
           {tests.data.map((test) => (
@@ -70,7 +74,9 @@ function TestRow({ test }: { test: Schemas["TestSummaryDto"] }) {
         </div>
         <div className="flex gap-2">
           <Link href={href(`/teacher/exams/new?testId=${test.id}`)}>
-            <Button variant="secondary">{t("tests.assign")}</Button>
+            <Button variant="secondary" size="sm">
+              <Send aria-hidden /> {t("tests.assign")}
+            </Button>
           </Link>
           <ConfirmButton onConfirm={() => remove.mutate()} loading={remove.isPending}>
             {t("common.delete")}

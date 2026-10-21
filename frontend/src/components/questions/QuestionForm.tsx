@@ -1,7 +1,8 @@
 "use client";
 
+import { Plus, Save, X } from "lucide-react";
 import { useState } from "react";
-import { Button, Card, ErrorAlert, Field, Input, Select, Textarea, cx } from "@/components/ui";
+import { Button, Card, ErrorAlert, Field, IconButton, Input, Select, Textarea, cx } from "@/components/ui";
 import type { Schemas } from "@/lib/api/client";
 import { difficulties, isSingleChoice, languages, questionTypes } from "@/lib/enums";
 import { useLocale, useT } from "@/lib/i18n/provider";
@@ -156,15 +157,13 @@ export function QuestionForm({
               placeholder={t("questions.optionPlaceholder", { n: i + 1 })}
               className={cx(option.isCorrect && "border-success")}
             />
-            <Button
-              type="button"
-              variant="ghost"
+            <IconButton
+              icon={X}
+              label={t("common.delete")}
               onClick={() => setOptions(options.filter((_, j) => j !== i))}
               disabled={options.length <= 2}
-              aria-label={t("common.delete")}
-            >
-              ✕
-            </Button>
+              className="shrink-0 disabled:opacity-40"
+            />
           </div>
         ))}
         <Button
@@ -173,7 +172,7 @@ export function QuestionForm({
           onClick={() => setOptions([...options, { text: "", isCorrect: false }])}
           disabled={options.length >= 8}
         >
-          + {t("questions.addOption")}
+          <Plus aria-hidden /> {t("questions.addOption")}
         </Button>
       </Card>
 
@@ -185,7 +184,7 @@ export function QuestionForm({
 
       <ErrorAlert error={error} />
       <Button type="submit" loading={saving}>
-        {t("common.save")}
+        <Save aria-hidden /> {t("common.save")}
       </Button>
     </form>
   );

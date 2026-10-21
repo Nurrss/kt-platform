@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { ClipboardList, GraduationCap, Inbox, Library, UserCheck, UserRound, Users } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { UserRow } from "@/components/admin/UserRow";
@@ -25,20 +26,23 @@ export default function AdminOrganizationPage() {
   return (
     <>
       <PageHeader
+        back={{ href: href("/admin/organizations"), label: t("admin.organizations") }}
         title={o.name}
         subtitle={`${t("admin.created")} ${formatDate(o.createdAt)}`}
         actions={
           <Link href={href(`/admin/users?organizationId=${o.id}`)}>
-            <Button variant="secondary">{t("admin.allUsers")}</Button>
+            <Button variant="secondary">
+              <Users aria-hidden /> {t("admin.allUsers")}
+            </Button>
           </Link>
         }
       />
       <div className="mb-8 grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3">
-        <Stat label={t("admin.statTeachers")} value={o.teachers} />
-        <Stat label={t("admin.statStudents")} value={o.students} />
-        <Stat label={t("admin.statQuestions")} value={o.questions} />
-        <Stat label={t("admin.statExams")} value={o.exams} />
-        <Stat label={t("admin.statAttempts")} value={o.finishedAttempts} />
+        <Stat icon={UserRound} label={t("admin.statTeachers")} value={o.teachers} />
+        <Stat icon={GraduationCap} label={t("admin.statStudents")} value={o.students} />
+        <Stat icon={Library} label={t("admin.statQuestions")} value={o.questions} />
+        <Stat icon={ClipboardList} label={t("admin.statExams")} value={o.exams} />
+        <Stat icon={UserCheck} label={t("admin.statAttempts")} value={o.finishedAttempts} />
       </div>
 
       <h2 className="mb-3 font-semibold">{t("admin.teachers")}</h2>
@@ -50,7 +54,7 @@ export default function AdminOrganizationPage() {
 
       <h2 className="mb-3 font-semibold">{t("admin.groups")}</h2>
       {groups.length === 0 ? (
-        <EmptyState>{t("admin.empty")}</EmptyState>
+        <EmptyState icon={Inbox}>{t("admin.empty")}</EmptyState>
       ) : (
         <div className="mb-8 flex flex-wrap gap-2">
           {groups.map((g) => (
@@ -64,7 +68,7 @@ export default function AdminOrganizationPage() {
 
       <h2 className="mb-3 mt-8 font-semibold">{t("admin.exams")}</h2>
       {exams.length === 0 ? (
-        <EmptyState>{t("admin.empty")}</EmptyState>
+        <EmptyState icon={Inbox}>{t("admin.empty")}</EmptyState>
       ) : (
         <div className="space-y-2">
           {exams.map((e) => (

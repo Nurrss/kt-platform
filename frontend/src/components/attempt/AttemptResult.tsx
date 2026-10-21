@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { CheckCircle2, ListChecks, PieChart, Trophy, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Alert, Badge, Button, Card, cx } from "@/components/ui";
+import { Alert, Badge, Button, Card, CardTitle, ProgressBar, cx } from "@/components/ui";
 import type { Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
@@ -25,16 +26,24 @@ export function AttemptResult({ view }: { view: View }) {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <Card className="text-center">
-        <div className="text-sm text-muted">{t("attempt.resultTitle")}</div>
+        <div
+          className={cx(
+            "mx-auto flex size-14 items-center justify-center rounded-full",
+            result.passed ? "bg-success/15 text-success" : "bg-danger/10 text-danger",
+          )}
+        >
+          {result.passed ? <Trophy className="size-7" aria-hidden /> : <XCircle className="size-7" aria-hidden />}
+        </div>
+        <div className="mt-3 text-sm text-muted">{t("attempt.resultTitle")}</div>
         <div className="mt-1 text-lg font-semibold">{view.examTitle}</div>
-        <div className="my-4 text-4xl font-bold">
-          {result.score} <span className="text-xl text-muted">/ {result.maxScore}</span>
+        <div className="my-4 text-5xl font-bold tracking-tight tabular-nums">
+          {result.score} <span className="text-2xl text-muted">/ {result.maxScore}</span>
         </div>
         <Badge tone={result.passed ? "success" : "danger"}>{result.passed ? t("attempt.passed") : t("attempt.failed")}</Badge>
       </Card>
 
       <Card>
-        <div className="mb-3 font-semibold">{t("attempt.sectionsTitle")}</div>
+        <CardTitle icon={ListChecks}>{t("attempt.sectionsTitle")}</CardTitle>
         <div className="space-y-3">
           {result.sections.map((s) => (
             <div key={s.title}>
@@ -44,7 +53,7 @@ export function AttemptResult({ view }: { view: View }) {
                   {s.score} / {s.maxScore} {!s.passed && `· ${t("attempt.sectionFailed")}`}
                 </span>
               </div>
-              <Bar value={s.score} max={s.maxScore} tone={s.passed ? "success" : "danger"} />
+              <ProgressBar className="mt-1.5" value={s.score} max={s.maxScore} tone={s.passed ? "success" : "danger"} />
             </div>
           ))}
         </div>
@@ -62,15 +71,6 @@ export function AttemptResult({ view }: { view: View }) {
   );
 }
 
-function Bar({ value, max, tone }: { value: number; max: number; tone: "success" | "danger" | "warning" }) {
-  const color = { success: "bg-success", danger: "bg-danger", warning: "bg-warning" }[tone];
-  return (
-    <div className="mt-1 h-2 overflow-hidden rounded-full bg-background">
-      <div className={cx("h-full", color)} style={{ width: `${max ? (value / max) * 100 : 0}%` }} />
-    </div>
-  );
-}
-
 /** Статистика по темам — сразу видно, что подтянуть перед ЕНТ. */
 function TopicsCard({ topics }: { topics: Schemas["TopicScore"][] }) {
   const t = useT();
@@ -80,7 +80,7 @@ function TopicsCard({ topics }: { topics: Schemas["TopicScore"][] }) {
 
   return (
     <Card>
-      <div className="mb-3 font-semibold">{t("attempt.topicsTitle")}</div>
+      <CardTitle icon={PieChart}>{t("attempt.topicsTitle")}</CardTitle>
       <div className="space-y-5">
         {sections.map((section) => (
           <div key={section}>
@@ -99,7 +99,7 @@ function TopicsCard({ topics }: { topics: Schemas["TopicScore"][] }) {
                           {x.score} / {x.maxScore} <span className="text-muted">· {percent}%</span>
                         </span>
                       </div>
-                      <Bar value={x.score} max={x.maxScore} tone={tone} />
+                      <ProgressBar className="mt-1.5" value={x.score} max={x.maxScore} tone={tone} />
                     </div>
                   );
                 })}
@@ -128,8 +128,8 @@ function AnswersCard({ view, review }: { view: View; review: Schemas["AttemptRev
 
   return (
     <Card>
-      <div className="mb-1 font-semibold">{t("attempt.reviewTitle")}</div>
-      <p className="mb-4 text-sm text-muted">
+      <CardTitle icon={CheckCircle2}>{t("attempt.reviewTitle")}</CardTitle>
+      <p className="-mt-2 mb-4 text-sm text-muted">
         {review.answersRevealed
           ? t("attempt.answersRevealed")
           : review.answersAvailableAt
@@ -209,7 +209,7 @@ function QuestionReview({ review, question: q, selected }: { review: ReviewQuest
         </Badge>
       </div>
 
-      {q.context && <div className="whitespace-pre-wrap rounded-lg bg-background p-4 text-sm leading-relaxed">{q.context}</div>}
+      {q.context && <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm leading-relaxed whitespace-pre-wrap">{q.context}</div>}
       <p className="whitespace-pre-wrap">{q.text}</p>
 
       <div className="space-y-2">
@@ -227,7 +227,7 @@ function QuestionReview({ review, question: q, selected }: { review: ReviewQuest
               <span className="w-4 shrink-0 font-semibold">{letters[i]}</span>
               <span className="flex-1">{o.text}</span>
               {isChosen && <span className="shrink-0 text-xs text-muted">{t("attempt.yourChoice")}</span>}
-              {isCorrect && <span className="shrink-0 text-success">✓</span>}
+              {isCorrect && <CheckCircle2 className="size-4 shrink-0 text-success" aria-label={t("stats.key")} />}
             </div>
           );
         })}

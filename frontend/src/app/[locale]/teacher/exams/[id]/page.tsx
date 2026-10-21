@@ -1,16 +1,23 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { BarChart3, CheckCircle2, Hourglass, Printer, Trophy, UserCheck, Users } from "lucide-react";
 import { useParams } from "next/navigation";
+import { useState } from "react";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
-import { Badge, Button, Card, ErrorAlert, Loading, PageHeader, Stat } from "@/components/ui";
+import { QuestionStats } from "@/components/exams/QuestionStats";
+import { Badge, Button, Card, ErrorAlert, Loading, PageHeader, Stat, Tabs } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
-import { useFormatDate, useT } from "@/lib/i18n/provider";
+import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
+
+type Tab = "students" | "questions";
 
 export default function ExamResultsPage() {
   const t = useT();
+  const href = useHref();
   const formatDate = useFormatDate();
   const { id } = useParams<{ id: string }>();
+  const [tab, setTab] = useState<Tab>("students");
   const results = useQuery({
     queryKey: ["exams", id, "results"],
     queryFn: () => unwrap(api.GET("/api/exams/{id}/results", { params: { path: { id } } })),
@@ -25,51 +32,67 @@ export default function ExamResultsPage() {
   return (
     <>
       <PageHeader
+        back={{ href: href("/teacher/exams"), label: t("exams.title") }}
         title={exam.title}
         subtitle={`${exam.groupName} · ${formatDate(exam.startsAt)} — ${formatDate(exam.endsAt)}`}
         actions={
           <>
             <ExamStateBadge state={exam.state} />
             <Button variant="secondary" onClick={() => window.print()}>
-              🖨 {t("common.print")}
+              <Printer aria-hidden /> {t("common.print")}
             </Button>
           </>
         }
       />
 
-      <div className="mb-6 grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3">
-        <Stat label={t("exams.summaryStudents")} value={summary.students} />
-        <Stat label={t("exams.summaryStarted")} value={summary.started} />
-        <Stat label={t("exams.summaryFinished")} value={summary.finished} />
-        <Stat label={t("exams.summaryPassed")} value={summary.passed} />
-        <Stat label={t("exams.summaryAverage")} value={summary.averageScore ?? "—"} />
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <Stat icon={Users} label={t("exams.summaryStudents")} value={summary.students} />
+        <Stat icon={Hourglass} label={t("exams.summaryStarted")} value={summary.started} />
+        <Stat icon={UserCheck} label={t("exams.summaryFinished")} value={summary.finished} />
+        <Stat icon={CheckCircle2} label={t("exams.summaryPassed")} value={summary.passed} />
+        <Stat icon={Trophy} label={t("exams.summaryAverage")} value={summary.averageScore ?? "—"} hint={`/ ${exam.maxScore}`} />
       </div>
 
-      {/* На телефоне — карточки вместо таблицы */}
-      <div className="space-y-3 sm:hidden">
-        {rows.map((row) => (
-          <ResultCard key={row.studentId} row={row} maxScore={exam.maxScore} />
-        ))}
-      </div>
+      <Tabs
+        value={tab}
+        onChange={setTab}
+        items={[
+          { value: "students", label: t("exams.tabStudents"), icon: Users, count: rows.length },
+          { value: "questions", label: t("exams.tabQuestions"), icon: BarChart3, count: exam.questionCount },
+        ]}
+      />
 
-      <Card className="hidden overflow-x-auto p-0 sm:block">
-        <table className="w-full text-sm">
-          <thead className="bg-background text-left text-muted">
-            <tr>
-              <th className="px-4 py-3">{t("exams.student")}</th>
-              <th className="px-4 py-3">{t("exams.status")}</th>
-              <th className="px-4 py-3">{t("exams.score")}</th>
-              <th className="px-4 py-3">{t("attempt.sectionsTitle")}</th>
-              <th className="px-4 py-3">{t("exams.result")}</th>
-            </tr>
-          </thead>
-          <tbody>
+      {tab === "questions" ? (
+        <QuestionStats examId={id} />
+      ) : (
+        <>
+          {/* На телефоне — карточки вместо таблицы */}
+          <div className="space-y-3 sm:hidden">
             {rows.map((row) => (
-              <ResultRow key={row.studentId} row={row} maxScore={exam.maxScore} />
+              <ResultCard key={row.studentId} row={row} maxScore={exam.maxScore} />
             ))}
-          </tbody>
-        </table>
-      </Card>
+          </div>
+
+          <Card className="hidden overflow-x-auto p-0 sm:block">
+            <table className="w-full text-sm">
+              <thead className="border-b border-border bg-surface-muted text-left text-xs font-medium tracking-wide text-muted uppercase">
+                <tr>
+                  <th className="px-4 py-3">{t("exams.student")}</th>
+                  <th className="px-4 py-3">{t("exams.status")}</th>
+                  <th className="px-4 py-3">{t("exams.score")}</th>
+                  <th className="px-4 py-3">{t("attempt.sectionsTitle")}</th>
+                  <th className="px-4 py-3">{t("exams.result")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <ResultRow key={row.studentId} row={row} maxScore={exam.maxScore} />
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        </>
+      )}
     </>
   );
 }
@@ -78,6 +101,12 @@ function rowStatus(row: Schemas["ExamResultRowDto"]) {
   const status = row.attemptStatus ?? "notStarted";
   const tone = status === "finished" ? "neutral" : status === "inProgress" ? "primary" : "warning";
   return { status, tone } as const;
+}
+
+function ResultBadge({ passed }: { passed: boolean | null }) {
+  const t = useT();
+  if (passed == null) return null;
+  return <Badge tone={passed ? "success" : "danger"}>{passed ? t("exams.passed") : t("exams.failed")}</Badge>;
 }
 
 function ResultCard({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxScore: number }) {
@@ -91,17 +120,15 @@ function ResultCard({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSc
           <div className="font-mono text-xs text-muted">{row.login}</div>
         </div>
         <div className="text-right">
-          <div className="font-semibold">{row.score != null ? `${row.score} / ${maxScore}` : "—"}</div>
+          <div className="font-semibold tabular-nums">{row.score != null ? `${row.score} / ${maxScore}` : "—"}</div>
           <div className="mt-1 flex justify-end gap-1">
             <Badge tone={tone}>{t(`enums.attemptStatus.${status}`)}</Badge>
-            {row.passed != null && (
-              <Badge tone={row.passed ? "success" : "danger"}>{row.passed ? t("exams.passed") : t("exams.failed")}</Badge>
-            )}
+            <ResultBadge passed={row.passed} />
           </div>
         </div>
       </div>
       {row.sections && (
-        <div className="mt-2 space-y-0.5 border-t border-border pt-2 text-xs">
+        <div className="mt-3 space-y-0.5 border-t border-border pt-2 text-xs">
           {row.sections.map((s) => (
             <div key={s.title} className={s.passed ? "text-muted" : "text-danger"}>
               {s.title}: {s.score}/{s.maxScore}
@@ -118,7 +145,7 @@ function ResultRow({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSco
   const { status, tone: statusTone } = rowStatus(row);
 
   return (
-    <tr className="border-t border-border">
+    <tr className="border-b border-border last:border-0 hover:bg-surface-muted/60">
       <td className="px-4 py-3">
         <div className="font-medium">{row.fullName}</div>
         <div className="font-mono text-xs text-muted">{row.login}</div>
@@ -126,7 +153,7 @@ function ResultRow({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSco
       <td className="px-4 py-3">
         <Badge tone={statusTone}>{t(`enums.attemptStatus.${status}`)}</Badge>
       </td>
-      <td className="px-4 py-3 font-semibold">{row.score != null ? `${row.score} / ${maxScore}` : "—"}</td>
+      <td className="px-4 py-3 font-semibold tabular-nums">{row.score != null ? `${row.score} / ${maxScore}` : "—"}</td>
       <td className="px-4 py-3 text-xs">
         {row.sections?.map((s) => (
           <div key={s.title} className={s.passed ? "text-muted" : "text-danger"}>
@@ -135,9 +162,7 @@ function ResultRow({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSco
         ))}
       </td>
       <td className="px-4 py-3">
-        {row.passed != null && (
-          <Badge tone={row.passed ? "success" : "danger"}>{row.passed ? t("exams.passed") : t("exams.failed")}</Badge>
-        )}
+        <ResultBadge passed={row.passed} />
       </td>
     </tr>
   );

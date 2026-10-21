@@ -27,7 +27,7 @@ export default function NewQuestionPage() {
 
   return (
     <>
-      <PageHeader title={t("questions.new")} />
+      <PageHeader back={{ href: href("/teacher/questions"), label: t("nav.questions") }} title={t("questions.new")} />
       {subjects.isPending ? (
         <Loading />
       ) : subjects.error ? (

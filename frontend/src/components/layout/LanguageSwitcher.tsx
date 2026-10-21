@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, Languages } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { localeCookie, localeNames, locales, type Locale } from "@/lib/i18n/config";
 import { useLocale } from "@/lib/i18n/provider";
@@ -18,17 +19,21 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <select
-      aria-label="Language"
-      value={locale}
-      onChange={(e) => change(e.target.value as Locale)}
-      className="rounded-lg border border-border bg-surface px-2 py-1 text-sm"
-    >
-      {locales.map((l) => (
-        <option key={l} value={l}>
-          {localeNames[l]}
-        </option>
-      ))}
-    </select>
+    <div className="relative inline-flex items-center text-muted hover:text-foreground">
+      <Languages className="pointer-events-none absolute left-2 size-4" aria-hidden />
+      <select
+        aria-label="Language"
+        value={locale}
+        onChange={(e) => change(e.target.value as Locale)}
+        className="h-8 cursor-pointer appearance-none rounded-lg border border-border bg-surface-muted pr-7 pl-8 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        {locales.map((l) => (
+          <option key={l} value={l}>
+            {localeNames[l]}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2 size-3.5" aria-hidden />
+    </div>
   );
 }
