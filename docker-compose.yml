@@ -12,6 +12,12 @@ services:
       - "5433:5432" # 5433 снаружи, т.к. 5432 занят локальным PostgreSQL
     volumes:
       - kt-pgdata:/var/lib/postgresql/data
+    # Чтобы `docker compose up --wait` (в CI) ждал, пока база реально примет подключения.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kt -d kt_platform"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
 volumes:
   kt-pgdata:

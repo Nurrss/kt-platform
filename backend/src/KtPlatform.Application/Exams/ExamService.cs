@@ -83,6 +83,16 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
         return new ExamResultsDto(ToDto(exam, group?.Name ?? "?", now), summary, rows);
     }
 
+    public async Task<ExamQuestionStatsDto> GetQuestionStatsAsync(Guid id, CancellationToken ct)
+    {
+        var exam = await FindAsync(id, ct);
+        var attempts = await db.Attempts.AsNoTracking()
+            .Where(a => a.ExamSessionId == id && a.Status == AttemptStatus.Finished)
+            .ToListAsync(ct);
+        var answers = attempts.Select(a => a.AnswerMap()).ToList();
+        return new ExamQuestionStatsDto(attempts.Count, ItemAnalysis.MinAttemptsForFlags, ItemAnalysis.Analyze(exam.Content, answers));
+    }
+
     private async Task<ExamSession> FindAsync(Guid id, CancellationToken ct) =>
         await db.ExamSessions.FirstOrDefaultAsync(e => e.Id == id, ct)
         ?? throw new NotFoundException("Экзамен не найден.");

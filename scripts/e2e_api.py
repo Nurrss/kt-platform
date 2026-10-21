@@ -10,10 +10,11 @@ DB_CONTAINER = os.environ.get("KT_DB_CONTAINER", "kt-postgres")
 SSL = ssl._create_unverified_context() if os.environ.get("KT_INSECURE") else None
 ok_count = 0
 
-def call(method, path, body=None, token=None):
+def call(method, path, body=None, token=None, headers=None):
     req = urllib.request.Request(U + path, method=method, data=json.dumps(body).encode() if body is not None else None)
     req.add_header("Content-Type", "application/json")
     if token: req.add_header("Authorization", "Bearer " + token)
+    for k, v in (headers or {}).items(): req.add_header(k, v)
     try:
         with urllib.request.urlopen(req, context=SSL) as r:
             raw = r.read(); return r.status, json.loads(raw) if raw else None
@@ -52,9 +53,10 @@ for i in range(20): r = q(gen, "single", f"g{i}"); bank[r["id"]] = r
 for i in range(20): r = q(spec, "single", f"s{i}"); bank[r["id"]] = r
 for i in range(10): r = q(spec, "multiple", f"m{i}"); bank[r["id"]] = r
 for i in range(10): r = q(spec, "situational", f"c{i}"); bank[r["id"]] = r
-# Черновик (импорт) не должен попасть в тест
-must(*call("POST", "/api/questions/import", {"subjectId": spec, "questions": [{"type": "single", "language": "ru", "difficulty": "easy", "text": "ЧЕРНОВИК", "options": [{"text": "a", "isCorrect": True}, {"text": "b", "isCorrect": False}]}]}, T))
-check(len(bank) == 60, "создано 60 одобренных вопросов + 1 черновик")
+# Импорт учителя одобряется сразу (черновики — только у ИИ); вопрос на другом языке не попадёт в русский тест
+imp = must(*call("POST", "/api/questions/import", {"subjectId": spec, "questions": [{"type": "single", "language": "en", "difficulty": "easy", "text": "ENGLISH", "options": [{"text": "a", "isCorrect": True}, {"text": "b", "isCorrect": False}]}]}, T))
+check(must(*call("GET", f"/api/questions/{imp['ids'][0]}", token=T))["status"] == "approved", "импортированный вопрос сразу одобрен")
+check(len(bank) == 60, "создано 60 вопросов на русском")
 
 print("2. Тест по шаблону ЕНТ")
 tpl = must(*call("GET", "/api/test-templates", token=T))
@@ -64,7 +66,7 @@ check(st == 400 and "special" in err["errors"], f"нет вопросов на �
 test = must(*call("POST", "/api/tests/from-template", {"templateKey": "ent-shortened", "title": "Пробное ЕНТ №1", "language": "ru", "sections": [{"key": "general-professional", "subjectId": gen}, {"key": "special", "subjectId": spec}]}, T))
 items = [i for s in test["sections"] for i in s["items"]]
 check(len(items) == 60 and test["maxScore"] == 70 and test["durationMinutes"] == 120, "тест: 60 вопросов, 70 баллов, 120 мин")
-check(all(i["text"] != "ЧЕРНОВИК" for i in items), "черновик не попал в тест")
+check(all(i["text"] != "ENGLISH" for i in items), "вопрос на другом языке не попал в тест")
 
 print("3. Группа и студенты")
 grp = must(*call("POST", "/api/groups", {"name": "ЭМ-22"}, T))["id"]
@@ -175,5 +177,29 @@ else:
     check(call("POST", "/api/auth/login", {"login": creds[1]["login"], "password": creds[1]["password"]})[0] == 403, "заблокированный не может войти")
     must(*call("POST", f"/api/admin/users/{sid}/unblock", token=A))
     check(call("POST", "/api/auth/login", {"login": creds[1]["login"], "password": creds[1]["password"]})[0] == 200, "после разблокировки вход работает")
+
+print("12. Мастер экзамена, разбор, статистика вопросов")
+lib = must(*call("GET", "/api/exams/library", token=T))
+now = datetime.now(timezone.utc)
+quick = must(*call("POST", "/api/exams/quick", {"title": "Мастер", "packKey": lib[0]["key"], "newGroupName": "Мастер-группа",
+    "newStudentNames": ["Ученик Один", "Ученик Два"], "startsAt": (now - timedelta(minutes=1)).isoformat(),
+    "endsAt": (now + timedelta(hours=2)).isoformat()}, T))
+check(quick["exam"]["maxScore"] == 70 and len(quick["newStudents"]) == 2, "мастер: экзамен из банка ЕНТ + новая группа из 2 студентов")
+Q = login(quick["newStudents"][0])
+qv = must(*call("POST", f"/api/my/exams/{quick['exam']['id']}/start", token=Q))
+first = qv["sections"][0]["questions"][0]
+must(*call("PUT", f"/api/my/attempts/{qv['id']}/answers", {"questionId": first["id"], "optionIds": [first["options"][0]["id"]]}, Q))
+must(*call("POST", f"/api/my/attempts/{qv['id']}/finish", token=Q))
+rv = must(*call("GET", f"/api/my/attempts/{qv['id']}", token=Q))
+check(len(rv["review"]["questions"]) == 60 and rv["review"]["topics"], "разбор: 60 вопросов и темы")
+check(all(q["correctOptionIds"] is None for q in rv["review"]["questions"]), "ключи не видны, пока экзамен идёт")
+stats = must(*call("GET", f"/api/exams/{quick['exam']['id']}/questions", token=T))
+check(stats["attempts"] == 1 and len(stats["questions"]) == 60, "статистика вопросов по завершённым попыткам")
+check(call("GET", f"/api/exams/{quick['exam']['id']}/questions", token=T2)[0] == 404, "чужой колледж не видит статистику")
+
+print("13. Ограничение частоты входа")
+ip = {"X-Forwarded-For": f"203.0.113.{random.randint(1, 254)}"}
+codes = [call("POST", "/api/auth/login", {"login": "nobody", "password": "x"}, headers=ip)[0] for _ in range(101)]
+check(codes[0] == 401 and codes[-1] == 429, "после 100 попыток входа с одного IP за минуту — 429")
 
 print(f"\nВСЕ ПРОВЕРКИ ПРОШЛИ: {ok_count}")

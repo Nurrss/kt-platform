@@ -43,3 +43,7 @@ public record ExamResultRowDto(
 public record ExamResultsSummaryDto(int Students, int Started, int Finished, int Passed, double? AverageScore);
 
 public record ExamResultsDto(ExamDto Exam, ExamResultsSummaryDto Summary, List<ExamResultRowDto> Rows);
+
+/// <summary>Статистика вопросов экзамена по завершённым попыткам.</summary>
+/// <param name="MinAttemptsForFlags">Сколько попыток нужно, чтобы система начала помечать подозрительные вопросы.</param>
+public record ExamQuestionStatsDto(int Attempts, int MinAttemptsForFlags, List<ItemStat> Questions);

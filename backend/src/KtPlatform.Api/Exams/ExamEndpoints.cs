@@ -38,5 +38,8 @@ public static class ExamEndpoints
 
         group.MapGet("/{id:guid}/results", (Guid id, ExamService service, CancellationToken ct) =>
             service.GetResultsAsync(id, ct));
+
+        group.MapGet("/{id:guid}/questions", (Guid id, ExamService service, CancellationToken ct) =>
+            service.GetQuestionStatsAsync(id, ct));
     }
 }

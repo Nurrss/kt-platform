@@ -96,6 +96,7 @@ builder.Services.Configure<IdentityOptions>(o =>
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+builder.Services.AddAuthRateLimits(builder.Configuration);
 
 // Enum в JSON — строками в camelCase: "single", "kz", "approved" (а не 0, 1, 2).
 // NumberHandling.Strict: числа только числами ("5", а не "\"5\"") — тогда OpenAPI описывает их как number.
@@ -122,6 +123,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseExceptionHandler();
 app.UseCors();
+app.UseRateLimiter();
 app.UseAuthentication();
 
 // Продление сессии: если вошедший пользователь активен, а токену осталось меньше половины срока,

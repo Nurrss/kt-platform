@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using KtPlatform.Api.Common;
 using KtPlatform.Domain.Organizations;
 using KtPlatform.Domain.Users;
 using KtPlatform.Infrastructure.Identity;
@@ -33,8 +34,8 @@ public static class AuthEndpoints
     {
         var group = app.MapGroup("/api/auth").WithTags("Auth");
 
-        group.MapPost("/register-teacher", RegisterTeacher).AllowAnonymous();
-        group.MapPost("/login", Login).AllowAnonymous();
+        group.MapPost("/register-teacher", RegisterTeacher).AllowAnonymous().RequireRateLimiting(RateLimits.Register);
+        group.MapPost("/login", Login).AllowAnonymous().RequireRateLimiting(RateLimits.Login);
         group.MapPost("/logout", Logout).AllowAnonymous();
         group.MapGet("/me", Me).RequireAuthorization();
     }
