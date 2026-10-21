@@ -8,6 +8,7 @@ public interface ICurrentUser
 {
     Guid? UserId { get; }
     Guid? OrganizationId { get; }
+    string? FullName { get; }
 }
 
 public static class CurrentUserExtensions

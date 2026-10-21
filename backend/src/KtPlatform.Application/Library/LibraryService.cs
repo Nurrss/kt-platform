@@ -1,3 +1,4 @@
+using KtPlatform.Application.Audit;
 using KtPlatform.Application.Common;
 using KtPlatform.Application.Testing;
 using KtPlatform.Domain.Questions;
@@ -17,7 +18,7 @@ public record LibraryPackDto(
     int DurationMinutes);
 
 /// <summary>Готовые банки вопросов платформы.</summary>
-public class LibraryService(IAppDbContext db, ICurrentUser currentUser)
+public class LibraryService(IAppDbContext db, ICurrentUser currentUser, AuditLog audit)
 {
     public IReadOnlyList<LibraryPackDto> List() => QuestionLibrary.All.Select(p =>
     {
@@ -47,6 +48,7 @@ public class LibraryService(IAppDbContext db, ICurrentUser currentUser)
                 db.Subjects.Add(subject);
                 db.Questions.AddRange(QuestionLibrary.Load(section).Select(content =>
                     Question.Create(organizationId, subject.Id, authorId, QuestionSource.Library, content)));
+                audit.Record(AuditActions.LibraryImported, subject.Name, subject.Id);
                 await db.SaveChangesAsync(ct);
             }
             result.Add(new TemplateSectionSubject(section.TemplateSectionKey, subject.Id));

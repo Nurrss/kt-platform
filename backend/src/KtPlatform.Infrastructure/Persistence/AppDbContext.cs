@@ -1,4 +1,5 @@
 using KtPlatform.Application.Common;
+using KtPlatform.Domain.Audit;
 using KtPlatform.Domain.Exams;
 using KtPlatform.Domain.Groups;
 using KtPlatform.Domain.Organizations;
@@ -25,6 +26,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
     public DbSet<Test> Tests => Set<Test>();
     public DbSet<ExamSession> ExamSessions => Set<ExamSession>();
     public DbSet<Attempt> Attempts => Set<Attempt>();
+    public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
     // EF Core подставляет значение этого свойства в каждый запрос (см. фильтры ниже).
     private Guid? CurrentOrganizationId => currentUser.OrganizationId;
@@ -45,6 +47,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
         builder.Entity<Test>().HasQueryFilter(t => t.OrganizationId == CurrentOrganizationId);
         builder.Entity<ExamSession>().HasQueryFilter(e => e.OrganizationId == CurrentOrganizationId);
         builder.Entity<Attempt>().HasQueryFilter(a => a.OrganizationId == CurrentOrganizationId);
+        builder.Entity<AuditEntry>().HasQueryFilter(a => a.OrganizationId == CurrentOrganizationId);
 
         builder.Entity<AppUser>(e =>
         {

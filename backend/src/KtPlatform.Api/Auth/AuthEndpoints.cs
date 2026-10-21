@@ -1,8 +1,12 @@
 using System.Security.Claims;
 using KtPlatform.Api.Common;
+using KtPlatform.Application.Audit;
+using KtPlatform.Application.Organizations;
+using KtPlatform.Domain.Audit;
 using KtPlatform.Domain.Organizations;
 using KtPlatform.Domain.Users;
 using KtPlatform.Infrastructure.Identity;
+using KtPlatform.Infrastructure.Organizations;
 using KtPlatform.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
@@ -12,7 +16,9 @@ namespace KtPlatform.Api.Auth;
 
 /// <param name="OrganizationName">Необязательно: по умолчанию колледж называется по имени учителя
 /// (учитель сам по себе — отдельная «организация»; переименовать можно позже).</param>
-public record RegisterTeacherRequest(string FullName, string Email, string Password, string? OrganizationName = null);
+/// <param name="InviteToken">Из ссылки-приглашения: учитель присоединяется к существующему колледжу.</param>
+public record RegisterTeacherRequest(
+    string FullName, string Email, string Password, string? OrganizationName = null, string? InviteToken = null);
 
 /// <summary>Login — email (учитель) или логин вида st123456 (студент).</summary>
 public record LoginRequest(string Login, string Password);
@@ -38,11 +44,16 @@ public static class AuthEndpoints
         group.MapPost("/login", Login).AllowAnonymous().RequireRateLimiting(RateLimits.Login);
         group.MapPost("/logout", Logout).AllowAnonymous();
         group.MapGet("/me", Me).RequireAuthorization();
+        group.MapGet("/invites/{token}", async (string token, IOrganizationService organizations, CancellationToken ct) =>
+                await organizations.FindInviteAsync(token, ct) is { } info ? Results.Ok(info) : Results.NotFound())
+            .AllowAnonymous()
+            .RequireRateLimiting(RateLimits.Login)
+            .Produces<InviteInfoDto>();
     }
 
     /// <summary>
-    /// Регистрация учителя. Пока (MVP) учитель создаёт свою организацию сам.
-    /// Позже: админ колледжа будет приглашать учителей в существующую организацию.
+    /// Регистрация учителя. Без приглашения — создаёт свой колледж и становится его владельцем;
+    /// по ссылке-приглашению — присоединяется к колледжу коллеги (общие группы, вопросы, экзамены).
     /// </summary>
     private static async Task<Results<Ok<AuthResponse>, ValidationProblem, Conflict<string>>> RegisterTeacher(
         RegisterTeacherRequest request,
@@ -50,7 +61,8 @@ public static class AuthEndpoints
         AppDbContext db,
         UserManager<AppUser> userManager,
         JwtTokenService tokens,
-        IOptions<JwtOptions> jwtOptions)
+        IOptions<JwtOptions> jwtOptions,
+        TimeProvider clock)
     {
         if (string.IsNullOrWhiteSpace(request.FullName))
             return TypedResults.ValidationProblem(new Dictionary<string, string[]>
@@ -62,13 +74,28 @@ public static class AuthEndpoints
         if (await userManager.FindByEmailAsync(request.Email) is not null)
             return TypedResults.Conflict("Пользователь с таким email уже существует.");
 
+        Organization? invitedTo = null;
+        if (request.InviteToken is not null)
+        {
+            invitedTo = await OrganizationService.FindByInviteAsync(db, request.InviteToken, clock.GetUtcNow(), CancellationToken.None);
+            if (invitedTo is null)
+                return TypedResults.ValidationProblem(new Dictionary<string, string[]>
+                {
+                    ["inviteToken"] = ["Ссылка-приглашение недействительна или истекла. Попросите коллегу прислать новую."],
+                });
+        }
+
         // Организация и пользователь создаются в одной транзакции: либо оба, либо никто.
         await using var transaction = await db.Database.BeginTransactionAsync();
 
-        var organizationName = string.IsNullOrWhiteSpace(request.OrganizationName) ? request.FullName : request.OrganizationName;
-        var organization = new Organization(organizationName);
-        db.Organizations.Add(organization);
-        await db.SaveChangesAsync();
+        var organization = invitedTo;
+        if (organization is null)
+        {
+            var organizationName = string.IsNullOrWhiteSpace(request.OrganizationName) ? request.FullName : request.OrganizationName;
+            organization = new Organization(organizationName);
+            db.Organizations.Add(organization);
+            await db.SaveChangesAsync();
+        }
 
         var user = new AppUser
         {
@@ -85,6 +112,14 @@ public static class AuthEndpoints
                 .ToDictionary(g => g.Key, g => g.Select(e => e.Description).ToArray()));
 
         await userManager.AddToRoleAsync(user, Roles.Teacher);
+        if (invitedTo is null)
+            await userManager.AddToRoleAsync(user, Roles.Owner); // создал колледж — значит, владелец
+        else
+        {
+            // Вошёл по приглашению — видно в журнале колледжа (пользователь ещё не вошёл, поэтому пишем напрямую).
+            db.AuditEntries.Add(new AuditEntry(organization.Id, user.Id, user.FullName, AuditActions.TeacherJoined, user.Email, user.Id, clock.GetUtcNow()));
+            await db.SaveChangesAsync();
+        }
         await transaction.CommitAsync();
 
         return TypedResults.Ok(await SignInAsync(http, user, userManager, tokens, jwtOptions.Value));

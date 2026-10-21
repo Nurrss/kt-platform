@@ -1,3 +1,4 @@
+using KtPlatform.Application.Audit;
 using KtPlatform.Application.Exams;
 using KtPlatform.Application.Groups;
 using KtPlatform.Application.Library;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
 
         // Scoped — один экземпляр на HTTP-запрос.
+        services.AddScoped<AuditLog>();
         services.AddScoped<SubjectService>();
         services.AddScoped<QuestionService>();
         services.AddScoped<GroupService>();

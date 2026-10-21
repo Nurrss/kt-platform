@@ -1,3 +1,4 @@
+using KtPlatform.Application.Audit;
 using KtPlatform.Application.Common;
 using KtPlatform.Domain.Common;
 using KtPlatform.Domain.Questions;
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace KtPlatform.Application.Questions;
 
 /// <summary>Сценарии работы с банком вопросов.</summary>
-public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
+public class QuestionService(IAppDbContext db, ICurrentUser currentUser, AuditLog audit)
 {
     public const int MaxPageSize = 100;
     public const int MaxImportSize = 200;
@@ -53,6 +54,7 @@ public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
             QuestionSource.Manual, request.Question.ToDomain());
 
         db.Questions.Add(question);
+        audit.Record(AuditActions.QuestionCreated, Short(question.Text), question.Id);
         await db.SaveChangesAsync(ct);
         return QuestionDto.From(question);
     }
@@ -63,6 +65,7 @@ public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
         await EnsureSubjectExistsAsync(request.SubjectId, ct);
 
         question.Update(request.SubjectId, request.Question.ToDomain());
+        audit.Record(AuditActions.QuestionUpdated, Short(question.Text), question.Id);
         await db.SaveChangesAsync(ct);
         return QuestionDto.From(question);
     }
@@ -71,6 +74,7 @@ public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
     {
         var question = await FindAsync(id, ct);
         question.Approve();
+        audit.Record(AuditActions.QuestionApproved, Short(question.Text), question.Id);
         await db.SaveChangesAsync(ct);
         return QuestionDto.From(question);
     }
@@ -79,6 +83,7 @@ public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
     {
         var question = await FindAsync(id, ct);
         db.Questions.Remove(question);
+        audit.Record(AuditActions.QuestionDeleted, Short(question.Text), question.Id);
         await db.SaveChangesAsync(ct);
     }
 
@@ -118,9 +123,12 @@ public class QuestionService(IAppDbContext db, ICurrentUser currentUser)
             throw new ValidationException(errors);
 
         db.Questions.AddRange(questions);
+        audit.Record(AuditActions.QuestionsImported, questions.Count.ToString(), request.SubjectId);
         await db.SaveChangesAsync(ct);
         return new ImportQuestionsResult(questions.Count, questions.Select(q => q.Id).ToList());
     }
+
+    private static string Short(string text) => text.Length <= 80 ? text : text[..80] + "…";
 
     private async Task<Question> FindAsync(Guid id, CancellationToken ct) =>
         await db.Questions.FirstOrDefaultAsync(q => q.Id == id, ct)

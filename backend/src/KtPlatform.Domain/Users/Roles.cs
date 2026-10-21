@@ -7,5 +7,11 @@ public static class Roles
     public const string Teacher = "Teacher";
     public const string Student = "Student";
 
-    public static readonly string[] All = [Admin, Teacher, Student];
+    /// <summary>
+    /// Владелец колледжа — учитель, который его создал (или кого назначили совладельцем).
+    /// Даётся вместе с Teacher: приглашает коллег, отключает их, переименовывает колледж.
+    /// </summary>
+    public const string Owner = "Owner";
+
+    public static readonly string[] All = [Admin, Teacher, Student, Owner];
 }

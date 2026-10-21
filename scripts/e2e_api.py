@@ -202,4 +202,33 @@ ip = {"X-Forwarded-For": f"203.0.113.{random.randint(1, 254)}"}
 codes = [call("POST", "/api/auth/login", {"login": "nobody", "password": "x"}, headers=ip)[0] for _ in range(101)]
 check(codes[0] == 401 and codes[-1] == 429, "после 100 попыток входа с одного IP за минуту — 429")
 
+print("14. Колледж: владелец приглашает коллегу")
+org = must(*call("GET", "/api/organization", token=T))
+check(org["isOwner"] and len(org["teachers"]) == 1, "зарегистрировавшийся учитель — владелец своего колледжа")
+invite = must(*call("POST", "/api/organization/invite", token=T))
+check(must(*call("GET", f"/api/auth/invites/{invite['token']}"))["organizationName"] == org["name"], "по ссылке видно, в какой колледж приглашают")
+check(call("GET", "/api/auth/invites/wrong-token")[0] == 404, "неверная ссылка → 404")
+C = must(*call("POST", "/api/auth/register-teacher", {"fullName": "Коллега", "email": f"colleague{sfx}@t.kz", "password": "Teacher123", "inviteToken": invite["token"]}))["accessToken"]
+check({g["id"] for g in must(*call("GET", "/api/groups", token=C))} == {g["id"] for g in must(*call("GET", "/api/groups", token=T))}, "коллега видит те же группы")
+corg = must(*call("GET", "/api/organization", token=C))
+check(not corg["isOwner"] and corg["inviteExpiresAt"] is None, "коллега — не владелец и не видит ссылку")
+check(call("POST", "/api/organization/invite", token=C)[0] == 403, "коллега не может приглашать")
+colleague_id = next(m["id"] for m in corg["teachers"] if m["isMe"])
+must(*call("POST", f"/api/organization/teachers/{colleague_id}/disable", token=T))
+check(call("GET", "/api/groups", token=C)[0] == 401, "отключённый коллега выкинут сразу")
+check(call("POST", "/api/auth/login", {"login": f"colleague{sfx}@t.kz", "password": "Teacher123"})[0] == 403, "отключённый не может войти")
+must(*call("POST", f"/api/organization/teachers/{colleague_id}/enable", token=T))
+must(*call("DELETE", "/api/organization/invite", token=T), expected=204)
+st, e = call("POST", "/api/auth/register-teacher", {"fullName": "Поздно", "email": f"late{sfx}@t.kz", "password": "Teacher123", "inviteToken": invite["token"]})
+check(st == 400, "после отзыва ссылка не работает")
+
+print("15. Журнал действий")
+log = must(*call("GET", "/api/organization/audit?pageSize=100", token=T))
+actions = [e["action"] for e in log["items"]]
+for a in ["question.created", "test.created", "group.created", "students.added", "exam.created", "invite.created", "teacher.joined", "teacher.disabled", "invite.revoked"]:
+    check(a in actions, f"в журнале есть {a}")
+check(log["items"][0]["createdAt"] >= log["items"][-1]["createdAt"], "свежие записи сверху")
+check(call("GET", "/api/organization/audit", token=C)[0] == 403, "журнал видит только владелец")
+check(must(*call("GET", "/api/organization/audit", token=T2))["total"] < log["total"], "у другого колледжа свой журнал")
+
 print(f"\nВСЕ ПРОВЕРКИ ПРОШЛИ: {ok_count}")

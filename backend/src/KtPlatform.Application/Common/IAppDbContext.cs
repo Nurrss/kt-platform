@@ -1,3 +1,4 @@
+using KtPlatform.Domain.Audit;
 using KtPlatform.Domain.Exams;
 using KtPlatform.Domain.Groups;
 using KtPlatform.Domain.Questions;
@@ -19,6 +20,7 @@ public interface IAppDbContext
     DbSet<Test> Tests { get; }
     DbSet<ExamSession> ExamSessions { get; }
     DbSet<Attempt> Attempts { get; }
+    DbSet<AuditEntry> AuditEntries { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

@@ -1,3 +1,4 @@
+using KtPlatform.Application.Audit;
 using KtPlatform.Application.Common;
 using KtPlatform.Domain.Common;
 using KtPlatform.Domain.Groups;
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace KtPlatform.Application.Groups;
 
 /// <summary>Группы и студенты.</summary>
-public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityService identity)
+public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityService identity, AuditLog audit)
 {
     public const int MaxStudentsPerRequest = 100;
 
@@ -23,6 +24,7 @@ public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityS
         await EnsureNameIsFreeAsync(group.Name, exceptId: null, ct);
 
         db.Groups.Add(group);
+        audit.Record(AuditActions.GroupCreated, group.Name, group.Id);
         await db.SaveChangesAsync(ct);
         return new GroupDto(group.Id, group.Name, 0);
     }
@@ -32,6 +34,7 @@ public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityS
         var group = await GetAsync(id, ct);
         group.Rename(request.Name);
         await EnsureNameIsFreeAsync(group.Name, exceptId: id, ct);
+        audit.Record(AuditActions.GroupRenamed, group.Name, group.Id);
         await db.SaveChangesAsync(ct);
 
         var students = await identity.ListStudentsAsync(group.OrganizationId, id, ct);
@@ -47,6 +50,7 @@ public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityS
             throw new ConflictException("Нельзя удалить группу, которой назначены экзамены.");
 
         db.Groups.Remove(group);
+        audit.Record(AuditActions.GroupDeleted, group.Name, group.Id);
         await db.SaveChangesAsync(ct);
     }
 
@@ -80,6 +84,8 @@ public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityS
             var c = await identity.CreateStudentAsync(group.OrganizationId, groupId, name, ct);
             result.Add(new StudentCredentialsDto(c.Id, c.FullName, c.Login, c.Password));
         }
+        audit.Record(AuditActions.StudentsAdded, $"{group.Name}: {result.Count}", group.Id);
+        await db.SaveChangesAsync(ct);
         return result;
     }
 
@@ -91,6 +97,8 @@ public class GroupService(IAppDbContext db, ICurrentUser currentUser, IIdentityS
             throw new NotFoundException("Студент не найден.");
 
         var password = await identity.ResetStudentPasswordAsync(group.OrganizationId, studentId, ct);
+        audit.Record(AuditActions.StudentPasswordReset, $"{student.FullName} ({group.Name})", student.Id);
+        await db.SaveChangesAsync(ct);
         return new StudentCredentialsDto(student.Id, student.FullName, student.Login, password);
     }
 

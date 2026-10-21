@@ -1,3 +1,4 @@
+using KtPlatform.Application.Audit;
 using KtPlatform.Application.Common;
 using KtPlatform.Domain.Common;
 using KtPlatform.Domain.Questions;
@@ -7,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace KtPlatform.Application.Testing;
 
 /// <summary>Сборка тестов из банка вопросов.</summary>
-public class TestService(IAppDbContext db, ICurrentUser currentUser)
+public class TestService(IAppDbContext db, ICurrentUser currentUser, AuditLog audit)
 {
     public IReadOnlyList<TestTemplate> ListTemplates() => TestTemplates.All;
 
@@ -93,6 +94,7 @@ public class TestService(IAppDbContext db, ICurrentUser currentUser)
 
         var test = Test.Create(currentUser.RequireOrganizationId(), currentUser.RequireUserId(), settings, sections);
         db.Tests.Add(test);
+        audit.Record(AuditActions.TestCreated, test.Title, test.Id);
         await db.SaveChangesAsync(ct);
         return await ToDetailsAsync(test, ct);
     }
@@ -103,6 +105,7 @@ public class TestService(IAppDbContext db, ICurrentUser currentUser)
         var test = Test.Create(currentUser.RequireOrganizationId(), currentUser.RequireUserId(), settings, sections);
 
         db.Tests.Add(test);
+        audit.Record(AuditActions.TestCreated, test.Title, test.Id);
         await db.SaveChangesAsync(ct);
         return await ToDetailsAsync(test, ct);
     }
@@ -113,6 +116,7 @@ public class TestService(IAppDbContext db, ICurrentUser currentUser)
         var (settings, sections) = await ToDomainAsync(request, test.TemplateKey, ct);
         test.Update(settings, sections);
 
+        audit.Record(AuditActions.TestUpdated, test.Title, test.Id);
         await db.SaveChangesAsync(ct);
         return await ToDetailsAsync(test, ct);
     }
@@ -124,6 +128,7 @@ public class TestService(IAppDbContext db, ICurrentUser currentUser)
             throw new ConflictException("Нельзя удалить тест, по которому назначены экзамены.");
 
         db.Tests.Remove(test);
+        audit.Record(AuditActions.TestDeleted, test.Title, test.Id);
         await db.SaveChangesAsync(ct);
     }
 

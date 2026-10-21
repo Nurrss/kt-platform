@@ -26,6 +26,8 @@ public static class DbSeeder
                 await roleManager.CreateAsync(new IdentityRole<Guid>(role));
         }
 
+        await EnsureOrganizationOwnersAsync(db);
+
         // Админ берётся из настроек (Seed:AdminEmail / Seed:AdminPassword).
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
         var adminEmail = config["Seed:AdminEmail"];
@@ -56,5 +58,30 @@ public static class DbSeeder
         }
         await userManager.AddToRoleAsync(admin, Roles.Admin);
         logger.LogInformation("Seed: создан админ платформы {Email}.", adminEmail);
+    }
+
+    /// <summary>
+    /// У каждого колледжа должен быть владелец. Колледжам, созданным до появления роли Owner,
+    /// назначаем владельцем первого зарегистрированного учителя. Повторный запуск ничего не меняет.
+    /// </summary>
+    private static async Task EnsureOrganizationOwnersAsync(AppDbContext db)
+    {
+        var teacherRole = await db.Roles.SingleAsync(r => r.Name == Roles.Teacher);
+        var ownerRole = await db.Roles.SingleAsync(r => r.Name == Roles.Owner);
+
+        var withOwner = db.Users
+            .Where(u => db.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == ownerRole.Id))
+            .Select(u => u.OrganizationId);
+        var firstTeachers = await db.Users
+            .Where(u => u.OrganizationId != null && !withOwner.Contains(u.OrganizationId)
+                && db.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == teacherRole.Id))
+            .GroupBy(u => u.OrganizationId)
+            .Select(g => g.OrderBy(u => u.CreatedAt).First().Id)
+            .ToListAsync();
+
+        if (firstTeachers.Count == 0)
+            return;
+        db.UserRoles.AddRange(firstTeachers.Select(id => new IdentityUserRole<Guid> { UserId = id, RoleId = ownerRole.Id }));
+        await db.SaveChangesAsync();
     }
 }

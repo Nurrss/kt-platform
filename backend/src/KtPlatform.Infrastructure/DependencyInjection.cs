@@ -1,6 +1,8 @@
 using KtPlatform.Application.Admin;
 using KtPlatform.Application.Common;
+using KtPlatform.Application.Organizations;
 using KtPlatform.Infrastructure.Admin;
+using KtPlatform.Infrastructure.Organizations;
 using KtPlatform.Infrastructure.Identity;
 using KtPlatform.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
@@ -45,6 +47,7 @@ public static class DependencyInjection
 
         services.AddScoped<IIdentityService, IdentityService>();
         services.AddScoped<IAdminService, AdminService>();
+        services.AddScoped<IOrganizationService, OrganizationService>();
 
         return services;
     }

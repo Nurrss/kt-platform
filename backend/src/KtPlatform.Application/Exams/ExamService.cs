@@ -1,3 +1,4 @@
+using KtPlatform.Application.Audit;
 using KtPlatform.Application.Common;
 using KtPlatform.Domain.Exams;
 using Microsoft.EntityFrameworkCore;
@@ -5,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace KtPlatform.Application.Exams;
 
 /// <summary>Экзамены глазами учителя: назначить тест группе, посмотреть результаты.</summary>
-public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentityService identity, TimeProvider clock)
+public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentityService identity, TimeProvider clock, AuditLog audit)
 {
     public async Task<IReadOnlyList<ExamDto>> ListAsync(CancellationToken ct)
     {
@@ -41,6 +42,7 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
             request.StartsAt, request.EndsAt, now, request.RevealAnswersAfterClose);
 
         db.ExamSessions.Add(exam);
+        audit.Record(AuditActions.ExamCreated, $"{exam.Title} → {group.Name}", exam.Id);
         await db.SaveChangesAsync(ct);
         var students = await identity.ListStudentsAsync(exam.OrganizationId, group.Id, ct);
         return ToDto(exam, group.Name, now, students.Count, 0);
@@ -53,6 +55,7 @@ public class ExamService(IAppDbContext db, ICurrentUser currentUser, IIdentitySe
             throw new ConflictException("Нельзя удалить экзамен, который уже начали сдавать.");
 
         db.ExamSessions.Remove(exam);
+        audit.Record(AuditActions.ExamDeleted, exam.Title, exam.Id);
         await db.SaveChangesAsync(ct);
     }
 

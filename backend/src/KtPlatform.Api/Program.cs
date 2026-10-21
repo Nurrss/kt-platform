@@ -6,6 +6,7 @@ using KtPlatform.Api.Auth;
 using KtPlatform.Api.Common;
 using KtPlatform.Api.Exams;
 using KtPlatform.Api.Groups;
+using KtPlatform.Api.Organizations;
 using KtPlatform.Api.Questions;
 using KtPlatform.Api.Students;
 using KtPlatform.Api.Subjects;
@@ -158,6 +159,7 @@ app.MapTestEndpoints();
 app.MapExamEndpoints();
 app.MapStudentEndpoints();
 app.MapAdminEndpoints();
+app.MapOrganizationEndpoints();
 
 await DbSeeder.SeedAsync(app.Services);
 
