@@ -25,7 +25,8 @@ internal static class ExamFixture
     /// </summary>
     public static (ExamSession Session, Question[] Questions) Session(
         int durationMinutes = 60, int passingScore = 3, int sectionMinScore = 1,
-        DateTimeOffset? startsAt = null, DateTimeOffset? endsAt = null, bool revealAnswersAfterClose = true)
+        DateTimeOffset? startsAt = null, DateTimeOffset? endsAt = null, bool revealAnswersAfterClose = true,
+        bool lockOnLeave = true)
     {
         Question[] qs = [Single("g1", "Алгебра"), Single("g2", "Алгебра"), Single("s1"), Multiple("s2", "ООП")];
         var test = Test.Create(OrgId, Guid.NewGuid(),
@@ -36,7 +37,7 @@ internal static class ExamFixture
             ]);
 
         var session = ExamSession.Create(Guid.NewGuid(), Guid.NewGuid(), test, qs.ToDictionary(q => q.Id),
-            startsAt ?? Now.AddMinutes(-5), endsAt ?? Now.AddHours(3), Now, revealAnswersAfterClose);
+            startsAt ?? Now.AddMinutes(-5), endsAt ?? Now.AddHours(3), Now, revealAnswersAfterClose, lockOnLeave: lockOnLeave);
         return (session, qs);
     }
 

@@ -11,7 +11,13 @@ public enum ExamState
 }
 
 public record CreateExamRequest(
-    Guid TestId, Guid GroupId, DateTimeOffset StartsAt, DateTimeOffset EndsAt, bool RevealAnswersAfterClose = true);
+    Guid TestId,
+    Guid GroupId,
+    DateTimeOffset StartsAt,
+    DateTimeOffset EndsAt,
+    bool RevealAnswersAfterClose = true,
+    bool AllowCalculator = true,
+    bool LockOnLeave = true);
 
 public record ExamDto(
     Guid Id,
@@ -28,9 +34,13 @@ public record ExamDto(
     ExamState State,
     bool RevealAnswersAfterClose,
     int StudentCount,   // сейчас в группе
-    int FinishedCount); // завершили попытку
+    int FinishedCount,  // завершили попытку
+    bool AllowCalculator,
+    bool LockOnLeave,
+    int WaitingCount);  // ушли со страницы и ждут решения учителя
 
 /// <summary>Строка результатов: один студент группы.</summary>
+/// <param name="IsLocked">Ушёл со страницы экзамена и ждёт решения учителя.</param>
 public record ExamResultRowDto(
     Guid StudentId,
     string FullName,
@@ -40,7 +50,14 @@ public record ExamResultRowDto(
     DateTimeOffset? FinishedAt,
     int? Score,
     bool? Passed,
-    List<SectionScore>? Sections);
+    List<SectionScore>? Sections,
+    Guid? AttemptId,
+    bool IsLocked,
+    DateTimeOffset? LockedAt,
+    int LeaveCount,
+    string? StudentNote,
+    bool Expelled,
+    List<AttemptEvent> Events);
 
 public record ExamResultsSummaryDto(int Students, int Started, int Finished, int Passed, double? AverageScore);
 

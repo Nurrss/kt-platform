@@ -25,6 +25,15 @@ public static class StudentEndpoints
             (Guid id, SaveAnswerRequest request, StudentExamService service, CancellationToken ct) =>
                 service.SaveAnswerAsync(id, request, ct));
 
+        // Студент ушёл со страницы экзамена (вкладка, окно) — фронт сообщает сразу.
+        group.MapPost("/attempts/{id:guid}/leave",
+            (Guid id, ReportLeaveRequest request, StudentExamService service, CancellationToken ct) =>
+                service.ReportLeaveAsync(id, request, ct));
+
+        group.MapPost("/attempts/{id:guid}/explain",
+            (Guid id, ExplainRequest request, StudentExamService service, CancellationToken ct) =>
+                service.ExplainAsync(id, request, ct));
+
         group.MapPost("/attempts/{id:guid}/finish", (Guid id, StudentExamService service, CancellationToken ct) =>
             service.FinishAsync(id, ct));
     }

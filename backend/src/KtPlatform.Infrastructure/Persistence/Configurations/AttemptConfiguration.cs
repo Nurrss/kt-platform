@@ -13,6 +13,8 @@ public class AttemptConfiguration : IEntityTypeConfiguration<Attempt>
         e.ToTable("attempts");
         e.Property(a => a.Status).HasConversion<string>().HasMaxLength(20);
         e.Property(a => a.SectionScores).HasJsonConversion();
+        e.Property(a => a.Events).HasJsonConversion();
+        e.Property(a => a.StudentNote).HasMaxLength(Attempt.NoteMaxLength);
 
         e.HasOne<Organization>().WithMany().HasForeignKey(a => a.OrganizationId).OnDelete(DeleteBehavior.Restrict);
         e.HasOne<ExamSession>().WithMany().HasForeignKey(a => a.ExamSessionId).OnDelete(DeleteBehavior.Restrict);

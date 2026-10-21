@@ -9,6 +9,24 @@ public enum AttemptStatus
     Finished,
 }
 
+public enum AttemptEventType
+{
+    /// <summary>Студент ушёл со страницы экзамена (Text — как: вкладка, окно).</summary>
+    Left,
+
+    /// <summary>Студент объяснил, зачем выходил (Text — объяснение).</summary>
+    Explained,
+
+    /// <summary>Учитель разрешил продолжить (Text — кто).</summary>
+    Allowed,
+
+    /// <summary>Учитель удалил с экзамена (Text — кто).</summary>
+    Expelled,
+}
+
+/// <summary>Что происходило во время попытки — история для учителя.</summary>
+public record AttemptEvent(AttemptEventType Type, DateTimeOffset At, string? Text);
+
 /// <summary>Ответ студента на один вопрос (выбранные варианты).</summary>
 public class AttemptAnswer
 {
@@ -62,6 +80,23 @@ public class Attempt : Entity
     public bool? Passed { get; private set; }
     public List<SectionScore> SectionScores { get; private set; } = [];
 
+    /// <summary>Приостановлена: студент ушёл со страницы и ждёт решения учителя. Отвечать нельзя.</summary>
+    public bool IsLocked { get; private set; }
+    public DateTimeOffset? LockedAt { get; private set; }
+
+    /// <summary>Сколько раз студент уходил со страницы.</summary>
+    public int LeaveCount { get; private set; }
+
+    /// <summary>Объяснение студента к последней приостановке.</summary>
+    public string? StudentNote { get; private set; }
+
+    /// <summary>Учитель удалил студента с экзамена. Баллы за уже данные ответы засчитаны.</summary>
+    public bool Expelled { get; private set; }
+
+    public List<AttemptEvent> Events { get; private set; } = [];
+
+    public const int NoteMaxLength = 500;
+
     public IReadOnlyList<AttemptAnswer> Answers => _answers;
 
     private Attempt() { }
@@ -96,6 +131,8 @@ public class Attempt : Entity
     {
         if (Status == AttemptStatus.Finished)
             throw new DomainException("Попытка уже завершена.");
+        if (IsLocked)
+            throw new DomainException("Экзамен приостановлен: дождитесь решения учителя.");
         if (now > Deadline + GracePeriod)
             throw new DomainException("Время вышло.");
 
@@ -124,6 +161,7 @@ public class Attempt : Entity
         var result = ExamScoring.Score(session.Content, AnswerMap(), session.PassingScore, session.SectionMinScore);
 
         Status = AttemptStatus.Finished;
+        IsLocked = false; // время вышло, пока ждал решения учителя, — попытка просто завершается
         // Если попытку закрыли «задним числом» (истекла) — фиксируем время дедлайна, а не текущее.
         FinishedAt = now < Deadline ? now : Deadline;
         Score = result.Score;
@@ -131,6 +169,61 @@ public class Attempt : Entity
         Passed = result.Passed;
         SectionScores = result.Sections;
         return result;
+    }
+
+    /// <summary>
+    /// Студент ушёл со страницы экзамена. Попытка приостанавливается до решения учителя
+    /// (если экзамен так настроен). Таймер не останавливается — как и на настоящем ЕНТ.
+    /// </summary>
+    public void ReportLeave(ExamSession session, string? how, DateTimeOffset now)
+    {
+        if (Status == AttemptStatus.Finished || !session.LockOnLeave)
+            return;
+        Events.Add(new AttemptEvent(AttemptEventType.Left, now, Trim(how, 50)));
+        if (IsLocked)
+            return; // уже ждёт решения — второй уход ничего не меняет
+        IsLocked = true;
+        LockedAt = now;
+        LeaveCount++;
+        StudentNote = null;
+    }
+
+    /// <summary>Студент объясняет, зачем выходил (видит учитель).</summary>
+    public void Explain(string note, DateTimeOffset now)
+    {
+        if (!IsLocked)
+            throw new DomainException("Экзамен не приостановлен.");
+        var text = Trim(note, NoteMaxLength);
+        if (string.IsNullOrEmpty(text))
+            throw new DomainException("Напишите, зачем вы выходили.");
+        StudentNote = text;
+        Events.Add(new AttemptEvent(AttemptEventType.Explained, now, text));
+    }
+
+    /// <summary>Учитель разрешил продолжить.</summary>
+    public void Allow(string teacherName, DateTimeOffset now)
+    {
+        if (!IsLocked)
+            throw new DomainException("Студент не ждёт решения.");
+        IsLocked = false;
+        Events.Add(new AttemptEvent(AttemptEventType.Allowed, now, teacherName));
+    }
+
+    /// <summary>Учитель удаляет студента с экзамена: попытка завершается, данные ответы засчитываются.</summary>
+    public ExamResult Expel(ExamSession session, string teacherName, DateTimeOffset now)
+    {
+        if (Status == AttemptStatus.Finished)
+            throw new DomainException("Попытка уже завершена.");
+        IsLocked = false;
+        Expelled = true;
+        Events.Add(new AttemptEvent(AttemptEventType.Expelled, now, teacherName));
+        return Finish(session, now);
+    }
+
+    private static string? Trim(string? text, int max)
+    {
+        var value = text?.Trim();
+        return string.IsNullOrEmpty(value) ? null : value.Length <= max ? value : value[..max];
     }
 
     /// <summary>Ответы студента: вопрос → выбранные варианты.</summary>

@@ -83,13 +83,34 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("deadline");
 
+                    b.Property<string>("Events")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("events");
+
                     b.Property<Guid>("ExamSessionId")
                         .HasColumnType("uuid")
                         .HasColumnName("exam_session_id");
 
+                    b.Property<bool>("Expelled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("expelled");
+
                     b.Property<DateTimeOffset?>("FinishedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("finished_at");
+
+                    b.Property<bool>("IsLocked")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_locked");
+
+                    b.Property<int>("LeaveCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("leave_count");
+
+                    b.Property<DateTimeOffset?>("LockedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("locked_at");
 
                     b.Property<int?>("MaxScore")
                         .HasColumnType("integer")
@@ -130,6 +151,11 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("student_id");
 
+                    b.Property<string>("StudentNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("student_note");
+
                     b.HasKey("Id")
                         .HasName("pk_attempts");
 
@@ -152,6 +178,10 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
+
+                    b.Property<bool>("AllowCalculator")
+                        .HasColumnType("boolean")
+                        .HasColumnName("allow_calculator");
 
                     b.Property<Guid>("AuthorId")
                         .HasColumnType("uuid")
@@ -177,6 +207,10 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("GroupId")
                         .HasColumnType("uuid")
                         .HasColumnName("group_id");
+
+                    b.Property<bool>("LockOnLeave")
+                        .HasColumnType("boolean")
+                        .HasColumnName("lock_on_leave");
 
                     b.Property<Guid>("OrganizationId")
                         .HasColumnType("uuid")

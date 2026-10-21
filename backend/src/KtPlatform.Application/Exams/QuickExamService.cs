@@ -26,7 +26,9 @@ public record QuickExamRequest(
     string? NewGroupName = null,
     List<string>? NewStudentNames = null,
     bool RevealAnswersAfterClose = true,
-    Guid? TestId = null);
+    Guid? TestId = null,
+    bool AllowCalculator = true,
+    bool LockOnLeave = true);
 
 /// <param name="NewStudents">Логины и пароли новых студентов — показываются один раз.</param>
 public record QuickExamResult(ExamDto Exam, IReadOnlyList<StudentCredentialsDto> NewStudents);
@@ -74,7 +76,8 @@ public class QuickExamService(
 
         // 3. Экзамен.
         var exam = await exams.CreateAsync(new CreateExamRequest(
-            testId, groupId.Value, request.StartsAt, request.EndsAt, request.RevealAnswersAfterClose), ct);
+            testId, groupId.Value, request.StartsAt, request.EndsAt, request.RevealAnswersAfterClose,
+            request.AllowCalculator, request.LockOnLeave), ct);
         return new QuickExamResult(exam, newStudents);
     }
 

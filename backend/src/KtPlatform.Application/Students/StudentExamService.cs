@@ -32,7 +32,7 @@ public class StudentExamService(IAppDbContext db, ICurrentUser currentUser, IIde
             var status = a is null ? (AttemptStatus?)null : a.IsExpired(now) ? AttemptStatus.Finished : a.Status;
             return new MyExamDto(e.Id, e.Title, e.StartsAt, e.EndsAt, e.DurationMinutes,
                 e.Content.Sections.Sum(s => s.Questions.Count), e.Content.MaxScore,
-                ExamService.StateOf(e, now), a?.Id, status, a?.Score, a?.Passed);
+                ExamService.StateOf(e, now), a?.Id, status, a?.Score, a?.Passed, a?.Expelled ?? false);
         }).ToList();
     }
 
@@ -84,9 +84,33 @@ public class StudentExamService(IAppDbContext db, ICurrentUser currentUser, IIde
         return new SaveAnswerResult(attempt.Answers.Count(a => a.OptionIds.Count > 0), attempt.Deadline);
     }
 
+    /// <summary>Студент ушёл со страницы экзамена (фронт сообщает сам). Попытка ждёт решения учителя.</summary>
+    public async Task<AttemptViewDto> ReportLeaveAsync(Guid attemptId, ReportLeaveRequest request, CancellationToken ct)
+    {
+        var (attempt, exam) = await LoadAsync(attemptId, ct);
+        var now = clock.GetUtcNow();
+        if (!await FinishIfExpiredAsync(attempt, exam, now, ct))
+        {
+            attempt.ReportLeave(exam, request.How, now);
+            await db.SaveChangesAsync(ct);
+        }
+        return ToView(attempt, exam, now);
+    }
+
+    public async Task<AttemptViewDto> ExplainAsync(Guid attemptId, ExplainRequest request, CancellationToken ct)
+    {
+        var (attempt, exam) = await LoadAsync(attemptId, ct);
+        var now = clock.GetUtcNow();
+        attempt.Explain(request.Note ?? "", now);
+        await db.SaveChangesAsync(ct);
+        return ToView(attempt, exam, now);
+    }
+
     public async Task<ExamResult> FinishAsync(Guid attemptId, CancellationToken ct)
     {
         var (attempt, exam) = await LoadAsync(attemptId, ct);
+        if (attempt.IsLocked)
+            throw new DomainException("Экзамен приостановлен: дождитесь решения учителя.");
         var result = attempt.Finish(exam, clock.GetUtcNow());
         await db.SaveChangesAsync(ct);
         return result;
@@ -153,7 +177,8 @@ public class StudentExamService(IAppDbContext db, ICurrentUser currentUser, IIde
         return new AttemptViewDto(attempt.Id, exam.Id, exam.Title, attempt.Status, attempt.StartedAt,
             attempt.Deadline, now, sections, answers,
             finished ? attempt.GetResult() : null,
-            finished ? BuildReview(attempt, exam, sections, now) : null);
+            finished ? BuildReview(attempt, exam, sections, now) : null,
+            exam.AllowCalculator, exam.LockOnLeave, attempt.IsLocked, attempt.StudentNote, attempt.Expelled);
     }
 
     private static AttemptReviewDto BuildReview(

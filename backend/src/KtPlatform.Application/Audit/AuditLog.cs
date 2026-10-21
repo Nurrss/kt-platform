@@ -24,6 +24,8 @@ public static class AuditActions
     public const string TestDeleted = "test.deleted";
     public const string ExamCreated = "exam.created";
     public const string ExamDeleted = "exam.deleted";
+    public const string AttemptAllowed = "attempt.allowed";
+    public const string AttemptExpelled = "attempt.expelled";
     public const string LibraryImported = "library.imported";
     public const string OrganizationRenamed = "organization.renamed";
     public const string InviteCreated = "invite.created";

@@ -16,7 +16,8 @@ public record MyExamDto(
     Guid? AttemptId,
     AttemptStatus? AttemptStatus,
     int? Score,
-    bool? Passed);
+    bool? Passed,
+    bool Expelled);
 
 // То, что видит студент во время экзамена. ВНИМАНИЕ: здесь нет IsCorrect —
 // правильные ответы никогда не отправляются в браузер.
@@ -44,7 +45,17 @@ public record AttemptViewDto(
     List<StudentSectionDto> Sections,
     Dictionary<Guid, List<Guid>> Answers,
     ExamResult? Result,
-    AttemptReviewDto? Review); // только у завершённой попытки
+    AttemptReviewDto? Review, // только у завершённой попытки
+    bool AllowCalculator,
+    bool LockOnLeave,
+    bool IsLocked,           // ушёл со страницы — ждёт решения учителя
+    string? StudentNote,     // что ученик написал учителю
+    bool Expelled);          // учитель удалил с экзамена
+
+/// <param name="How">Как ушёл: «tab» (другая вкладка/свернул) или «window» (другое окно).</param>
+public record ReportLeaveRequest(string? How);
+
+public record ExplainRequest(string Note);
 
 /// <summary>
 /// Разбор вопроса после экзамена. Number — номер вопроса, как его видел студент (сквозной по всем разделам).

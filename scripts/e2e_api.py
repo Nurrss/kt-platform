@@ -231,4 +231,38 @@ check(log["items"][0]["createdAt"] >= log["items"][-1]["createdAt"], "свежи
 check(call("GET", "/api/organization/audit", token=C)[0] == 403, "журнал видит только владелец")
 check(must(*call("GET", "/api/organization/audit", token=T2))["total"] < log["total"], "у другого колледжа свой журнал")
 
+print("16. Выход со страницы экзамена: учитель решает")
+now = datetime.now(timezone.utc)
+px = must(*call("POST", "/api/exams/quick", {"title": "Контроль", "packKey": lib[0]["key"], "newGroupName": "Контроль",
+    "newStudentNames": ["Первый", "Второй"], "startsAt": (now - timedelta(minutes=1)).isoformat(),
+    "endsAt": (now + timedelta(hours=2)).isoformat(), "lockOnLeave": True, "allowCalculator": True}, T))
+P1, P2 = login(px["newStudents"][0]), login(px["newStudents"][1])
+pv = must(*call("POST", f"/api/my/exams/{px['exam']['id']}/start", token=P1))
+check(pv["allowCalculator"] and pv["lockOnLeave"] and not pv["isLocked"], "экзамен с калькулятором и контролем выхода")
+pq = pv["sections"][0]["questions"][0]
+lv = must(*call("POST", f"/api/my/attempts/{pv['id']}/leave", {"how": "tab"}, P1))
+check(lv["isLocked"], "ушёл со страницы → экзамен приостановлен")
+check(call("PUT", f"/api/my/attempts/{pv['id']}/answers", {"questionId": pq["id"], "optionIds": [pq["options"][0]["id"]]}, P1)[0] == 400, "пока ждёт решения — отвечать нельзя")
+check(call("POST", f"/api/my/attempts/{pv['id']}/finish", token=P1)[0] == 400, "и завершить самому нельзя")
+must(*call("POST", f"/api/my/attempts/{pv['id']}/explain", {"note": "Позвонила мама"}, P1))
+check(next(e for e in must(*call("GET", "/api/exams", token=T)) if e["id"] == px["exam"]["id"])["waitingCount"] == 1, "в списке экзаменов видно: 1 ждёт решения")
+row = next(r for r in must(*call("GET", f"/api/exams/{px['exam']['id']}/results", token=T))["rows"] if r["attemptId"] == pv["id"])
+check(row["isLocked"] and row["studentNote"] == "Позвонила мама" and row["leaveCount"] == 1, "учитель видит объяснение ученика")
+must(*call("POST", f"/api/exams/{px['exam']['id']}/attempts/{pv['id']}/allow", token=T), expected=204)
+must(*call("PUT", f"/api/my/attempts/{pv['id']}/answers", {"questionId": pq["id"], "optionIds": [pq["options"][0]["id"]]}, P1))
+check(True, "после разрешения ученик продолжает отвечать")
+pv2 = must(*call("POST", f"/api/my/exams/{px['exam']['id']}/start", token=P2))
+must(*call("POST", f"/api/my/attempts/{pv2['id']}/leave", {"how": "window"}, P2))
+must(*call("POST", f"/api/exams/{px['exam']['id']}/attempts/{pv2['id']}/expel", token=T), expected=204)
+ex = must(*call("GET", f"/api/my/attempts/{pv2['id']}", token=P2))
+check(ex["status"] == "finished" and ex["expelled"], "удалённый с экзамена: попытка завершена с пометкой")
+check(call("GET", f"/api/exams/{px['exam']['id']}/results", token=T2)[0] == 404, "чужой учитель не видит попытки")
+check(call("POST", f"/api/exams/{px['exam']['id']}/attempts/{pv['id']}/expel", token=T2)[0] == 404, "и не может удалить чужого ученика")
+noLock = must(*call("POST", "/api/exams/quick", {"title": "Без контроля", "packKey": lib[0]["key"], "newGroupName": "Без контроля",
+    "newStudentNames": ["Третий"], "startsAt": (now - timedelta(minutes=1)).isoformat(), "endsAt": (now + timedelta(hours=2)).isoformat(),
+    "lockOnLeave": False}, T))
+P3 = login(noLock["newStudents"][0])
+nv = must(*call("POST", f"/api/my/exams/{noLock['exam']['id']}/start", token=P3))
+check(not must(*call("POST", f"/api/my/attempts/{nv['id']}/leave", {"how": "tab"}, P3))["isLocked"], "без контроля выхода уход не блокирует")
+
 print(f"\nВСЕ ПРОВЕРКИ ПРОШЛИ: {ok_count}")

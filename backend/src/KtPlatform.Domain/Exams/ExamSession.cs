@@ -30,12 +30,22 @@ public class ExamSession : Entity
     /// </summary>
     public bool RevealAnswersAfterClose { get; private set; }
 
+    /// <summary>Калькулятор на экране экзамена (как на ЕНТ).</summary>
+    public bool AllowCalculator { get; private set; }
+
+    /// <summary>
+    /// Если студент уходит со страницы экзамена (другая вкладка, свернул браузер), попытка
+    /// приостанавливается до решения учителя.
+    /// </summary>
+    public bool LockOnLeave { get; private set; }
+
     private ExamSession() { }
 
     /// <param name="questions">Вопросы теста из банка (по Id).</param>
     public static ExamSession Create(
         Guid authorId, Guid groupId, Test test, IReadOnlyDictionary<Guid, Question> questions,
-        DateTimeOffset startsAt, DateTimeOffset endsAt, DateTimeOffset now, bool revealAnswersAfterClose = true)
+        DateTimeOffset startsAt, DateTimeOffset endsAt, DateTimeOffset now, bool revealAnswersAfterClose = true,
+        bool allowCalculator = true, bool lockOnLeave = true)
     {
         if (endsAt <= startsAt)
             throw new DomainException("Время окончания должно быть позже времени начала.");
@@ -76,6 +86,8 @@ public class ExamSession : Entity
             Content = new ExamContent(sections),
             CreatedAt = now,
             RevealAnswersAfterClose = revealAnswersAfterClose,
+            AllowCalculator = allowCalculator,
+            LockOnLeave = lockOnLeave,
         };
     }
 

@@ -39,6 +39,18 @@ public static class ExamEndpoints
         group.MapGet("/{id:guid}/results", (Guid id, ExamService service, CancellationToken ct) =>
             service.GetResultsAsync(id, ct));
 
+        group.MapPost("/{id:guid}/attempts/{attemptId:guid}/allow", async (Guid id, Guid attemptId, ExamService service, CancellationToken ct) =>
+        {
+            await service.AllowAsync(id, attemptId, ct);
+            return TypedResults.NoContent();
+        });
+
+        group.MapPost("/{id:guid}/attempts/{attemptId:guid}/expel", async (Guid id, Guid attemptId, ExamService service, CancellationToken ct) =>
+        {
+            await service.ExpelAsync(id, attemptId, ct);
+            return TypedResults.NoContent();
+        });
+
         group.MapGet("/{id:guid}/questions", (Guid id, ExamService service, CancellationToken ct) =>
             service.GetQuestionStatsAsync(id, ct));
     }
