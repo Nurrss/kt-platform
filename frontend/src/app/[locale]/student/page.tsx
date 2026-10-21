@@ -4,7 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
-import { Alert, Badge, Button, Card, EmptyState, ErrorAlert, Loading, PageHeader } from "@/components/ui";
+import { Alert, Badge, Button, Card, EmptyState, ErrorAlert, Loading, PageHeader, cx } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
@@ -27,13 +27,19 @@ export default function MyExamsPage() {
         <EmptyState>{t("student.empty")}</EmptyState>
       ) : (
         <div className="space-y-3">
-          {exams.data.map((exam) => (
+          {/* Сначала то, что можно сдавать прямо сейчас, — ученику не нужно искать. */}
+          {[...exams.data.filter(isActionable), ...exams.data.filter((e) => !isActionable(e))].map((exam) => (
             <ExamCard key={exam.id} exam={exam} />
           ))}
         </div>
       )}
     </>
   );
+}
+
+/** Открыт и ещё не сдан — можно начать или продолжить. */
+function isActionable(exam: Schemas["MyExamDto"]) {
+  return exam.state === "open" && exam.attemptStatus !== "finished";
 }
 
 function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
@@ -53,7 +59,7 @@ function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
   const inProgress = exam.attemptStatus === "inProgress" && exam.state === "open";
 
   return (
-    <Card>
+    <Card className={cx(isActionable(exam) && "border-primary shadow-sm")}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">

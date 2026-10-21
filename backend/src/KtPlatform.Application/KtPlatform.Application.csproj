@@ -9,6 +9,11 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Готовые банки вопросов платформы (см. Library/QuestionLibrary.cs). -->
+    <EmbeddedResource Include="Library\Packs\**\*.json" LogicalName="Packs/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

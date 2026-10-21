@@ -1,4 +1,4 @@
-"""Демо для показа: колледж, учитель, банк ЕНТ (question-bank/ent-kz), тест по шаблону,
+"""Демо для показа: колледж, учитель, банк ЕНТ (backend/.../Library/Packs/ent-kz), тест по шаблону,
 группа учеников, открытый на 60 дней экзамен и одна сданная попытка (чтобы были результаты).
 Повторный запуск ничего не дублирует.
 
@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 U = os.environ.get("KT_URL", "http://localhost:3000").rstrip("/")
 EMAIL = os.environ.get("KT_DEMO_EMAIL", "demo@kt.kz")
 PASSWORD = os.environ["KT_DEMO_PASSWORD"]
-BANK = pathlib.Path(__file__).resolve().parent.parent / "question-bank" / "ent-kz"
+BANK = pathlib.Path(__file__).resolve().parent.parent / "backend/src/KtPlatform.Application/Library/Packs/ent-kz"
 
 
 def call(method, path, body=None, token=None):

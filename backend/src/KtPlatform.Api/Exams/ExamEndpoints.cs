@@ -1,4 +1,5 @@
 using KtPlatform.Application.Exams;
+using KtPlatform.Application.Library;
 using KtPlatform.Domain.Users;
 
 namespace KtPlatform.Api.Exams;
@@ -19,6 +20,15 @@ public static class ExamEndpoints
             var exam = await service.CreateAsync(request, ct);
             return TypedResults.Created($"/api/exams/{exam.Id}", exam);
         });
+
+        // Мастер «Новый экзамен»: банк/свои вопросы + группа + время одним запросом.
+        group.MapPost("/quick", async (QuickExamRequest request, QuickExamService service, CancellationToken ct) =>
+        {
+            var result = await service.CreateAsync(request, ct);
+            return TypedResults.Created($"/api/exams/{result.Exam.Id}", result);
+        });
+
+        group.MapGet("/library", (LibraryService service) => service.List());
 
         group.MapDelete("/{id:guid}", async (Guid id, ExamService service, CancellationToken ct) =>
         {

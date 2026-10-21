@@ -43,4 +43,7 @@ public enum QuestionSource
     Manual,
     Import,
     Ai,
+
+    /// <summary>Скопирован из готового банка платформы (см. QuestionLibrary).</summary>
+    Library,
 }

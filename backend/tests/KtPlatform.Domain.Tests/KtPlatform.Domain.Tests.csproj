@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\KtPlatform.Domain\KtPlatform.Domain.csproj" />
+    <ProjectReference Include="..\..\src\KtPlatform.Application\KtPlatform.Application.csproj" />
   </ItemGroup>
 
 </Project>

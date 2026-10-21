@@ -36,10 +36,11 @@ public class QuestionTests
     }
 
     [Fact]
-    public void Create_Manual_IsApproved_Import_IsDraft()
+    public void Create_TeacherQuestions_AreApproved_AiQuestions_AreDrafts()
     {
         Assert.Equal(QuestionStatus.Approved, Create(Content(), QuestionSource.Manual).Status);
-        Assert.Equal(QuestionStatus.Draft, Create(Content(), QuestionSource.Import).Status);
+        Assert.Equal(QuestionStatus.Approved, Create(Content(), QuestionSource.Import).Status);
+        Assert.Equal(QuestionStatus.Approved, Create(Content(), QuestionSource.Library).Status);
         Assert.Equal(QuestionStatus.Draft, Create(Content(), QuestionSource.Ai).Status);
     }
 

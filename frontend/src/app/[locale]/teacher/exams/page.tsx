@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
-import { Button, Card, ConfirmButton, EmptyState, ErrorAlert, Loading, PageHeader } from "@/components/ui";
+import { Button, Card, ConfirmButton, ErrorAlert, Loading, PageHeader } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
@@ -28,7 +28,7 @@ export default function ExamsPage() {
       ) : exams.error ? (
         <ErrorAlert error={exams.error} />
       ) : exams.data.length === 0 ? (
-        <EmptyState>{t("exams.empty")}</EmptyState>
+        <FirstExam />
       ) : (
         <div className="space-y-3">
           {exams.data.map((exam) => (
@@ -37,6 +37,21 @@ export default function ExamsPage() {
         </div>
       )}
     </>
+  );
+}
+
+/** Пустой кабинет: одна понятная кнопка вместо пустой таблицы. */
+function FirstExam() {
+  const t = useT();
+  const href = useHref();
+  return (
+    <Card className="mx-auto max-w-xl py-10 text-center">
+      <div className="text-lg font-semibold">{t("exams.firstTitle")}</div>
+      <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t("exams.firstHint")}</p>
+      <Link href={href("/teacher/exams/new")} className="mt-5 inline-block">
+        <Button>{t("exams.firstButton")} →</Button>
+      </Link>
+    </Card>
   );
 }
 

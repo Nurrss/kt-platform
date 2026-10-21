@@ -15,7 +15,7 @@ export default function RegisterPage() {
   const href = useHref();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const [form, setForm] = useState({ fullName: "", email: "", password: "", organizationName: "" });
+  const [form, setForm] = useState({ fullName: "", email: "", password: "" });
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -48,14 +48,6 @@ export default function RegisterPage() {
       >
         <Field label={t("auth.fullName")}>
           <Input value={form.fullName} onChange={set("fullName")} required autoFocus />
-        </Field>
-        <Field label={t("auth.organization")}>
-          <Input
-            value={form.organizationName}
-            onChange={set("organizationName")}
-            placeholder={t("auth.organizationPlaceholder")}
-            required
-          />
         </Field>
         <Field label={t("auth.email")}>
           <Input type="email" value={form.email} onChange={set("email")} autoComplete="email" required />

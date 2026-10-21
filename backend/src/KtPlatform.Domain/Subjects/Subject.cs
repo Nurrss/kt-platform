@@ -9,17 +9,25 @@ namespace KtPlatform.Domain.Subjects;
 public class Subject : Entity
 {
     public const int NameMaxLength = 200;
+    public const int LibraryKeyMaxLength = 100;
 
     public Guid OrganizationId { get; private set; }
     public string Name { get; private set; } = null!;
     public DateTimeOffset CreatedAt { get; private set; }
 
+    /// <summary>
+    /// Если предмет создан из готового банка платформы — ключ раздела банка
+    /// (например «ent-kz/general-professional»). По нему банк не копируется повторно.
+    /// </summary>
+    public string? LibraryKey { get; private set; }
+
     private Subject() { }
 
-    public Subject(Guid organizationId, string name)
+    public Subject(Guid organizationId, string name, string? libraryKey = null)
     {
         OrganizationId = organizationId;
         Rename(name);
+        LibraryKey = libraryKey;
         CreatedAt = DateTimeOffset.UtcNow;
     }
 

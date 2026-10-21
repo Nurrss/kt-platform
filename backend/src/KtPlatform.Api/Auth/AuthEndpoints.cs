@@ -9,7 +9,9 @@ using Microsoft.Extensions.Options;
 
 namespace KtPlatform.Api.Auth;
 
-public record RegisterTeacherRequest(string FullName, string Email, string Password, string OrganizationName);
+/// <param name="OrganizationName">Необязательно: по умолчанию колледж называется по имени учителя
+/// (учитель сам по себе — отдельная «организация»; переименовать можно позже).</param>
+public record RegisterTeacherRequest(string FullName, string Email, string Password, string? OrganizationName = null);
 
 /// <summary>Login — email (учитель) или логин вида st123456 (студент).</summary>
 public record LoginRequest(string Login, string Password);
@@ -49,10 +51,10 @@ public static class AuthEndpoints
         JwtTokenService tokens,
         IOptions<JwtOptions> jwtOptions)
     {
-        if (string.IsNullOrWhiteSpace(request.FullName) || string.IsNullOrWhiteSpace(request.OrganizationName))
+        if (string.IsNullOrWhiteSpace(request.FullName))
             return TypedResults.ValidationProblem(new Dictionary<string, string[]>
             {
-                ["request"] = ["ФИО и название организации обязательны."],
+                ["request"] = ["ФИО обязательно."],
             });
 
         // Email у учителей должен быть уникальным (у студентов email нет — см. настройки Identity).
@@ -62,7 +64,8 @@ public static class AuthEndpoints
         // Организация и пользователь создаются в одной транзакции: либо оба, либо никто.
         await using var transaction = await db.Database.BeginTransactionAsync();
 
-        var organization = new Organization(request.OrganizationName);
+        var organizationName = string.IsNullOrWhiteSpace(request.OrganizationName) ? request.FullName : request.OrganizationName;
+        var organization = new Organization(organizationName);
         db.Organizations.Add(organization);
         await db.SaveChangesAsync();
 

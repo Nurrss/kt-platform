@@ -1,5 +1,6 @@
 using KtPlatform.Application.Exams;
 using KtPlatform.Application.Groups;
+using KtPlatform.Application.Library;
 using KtPlatform.Application.Questions;
 using KtPlatform.Application.Students;
 using KtPlatform.Application.Subjects;
@@ -23,6 +24,8 @@ public static class DependencyInjection
         services.AddScoped<TestService>();
         services.AddScoped<ExamService>();
         services.AddScoped<StudentExamService>();
+        services.AddScoped<LibraryService>();
+        services.AddScoped<QuickExamService>();
         return services;
     }
 }

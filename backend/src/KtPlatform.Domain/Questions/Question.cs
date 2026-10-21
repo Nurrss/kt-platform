@@ -44,8 +44,8 @@ public class Question : Entity
     private Question() { }
 
     /// <summary>
-    /// Создаёт вопрос. Вопросы, написанные учителем вручную, сразу одобрены;
-    /// импортированные и сгенерированные ИИ — черновики, их нужно проверить.
+    /// Создаёт вопрос. Вопросы, которые учитель добавил сам (вручную, импортом или из библиотеки
+    /// платформы), сразу одобрены; сгенерированные ИИ — черновики, их нужно проверить.
     /// </summary>
     public static Question Create(
         Guid organizationId, Guid subjectId, Guid authorId, QuestionSource source, QuestionContent content)
@@ -56,7 +56,7 @@ public class Question : Entity
             SubjectId = subjectId,
             AuthorId = authorId,
             Source = source,
-            Status = source == QuestionSource.Manual ? QuestionStatus.Approved : QuestionStatus.Draft,
+            Status = source == QuestionSource.Ai ? QuestionStatus.Draft : QuestionStatus.Approved,
             CreatedAt = DateTimeOffset.UtcNow,
         };
         question.Apply(content);

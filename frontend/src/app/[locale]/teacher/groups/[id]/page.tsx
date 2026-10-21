@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Alert, Button, Card, EmptyState, ErrorAlert, Field, Loading, PageHeader, Textarea } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useGroups } from "@/lib/hooks/useLists";
+import { CredentialsCard } from "@/components/groups/CredentialsCard";
 import { useT } from "@/lib/i18n/provider";
 
 type Credentials = Schemas["StudentCredentialsDto"];
@@ -57,42 +58,7 @@ export default function GroupPage() {
       />
 
       {credentials.length > 0 && (
-        <Card className="mb-6 border-primary">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="font-semibold">
-                {t("groups.credentialsTitle")} — {group?.name}
-              </div>
-              <div className="no-print text-sm text-warning">{t("groups.credentialsHint")}</div>
-            </div>
-            <div className="no-print flex gap-2">
-              <Button variant="secondary" onClick={() => window.print()}>
-                🖨 {t("common.print")}
-              </Button>
-              <Button variant="ghost" onClick={() => setCredentials([])}>
-                ✕
-              </Button>
-            </div>
-          </div>
-          <table className="w-full text-sm">
-            <thead className="text-left text-muted">
-              <tr>
-                <th className="py-2">{t("auth.fullName")}</th>
-                <th>{t("groups.login")}</th>
-                <th>{t("groups.password")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {credentials.map((c) => (
-                <tr key={c.id} className="border-t border-border">
-                  <td className="py-2">{c.fullName}</td>
-                  <td className="font-mono">{c.login}</td>
-                  <td className="font-mono">{c.password}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
+        <CredentialsCard credentials={credentials} groupName={group?.name} onClose={() => setCredentials([])} />
       )}
 
       <div className="no-print grid gap-6 lg:grid-cols-[1fr_340px]">

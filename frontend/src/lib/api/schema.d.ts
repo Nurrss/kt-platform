@@ -1032,6 +1032,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exams/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QuickExamRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuickExamResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LibraryPackDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/exams/{id}": {
         parameters: {
             query?: never;
@@ -1762,6 +1836,18 @@ export interface components {
         };
         /** @enum {unknown} */
         Language: "kz" | "ru" | "en";
+        LibraryPackDto: {
+            key: string;
+            title: components["schemas"]["LocalizedText"];
+            language: components["schemas"]["Language"];
+            templateKey: string;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            maxScore: number;
+            /** Format: int32 */
+            durationMinutes: number;
+        };
         LocalizedText: {
             kz: string;
             ru: string;
@@ -1846,16 +1932,38 @@ export interface components {
             updatedAt: string;
         };
         /** @enum {unknown} */
-        QuestionSource: "manual" | "import" | "ai";
+        QuestionSource: "manual" | "import" | "ai" | "library";
         /** @enum {unknown} */
         QuestionStatus: "draft" | "approved";
         /** @enum {unknown} */
         QuestionType: "single" | "multiple" | "situational";
+        QuickExamRequest: {
+            title: null | string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            packKey?: null | string;
+            sections?: null | components["schemas"]["TemplateSectionSubject"][];
+            language?: null | components["schemas"]["Language"];
+            /** Format: uuid */
+            groupId?: null | string;
+            newGroupName?: null | string;
+            newStudentNames?: null | string[];
+            /** @default true */
+            revealAnswersAfterClose: boolean;
+            /** Format: uuid */
+            testId?: null | string;
+        };
+        QuickExamResult: {
+            exam: components["schemas"]["ExamDto"];
+            newStudents: components["schemas"]["StudentCredentialsDto"][];
+        };
         RegisterTeacherRequest: {
             fullName: string;
             email: string;
             password: string;
-            organizationName: string;
+            organizationName?: null | string;
         };
         ReviewQuestionDto: {
             /** Format: uuid */

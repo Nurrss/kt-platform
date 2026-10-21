@@ -6,12 +6,12 @@ import { useT } from "@/lib/i18n/provider";
 
 export function TeacherShell({ children }: { children: React.ReactNode }) {
   const t = useT();
+  // Три раздела: экзамены, группы, вопросы. Предметы и тесты создаёт мастер экзамена;
+  // их страницы остались (ссылки — из «Моих вопросов»), но в меню не мешают.
   const nav = [
     { path: "/teacher/exams", label: t("nav.exams") },
-    { path: "/teacher/tests", label: t("nav.tests") },
-    { path: "/teacher/questions", label: t("nav.questions") },
-    { path: "/teacher/subjects", label: t("nav.subjects") },
     { path: "/teacher/groups", label: t("nav.groups") },
+    { path: "/teacher/questions", label: t("nav.questions") },
   ];
 
   return (

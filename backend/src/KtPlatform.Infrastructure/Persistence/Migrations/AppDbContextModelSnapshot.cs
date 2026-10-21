@@ -335,6 +335,11 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<string>("LibraryKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("library_key");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -347,6 +352,11 @@ namespace KtPlatform.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_subjects");
+
+                    b.HasIndex("OrganizationId", "LibraryKey")
+                        .IsUnique()
+                        .HasDatabaseName("ix_subjects_organization_id_library_key")
+                        .HasFilter("library_key IS NOT NULL");
 
                     b.HasIndex("OrganizationId", "Name")
                         .IsUnique()

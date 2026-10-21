@@ -52,7 +52,8 @@
     "questionSource": {
       "manual": "Manual",
       "import": "Import",
-      "ai": "AI"
+      "ai": "AI",
+      "library": "Platform bank"
     },
     "examState": {
       "upcoming": "Upcoming",
@@ -89,7 +90,7 @@
   },
   "nav": {
     "subjects": "Subjects",
-    "questions": "Question bank",
+    "questions": "My questions",
     "groups": "Groups",
     "tests": "Tests",
     "exams": "Exams",
@@ -103,7 +104,7 @@
     "empty": "Add your first subject — the question bank starts here"
   },
   "questions": {
-    "title": "Question bank",
+    "title": "My questions",
     "new": "New question",
     "import": "Import JSON",
     "editTitle": "Edit question",
@@ -155,7 +156,8 @@
     "password": "Password",
     "resetPassword": "New password",
     "empty": "Create a group and add students to it",
-    "noStudents": "No students in this group yet"
+    "noStudents": "No students in this group yet",
+    "printCards": "Print cards"
   },
   "tests": {
     "title": "Tests",
@@ -182,7 +184,7 @@
   "exams": {
     "title": "Exams",
     "subtitle": "Tests assigned to groups",
-    "new": "Assign exam",
+    "new": "New exam",
     "newHint": "The test is frozen at assignment: later edits to the bank won't change this exam.",
     "test": "Test",
     "group": "Group",
@@ -205,7 +207,10 @@
     "passed": "Passed",
     "failed": "Failed",
     "revealAnswers": "Show students the correct answers after the exam ends",
-    "revealAnswersHint": "Until then, students only see their own answer and score for each question."
+    "revealAnswersHint": "Until then, students only see their own answer and score for each question.",
+    "firstTitle": "Create your first exam",
+    "firstHint": "A ready-made UNT question bank is already here — just pick a group and a time. It takes a couple of minutes.",
+    "firstButton": "New exam"
   },
   "student": {
     "title": "My exams",
@@ -296,5 +301,31 @@
       "Student": "Student",
       "Admin": "Admin"
     }
+  },
+  "wizard": {
+    "title": "New exam",
+    "subtitle": "Three steps and students can take it.",
+    "whatTitle": "What",
+    "sourcePack": "Ready UNT bank",
+    "sourcePackHint": "Platform questions — nothing to prepare",
+    "sourceOwn": "My questions",
+    "sourceOwnHint": "UNT-format test from your bank",
+    "sourceTest": "Existing test",
+    "sourceTestHint": "A test you have already built",
+    "pack": "Question bank",
+    "packInfo": "{q} questions · {p} points · {m} min · language: {lang}. Questions are picked at random — every exam gets its own variant.",
+    "noSubjects": "Your bank has no questions yet. Add some or choose the ready UNT bank.",
+    "ownHint": "The system will randomly pick the required number of questions of each type.",
+    "examTitle": "Exam title",
+    "whoTitle": "Who",
+    "groupExisting": "Existing group",
+    "groupNew": "New group",
+    "groupName": "Group name",
+    "studentNames": "Students",
+    "studentNamesPlaceholder": "Aibek Serikov\nDana Nurlanova\n…",
+    "whenTitle": "When",
+    "createdTitle": "Exam created",
+    "createdHint": "Give the students of “{group}” their logins and passwords — they are shown only now. Printing the cards is easiest.",
+    "toExam": "Go to the exam"
   }
 }

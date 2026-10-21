@@ -43,7 +43,7 @@ python3 ../scripts/seed_demo.py            # демо-данные (учител
 | Учитель | `/api/subjects`, `/api/questions` (+ `/import`, `/{id}/approve`) |
 | Учитель | `/api/groups` (+ `/{id}/students`, `/{id}/students/{sid}/reset-password`) |
 | Учитель | `/api/test-templates`, `/api/tests` (+ `/from-template`) |
-| Учитель | `/api/exams` (+ `/{id}/results`) |
+| Учитель | `/api/exams` (+ `/{id}/results`, `/quick` — мастер «Новый экзамен», `/library` — готовые банки) |
 | Студент | `/api/my/exams`, `/api/my/exams/{id}/start`, `/api/my/attempts/{id}` (+ `/answers`, `/finish`) |
 | Админ платформы | `/api/admin/stats`, `/api/admin/organizations` (+ `/{id}`), `/api/admin/users` (+ `/{id}/block`, `/unblock`) |
 
@@ -52,6 +52,9 @@ python3 ../scripts/seed_demo.py            # демо-данные (учител
 - экзамен хранит снимок теста — правки банка не влияют на назначенный экзамен;
 - таймер на сервере (`Attempt.Deadline`), правильные ответы не отправляются студенту;
 - подсчёт баллов — `Domain/Exams/ExamScoring.cs` (покрыт тестами).
+- готовые банки вопросов платформы — `Application/Library/Packs/*.json` (вшиты в сборку);
+  при первом использовании копируются в колледж учителя (`LibraryService`);
+- правильные ответы студент видит только после окончания экзамена и только если учитель разрешил.
 
 ## Фронтенд
 

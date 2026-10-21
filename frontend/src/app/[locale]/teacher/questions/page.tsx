@@ -60,6 +60,12 @@ export default function QuestionsPage() {
         title={t("questions.title")}
         actions={
           <>
+            <Link href={href("/teacher/subjects")}>
+              <Button variant="ghost">{t("nav.subjects")}</Button>
+            </Link>
+            <Link href={href("/teacher/tests")}>
+              <Button variant="ghost">{t("nav.tests")}</Button>
+            </Link>
             <Link href={href("/teacher/questions/import")}>
               <Button variant="secondary">{t("questions.import")}</Button>
             </Link>
