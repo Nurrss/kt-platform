@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckCircle2, ListChecks, PieChart, Trophy, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Alert, Badge, Button, Card, CardTitle, ProgressBar, cx } from "@/components/ui";
+import { MathText } from "@/components/ui/MathText";
 import type { Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
@@ -209,8 +210,14 @@ function QuestionReview({ review, question: q, selected }: { review: ReviewQuest
         </Badge>
       </div>
 
-      {q.context && <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm leading-relaxed whitespace-pre-wrap">{q.context}</div>}
-      <p className="whitespace-pre-wrap">{q.text}</p>
+      {q.context && (
+        <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm leading-relaxed whitespace-pre-wrap">
+          <MathText text={q.context} />
+        </div>
+      )}
+      <p className="whitespace-pre-wrap">
+        <MathText text={q.text} />
+      </p>
 
       <div className="space-y-2">
         {q.options.map((o, i) => {
@@ -225,7 +232,7 @@ function QuestionReview({ review, question: q, selected }: { review: ReviewQuest
               )}
             >
               <span className="w-4 shrink-0 font-semibold">{letters[i]}</span>
-              <span className="flex-1">{o.text}</span>
+              <MathText text={o.text} className="flex-1" />
               {isChosen && <span className="shrink-0 text-xs text-muted">{t("attempt.yourChoice")}</span>}
               {isCorrect && <CheckCircle2 className="size-4 shrink-0 text-success" aria-label={t("stats.key")} />}
             </div>
@@ -241,7 +248,7 @@ function QuestionReview({ review, question: q, selected }: { review: ReviewQuest
       {review.explanation && (
         <Alert tone="info">
           <span className="font-semibold">{t("attempt.explanation")}: </span>
-          {review.explanation}
+          <MathText text={review.explanation} />
         </Alert>
       )}
     </div>

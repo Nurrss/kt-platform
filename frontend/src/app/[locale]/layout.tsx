@@ -5,6 +5,7 @@ import { htmlLang, isLocale, locales } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { themeScript } from "@/lib/theme-script";
 import { Providers } from "../providers";
+import "katex/dist/katex.min.css";
 import "../globals.css";
 
 // cyrillic-ext содержит казахские буквы (ә, ғ, қ, ң, ө, ұ, ү, һ, і).

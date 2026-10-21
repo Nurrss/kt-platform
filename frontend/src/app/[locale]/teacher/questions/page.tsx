@@ -5,6 +5,7 @@ import { Check, Circle, CircleCheck, FileStack, Library, Pencil, Plus, Search, T
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorAlert, Input, Loading, PageHeader, Pager, Select } from "@/components/ui";
+import { MathText } from "@/components/ui/MathText";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { difficulties, languages, questionStatuses, questionTypes } from "@/lib/enums";
 import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
@@ -187,8 +188,14 @@ function QuestionCard({ question: q, subjectName }: { question: Schemas["Questio
           {q.topic && ` · ${q.topic}`}
         </span>
       </div>
-      {q.context && <p className="mb-2 rounded-lg bg-surface-muted p-3 text-sm whitespace-pre-wrap text-muted">{q.context}</p>}
-      <p className="whitespace-pre-wrap font-medium">{q.text}</p>
+      {q.context && (
+        <p className="mb-2 rounded-lg bg-surface-muted p-3 text-sm whitespace-pre-wrap text-muted">
+          <MathText text={q.context} />
+        </p>
+      )}
+      <p className="font-medium whitespace-pre-wrap">
+        <MathText text={q.text} />
+      </p>
       <ul className="mt-3 space-y-1.5 text-sm">
         {q.options.map((o, i) => (
           <li key={i} className={o.isCorrect ? "flex gap-2 font-medium text-success" : "flex gap-2 text-muted"}>
@@ -197,7 +204,7 @@ function QuestionCard({ question: q, subjectName }: { question: Schemas["Questio
             ) : (
               <Circle className="mt-0.5 size-4 shrink-0" aria-hidden />
             )}
-            <span>{o.text}</span>
+            <MathText text={o.text} />
           </li>
         ))}
       </ul>

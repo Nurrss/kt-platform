@@ -1,8 +1,9 @@
 "use client";
 
-import { Plus, Save, X } from "lucide-react";
+import { Eye, Plus, Save, X } from "lucide-react";
 import { useState } from "react";
-import { Button, Card, ErrorAlert, Field, IconButton, Input, Select, Textarea, cx } from "@/components/ui";
+import { Button, Card, CardTitle, ErrorAlert, Field, IconButton, Input, Select, Textarea, cx } from "@/components/ui";
+import { MathText } from "@/components/ui/MathText";
 import type { Schemas } from "@/lib/api/client";
 import { difficulties, isSingleChoice, languages, questionTypes } from "@/lib/enums";
 import { useLocale, useT } from "@/lib/i18n/provider";
@@ -129,7 +130,7 @@ export function QuestionForm({
             <Textarea value={context} onChange={(e) => setContext(e.target.value)} required className="min-h-32" />
           </Field>
         )}
-        <Field label={t("questions.text")}>
+        <Field label={t("questions.text")} hint={t("questions.mathHint")}>
           <Textarea value={text} onChange={(e) => setText(e.target.value)} required />
         </Field>
       </Card>
@@ -181,6 +182,33 @@ export function QuestionForm({
           <Textarea value={explanation} onChange={(e) => setExplanation(e.target.value)} />
         </Field>
       </Card>
+
+      {[context, text, explanation, ...options.map((o) => o.text)].some((v) => v.includes("$")) && (
+        <Card className="space-y-3">
+          <CardTitle icon={Eye}>{t("questions.preview")}</CardTitle>
+          {type === "situational" && context && (
+            <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm whitespace-pre-wrap">
+              <MathText text={context} />
+            </div>
+          )}
+          <p className="whitespace-pre-wrap">
+            <MathText text={text} />
+          </p>
+          <ul className="space-y-1.5 text-sm">
+            {options.map((o, i) => (
+              <li key={i} className={cx("flex gap-2", o.isCorrect ? "font-medium text-success" : "text-muted")}>
+                <span className="w-4 shrink-0 font-semibold">{"ABCDEFGH"[i]}</span>
+                <MathText text={o.text} />
+              </li>
+            ))}
+          </ul>
+          {explanation && (
+            <p className="text-sm text-muted">
+              <MathText text={explanation} />
+            </p>
+          )}
+        </Card>
+      )}
 
       <ErrorAlert error={error} />
       <Button type="submit" loading={saving}>

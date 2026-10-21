@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, Flag, Layout
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Alert, Badge, Button, Card, ErrorAlert, IconButton, Spinner, cx } from "@/components/ui";
+import { MathText } from "@/components/ui/MathText";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { isSingleChoice } from "@/lib/enums";
 import { useHref, useT } from "@/lib/i18n/provider";
@@ -239,8 +240,14 @@ function QuestionView({
         <Badge>{t("attempt.points", { n: q.points })}</Badge>
       </div>
 
-      {q.context && <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm leading-relaxed whitespace-pre-wrap">{q.context}</div>}
-      <p className="whitespace-pre-wrap text-base sm:text-lg">{q.text}</p>
+      {q.context && (
+        <div className="rounded-lg border border-border bg-surface-muted p-4 text-sm leading-relaxed whitespace-pre-wrap">
+          <MathText text={q.context} />
+        </div>
+      )}
+      <p className="text-base whitespace-pre-wrap sm:text-lg">
+        <MathText text={q.text} />
+      </p>
       <p className="text-sm text-muted">{single ? t("attempt.chooseOne") : t("attempt.chooseMany")}</p>
 
       <div className="space-y-2">
@@ -266,7 +273,7 @@ function QuestionView({
               >
                 {letters[i]}
               </span>
-              <span className="pt-0.5">{option.text}</span>
+              <MathText text={option.text} className="pt-0.5" />
             </button>
           );
         })}

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, BarChart3, CheckCircle2, ChevronDown } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Alert, Badge, Card, Checkbox, EmptyState, ErrorAlert, Loading, ProgressBar, cx } from "@/components/ui";
+import { MathText } from "@/components/ui/MathText";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useT } from "@/lib/i18n/provider";
 
@@ -81,7 +82,9 @@ function QuestionRow({ item: q, open, onToggle }: { item: Item; open: boolean; o
           {q.number}
         </span>
         <div className="min-w-0 flex-1">
-          <p className={cx("text-sm", !open && "line-clamp-2")}>{q.text}</p>
+          <p className={cx("text-sm whitespace-pre-wrap", !open && "line-clamp-2")}>
+            <MathText text={q.text} />
+          </p>
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted">
             <span>{q.section}</span>
             <span aria-hidden>·</span>
@@ -128,7 +131,7 @@ function QuestionRow({ item: q, open, onToggle }: { item: Item; open: boolean; o
                 <span className="w-4 shrink-0 font-semibold">{letters[i]}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="truncate">{o.text}</span>
+                    <MathText text={o.text} className="min-w-0 truncate" />
                     {o.isCorrect && <CheckCircle2 className="size-4 shrink-0 text-success" aria-label={t("stats.key")} />}
                   </div>
                   <ProgressBar className="mt-1 h-1.5" value={o.chosen} max={totalChosen} tone={o.isCorrect ? "success" : "neutral"} />

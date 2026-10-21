@@ -5,6 +5,7 @@ import { Send } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Badge, Button, Card, ErrorAlert, Loading, PageHeader, Stat } from "@/components/ui";
+import { MathText } from "@/components/ui/MathText";
 import { api, unwrap } from "@/lib/api/client";
 import { useHref, useT } from "@/lib/i18n/provider";
 
@@ -54,7 +55,7 @@ export default function TestPage() {
                   <li key={item.questionId} className="flex gap-3 border-t border-border pt-2 text-sm first:border-0 first:pt-0">
                     <span className="w-6 shrink-0 text-muted">{n}.</span>
                     <div className="flex-1">
-                      {item.text ?? <span className="text-danger">{t("tests.deletedQuestion")}</span>}
+                      {item.text ? <MathText text={item.text} /> : <span className="text-danger">{t("tests.deletedQuestion")}</span>}
                       <div className="mt-1 flex flex-wrap gap-2">
                         {item.type && <Badge tone="primary">{t(`enums.questionType.${item.type}`)}</Badge>}
                         {item.status === "draft" && <Badge tone="warning">{t("enums.questionStatus.draft")}</Badge>}

@@ -141,7 +141,9 @@
     "empty": "No questions yet",
     "noSubjects": "Create a subject first",
     "createSubject": "Create subject",
-    "saved": "Question saved"
+    "saved": "Question saved",
+    "mathHint": "Put formulas between $ signs: $\\frac{1}{2}$ is a fraction, $x^2$ a power, $\\sqrt{x}$ a root, $\\pi$ is pi.",
+    "preview": "Preview"
   },
   "import": {
     "title": "Import questions",
