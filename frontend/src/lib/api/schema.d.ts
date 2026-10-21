@@ -1215,6 +1215,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exams/{id}/attempts/{attemptId}/allow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    attemptId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/{id}/attempts/{attemptId}/expel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    attemptId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/exams/{id}/questions": {
         parameters: {
             query?: never;
@@ -1396,6 +1468,88 @@ export interface paths {
             };
         };
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/attempts/{id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReportLeaveRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttemptViewDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/attempts/{id}/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ExplainRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttemptViewDto"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -2018,6 +2172,14 @@ export interface components {
             createdAt: string;
             blocked: boolean;
         };
+        AttemptEvent: {
+            type: components["schemas"]["AttemptEventType"];
+            /** Format: date-time */
+            at: string;
+            text: null | string;
+        };
+        /** @enum {unknown} */
+        AttemptEventType: "left" | "explained" | "allowed" | "expelled";
         AttemptReviewDto: {
             answersRevealed: boolean;
             /** Format: date-time */
@@ -2046,6 +2208,11 @@ export interface components {
             };
             result: null | components["schemas"]["ExamResult"];
             review: null | components["schemas"]["AttemptReviewDto"];
+            allowCalculator: boolean;
+            lockOnLeave: boolean;
+            isLocked: boolean;
+            studentNote: null | string;
+            expelled: boolean;
         };
         AuditEntryDto: {
             /** Format: uuid */
@@ -2071,6 +2238,10 @@ export interface components {
             endsAt: string;
             /** @default true */
             revealAnswersAfterClose: boolean;
+            /** @default true */
+            allowCalculator: boolean;
+            /** @default true */
+            lockOnLeave: boolean;
         };
         CreateFromTemplateRequest: {
             templateKey: string;
@@ -2109,6 +2280,10 @@ export interface components {
             studentCount: number;
             /** Format: int32 */
             finishedCount: number;
+            allowCalculator: boolean;
+            lockOnLeave: boolean;
+            /** Format: int32 */
+            waitingCount: number;
         };
         ExamQuestionStatsDto: {
             /** Format: int32 */
@@ -2139,6 +2314,16 @@ export interface components {
             score: null | number;
             passed: null | boolean;
             sections: null | components["schemas"]["SectionScore"][];
+            /** Format: uuid */
+            attemptId: null | string;
+            isLocked: boolean;
+            /** Format: date-time */
+            lockedAt: null | string;
+            /** Format: int32 */
+            leaveCount: number;
+            studentNote: null | string;
+            expelled: boolean;
+            events: components["schemas"]["AttemptEvent"][];
         };
         ExamResultsDto: {
             exam: components["schemas"]["ExamDto"];
@@ -2159,6 +2344,9 @@ export interface components {
         };
         /** @enum {unknown} */
         ExamState: "upcoming" | "open" | "closed";
+        ExplainRequest: {
+            note: string;
+        };
         GroupDto: {
             /** Format: uuid */
             id: string;
@@ -2257,6 +2445,7 @@ export interface components {
             /** Format: int32 */
             score: null | number;
             passed: null | boolean;
+            expelled: boolean;
         };
         OptionDto: {
             text: string;
@@ -2370,6 +2559,10 @@ export interface components {
             revealAnswersAfterClose: boolean;
             /** Format: uuid */
             testId?: null | string;
+            /** @default true */
+            allowCalculator: boolean;
+            /** @default true */
+            lockOnLeave: boolean;
         };
         QuickExamResult: {
             exam: components["schemas"]["ExamDto"];
@@ -2384,6 +2577,9 @@ export interface components {
         };
         RenameOrganizationRequest: {
             name: string;
+        };
+        ReportLeaveRequest: {
+            how: null | string;
         };
         ReviewQuestionDto: {
             /** Format: uuid */

@@ -88,6 +88,7 @@ function ExamCard({ exam }: { exam: Schemas["MyExamDto"] }) {
               <Badge tone={exam.passed ? "success" : "danger"}>
                 {exam.passed ? t("attempt.passed") : t("attempt.failed")}
               </Badge>
+              {exam.expelled && <Badge tone="danger">{t("lock.expelledBadge")}</Badge>}
             </>
           )}
           {finished && exam.attemptId && (

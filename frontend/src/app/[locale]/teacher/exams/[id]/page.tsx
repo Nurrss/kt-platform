@@ -1,11 +1,12 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, CheckCircle2, Hourglass, Printer, Trophy, UserCheck, Users } from "lucide-react";
+import { BarChart3, CheckCircle2, Hourglass, Printer, ShieldAlert, Trophy, UserCheck, UserX, Users } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
 import { QuestionStats } from "@/components/exams/QuestionStats";
+import { WaitingStudents } from "@/components/exams/WaitingStudents";
 import { Badge, Button, Card, ErrorAlert, Loading, PageHeader, Stat, Tabs } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
@@ -21,8 +22,8 @@ export default function ExamResultsPage() {
   const results = useQuery({
     queryKey: ["exams", id, "results"],
     queryFn: () => unwrap(api.GET("/api/exams/{id}/results", { params: { path: { id } } })),
-    // Пока экзамен идёт — обновляем таблицу каждые 15 секунд.
-    refetchInterval: (query) => (query.state.data?.exam.state === "open" ? 15_000 : false),
+    // Пока экзамен идёт — обновляем каждые 5 секунд: ученик мог уйти со страницы и ждёт решения.
+    refetchInterval: (query) => (query.state.data?.exam.state === "open" ? 5_000 : false),
   });
 
   if (results.isPending) return <Loading />;
@@ -44,6 +45,8 @@ export default function ExamResultsPage() {
           </>
         }
       />
+
+      <WaitingStudents examId={id} rows={rows} />
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Stat icon={Users} label={t("exams.summaryStudents")} value={summary.students} />
@@ -103,6 +106,28 @@ function rowStatus(row: Schemas["ExamResultRowDto"]) {
   return { status, tone } as const;
 }
 
+/** Статус + пометки контроля выхода (ждёт решения, удалён, сколько раз уходил). */
+function StatusBadges({ row }: { row: Schemas["ExamResultRowDto"] }) {
+  const t = useT();
+  const { status, tone } = rowStatus(row);
+  return (
+    <div className="flex flex-wrap items-center gap-1">
+      {row.isLocked ? (
+        <Badge tone="danger" icon={ShieldAlert}>
+          {t("lock.waitingBadge")}
+        </Badge>
+      ) : row.expelled ? (
+        <Badge tone="danger" icon={UserX}>
+          {t("lock.expelledBadge")}
+        </Badge>
+      ) : (
+        <Badge tone={tone}>{t(`enums.attemptStatus.${status}`)}</Badge>
+      )}
+      {row.leaveCount > 0 && <span className="text-xs text-muted">{t("lock.leaveCount", { n: row.leaveCount })}</span>}
+    </div>
+  );
+}
+
 function ResultBadge({ passed }: { passed: boolean | null }) {
   const t = useT();
   if (passed == null) return null;
@@ -110,8 +135,6 @@ function ResultBadge({ passed }: { passed: boolean | null }) {
 }
 
 function ResultCard({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxScore: number }) {
-  const t = useT();
-  const { status, tone } = rowStatus(row);
   return (
     <Card className="p-4">
       <div className="flex items-start justify-between gap-3">
@@ -121,8 +144,8 @@ function ResultCard({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSc
         </div>
         <div className="text-right">
           <div className="font-semibold tabular-nums">{row.score != null ? `${row.score} / ${maxScore}` : "—"}</div>
-          <div className="mt-1 flex justify-end gap-1">
-            <Badge tone={tone}>{t(`enums.attemptStatus.${status}`)}</Badge>
+          <div className="mt-1 flex flex-wrap justify-end gap-1">
+            <StatusBadges row={row} />
             <ResultBadge passed={row.passed} />
           </div>
         </div>
@@ -141,9 +164,6 @@ function ResultCard({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSc
 }
 
 function ResultRow({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxScore: number }) {
-  const t = useT();
-  const { status, tone: statusTone } = rowStatus(row);
-
   return (
     <tr className="border-b border-border last:border-0 hover:bg-surface-muted/60">
       <td className="px-4 py-3">
@@ -151,7 +171,7 @@ function ResultRow({ row, maxScore }: { row: Schemas["ExamResultRowDto"]; maxSco
         <div className="font-mono text-xs text-muted">{row.login}</div>
       </td>
       <td className="px-4 py-3">
-        <Badge tone={statusTone}>{t(`enums.attemptStatus.${status}`)}</Badge>
+        <StatusBadges row={row} />
       </td>
       <td className="px-4 py-3 font-semibold tabular-nums">{row.score != null ? `${row.score} / ${maxScore}` : "—"}</td>
       <td className="px-4 py-3 text-xs">

@@ -1,15 +1,18 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, Flag, LayoutGrid, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Calculator as CalculatorIcon, Check, CheckCircle2, Flag, LayoutGrid, ShieldAlert, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Alert, Badge, Button, Card, ErrorAlert, IconButton, Spinner, cx } from "@/components/ui";
 import { MathText } from "@/components/ui/MathText";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { isSingleChoice } from "@/lib/enums";
 import { useHref, useT } from "@/lib/i18n/provider";
+import { Calculator } from "./Calculator";
+import { LockOverlay } from "./LockOverlay";
 import { Timer } from "./Timer";
+import { useLeaveGuard } from "./useLeaveGuard";
 import { useAnswerSaver, type Answers } from "./useAnswerSaver";
 
 type Question = Schemas["StudentQuestionDto"] & { number: number; section: string };
@@ -36,6 +39,11 @@ export function ExamRunner({
   const [current, setCurrent] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
+  // Ушёл со страницы — ждёт решения учителя (сервер тоже это знает и не примет ответы).
+  const [locked, setLocked] = useState(view.isLocked);
+  useLeaveGuard(view.id, view.lockOnLeave && !locked, useCallback(() => setLocked(true), []));
+  const unlock = useCallback(() => setLocked(false), []);
 
   // Все вопросы подряд со сквозной нумерацией (разделы идут по порядку).
   const questions = useMemo<Question[]>(() => {
@@ -101,6 +109,17 @@ export function ExamRunner({
             <SaveStatus saving={saver.saving} failed={saver.failed} />
           </div>
         </div>
+        {view.allowCalculator && (
+          <Button
+            variant={calculatorOpen ? "subtle" : "ghost"}
+            onClick={() => setCalculatorOpen((o) => !o)}
+            aria-pressed={calculatorOpen}
+            className="shrink-0 px-2.5 sm:px-3"
+          >
+            <CalculatorIcon aria-hidden />
+            <span className="hidden md:inline">{t("calculator.title")}</span>
+          </Button>
+        )}
         <div className="shrink-0 text-right">
           <div className="hidden text-xs text-muted sm:block">{t("attempt.timeLeft")}</div>
           <Timer deadline={view.deadline} clockOffset={clockOffset} onExpire={handleExpire} />
@@ -111,6 +130,15 @@ export function ExamRunner({
           <span className="hidden sm:inline">{t("attempt.finish")}</span>
         </Button>
       </Card>
+
+      {view.lockOnLeave && (
+        <p className="flex items-center gap-2 text-xs text-muted">
+          <ShieldAlert className="size-4 shrink-0" aria-hidden /> {t("lock.warning")}
+        </p>
+      )}
+
+      {calculatorOpen && <Calculator onClose={() => setCalculatorOpen(false)} />}
+      {locked && <LockOverlay attemptId={view.id} initialNote={view.studentNote} onUnlocked={unlock} onFinished={onFinished} />}
 
       {saver.sessionExpired ? (
         <Alert>

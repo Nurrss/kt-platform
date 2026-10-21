@@ -87,6 +87,8 @@ function Wizard({
   const [startsAt, setStartsAt] = useState(window_.start);
   const [endsAt, setEndsAt] = useState(window_.end);
   const [revealAnswers, setRevealAnswers] = useState(true);
+  const [allowCalculator, setAllowCalculator] = useState(true);
+  const [lockOnLeave, setLockOnLeave] = useState(true);
 
   const [created, setCreated] = useState<QuickResult | null>(null);
 
@@ -134,6 +136,8 @@ function Wizard({
       startsAt: new Date(startsAt).toISOString(),
       endsAt: new Date(endsAt).toISOString(),
       revealAnswersAfterClose: revealAnswers,
+      allowCalculator,
+      lockOnLeave,
       ...what,
       ...group,
     } as Schemas["QuickExamRequest"];
@@ -286,6 +290,8 @@ function Wizard({
             label={t("exams.revealAnswers")}
             hint={t("exams.revealAnswersHint")}
           />
+          <Checkbox checked={allowCalculator} onChange={setAllowCalculator} label={t("exams.allowCalculator")} hint={t("exams.allowCalculatorHint")} />
+          <Checkbox checked={lockOnLeave} onChange={setLockOnLeave} label={t("exams.lockOnLeave")} hint={t("exams.lockOnLeaveHint")} />
         </Step>
 
         <ErrorAlert error={create.error} />

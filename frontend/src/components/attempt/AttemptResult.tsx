@@ -26,6 +26,7 @@ export function AttemptResult({ view }: { view: View }) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
+      {view.expelled && <Alert tone="danger">{t("lock.expelledStudent")}</Alert>}
       <Card className="text-center">
         <div
           className={cx(

@@ -1,17 +1,22 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, CalendarDays, ClipboardList, Plus, Trash2, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, ClipboardList, Plus, ShieldAlert, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { ExamStateBadge } from "@/components/exams/ExamStateBadge";
-import { Button, Card, ConfirmButton, EmptyState, ErrorAlert, Loading, PageHeader, ProgressBar } from "@/components/ui";
+import { Badge, Button, Card, ConfirmButton, EmptyState, ErrorAlert, Loading, PageHeader, ProgressBar, cx } from "@/components/ui";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { useFormatDate, useHref, useT } from "@/lib/i18n/provider";
 
 export default function ExamsPage() {
   const t = useT();
   const href = useHref();
-  const exams = useQuery({ queryKey: ["exams"], queryFn: () => unwrap(api.GET("/api/exams")) });
+  const exams = useQuery({
+    queryKey: ["exams"],
+    queryFn: () => unwrap(api.GET("/api/exams")),
+    // Пока какой-то экзамен идёт — обновляем: ученик мог уйти со страницы и ждёт решения.
+    refetchInterval: (query) => (query.state.data?.some((e) => e.state === "open") ? 10_000 : false),
+  });
 
   return (
     <>
@@ -66,13 +71,21 @@ function ExamCard({ exam }: { exam: Schemas["ExamDto"] }) {
   });
 
   return (
-    <Card className="flex flex-col gap-4 p-4 transition-colors hover:border-border-strong">
+    <Card className={cx("flex flex-col gap-4 p-4 transition-colors hover:border-border-strong", exam.waitingCount > 0 && "border-danger")}>
       <div className="flex items-start justify-between gap-3">
         <Link href={href(`/teacher/exams/${exam.id}`)} className="min-w-0 font-semibold hover:text-primary">
           <span className="line-clamp-2">{exam.title}</span>
         </Link>
         <ExamStateBadge state={exam.state} />
       </div>
+
+      {exam.waitingCount > 0 && (
+        <Link href={href(`/teacher/exams/${exam.id}`)}>
+          <Badge tone="danger" icon={ShieldAlert}>
+            {t("lock.waitingCount", { n: exam.waitingCount })}
+          </Badge>
+        </Link>
+      )}
 
       <div className="space-y-1.5 text-sm text-muted">
         <div className="flex items-center gap-2">

@@ -36,7 +36,8 @@ type ButtonSize = "sm" | "md" | "lg";
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-foreground shadow-card hover:bg-primary-hover",
   secondary: "border border-border bg-surface text-foreground shadow-card hover:border-border-strong hover:bg-surface-muted",
-  danger: "bg-danger text-white shadow-card hover:opacity-90",
+  // В тёмной теме --danger светлее (для текста) — у кнопки с белым текстом фон темнее.
+  danger: "bg-danger text-white shadow-card hover:opacity-90 dark:bg-red-600",
   ghost: "text-muted hover:bg-surface-muted hover:text-foreground",
   subtle: "bg-primary/10 text-primary hover:bg-primary/15",
 };

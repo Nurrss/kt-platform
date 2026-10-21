@@ -227,7 +227,11 @@
     "firstButton": "New exam",
     "progress": "Finished",
     "tabStudents": "Students",
-    "tabQuestions": "Questions"
+    "tabQuestions": "Questions",
+    "allowCalculator": "Calculator during the exam",
+    "allowCalculatorHint": "Like on the UNT: a Calculator button on the exam screen.",
+    "lockOnLeave": "Leaving the page control",
+    "lockOnLeaveHint": "If a student switches to another tab or app, the exam pauses until you decide: let them continue or remove them from the exam."
   },
   "student": {
     "title": "My exams",
@@ -431,6 +435,10 @@
       "disabled": "disabled teacher",
       "enabled": "enabled teacher",
       "madeOwner": "made co-owner"
+    },
+    "attempt": {
+      "allowed": "let a student continue the exam",
+      "expelled": "removed a student from the exam"
     }
   },
   "college": {
@@ -458,5 +466,31 @@
     "revoke": "Revoke",
     "auditEmptyTitle": "The log is empty",
     "auditEmpty": "Teacher actions will appear here: exams, questions, groups and passwords."
+  },
+  "calculator": {
+    "title": "Calculator",
+    "error": "Error",
+    "backspace": "Delete"
+  },
+  "lock": {
+    "title": "You left the exam page",
+    "text": "The exam is paused. You can continue only if your teacher allows it.",
+    "noteLabel": "Tell your teacher why you left",
+    "notePlaceholder": "For example: I clicked another tab by accident",
+    "send": "Send to teacher",
+    "yourNote": "You wrote to your teacher",
+    "waiting": "Waiting for the teacher’s decision…",
+    "timerHint": "Exam time keeps running while you wait.",
+    "warning": "Do not leave the exam page: switching to another tab or app pauses the exam until your teacher decides.",
+    "teacherTitle": "Waiting for your decision: {n}",
+    "leftAt": "left the page at {date}",
+    "leaveCount": "times left: {n}",
+    "noNoteYet": "Has not explained why yet.",
+    "allow": "Let continue",
+    "expel": "Remove from exam",
+    "waitingBadge": "Waiting for decision",
+    "expelledBadge": "Removed from exam",
+    "waitingCount": "Waiting for decision: {n}",
+    "expelledStudent": "Your teacher removed you from the exam. The answers you gave until then were counted."
   }
 }
