@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="01">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> бөлшек және нөлге бөлуге болмайтыны, функция деген не (<a href="00.html">00-тақырып</a>, 1 және 7-бөлімдер).</p>
+  <p class="ru"><b>Сначала вспомни:</b> дроби, почему нельзя делить на ноль, что такое функция (<a href="00.html">тема 00</a>, разделы 1 и 7).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: торт бөлу</span><span class="ru">Пример из жизни: делим торт</span></div>
+  <p class="kz">Бір тортты $x$ досыңа тең бөлесің. Әрқайсысына $y = \dfrac1x$ торт тиеді. 1 дос — тұтас торт, 2 дос — жартысы, 10 дос — оннан бірі. Достар көбейген сайын бөлік кішірейеді, бірақ <b>ешқашан нөл болмайды</b>. Ал 0 досқа бөлу мүмкін емес — сондықтан $x = 0$ «тыйым салынған».</p>
+  <p class="ru">Делишь один торт поровну между $x$ друзьями. Каждому достаётся $y = \dfrac1x$ торта. 1 друг — целый торт, 2 друга — половина, 10 друзей — десятая часть. Чем больше друзей, тем меньше кусок, но он <b>никогда не станет нулём</b>. А разделить на 0 друзей невозможно — поэтому $x = 0$ «запрещён».</p>
+</div>
+<p class="kz">$y = \dfrac1x$ графигі екі тармақтан тұратын қисық — <b>гипербола</b>. Ол екі түзуге жақындайды, бірақ оларды ешқашан қимайды: $x = 0$ (тыйым салынған $x$) және $y = 0$ (функция ешқашан қабылдамайтын мән). Мұндай түзулер <b>асимптоталар</b> деп аталады — оларды «көрінбейтін қабырға» деп елестет.</p>
+<p class="ru">График $y = \dfrac1x$ — кривая из двух ветвей, <b>гипербола</b>. Она приближается к двум прямым, но никогда их не пересекает: $x = 0$ (запрещённый $x$) и $y = 0$ (значение, которое функция никогда не принимает). Такие прямые называют <b>асимптотами</b> — представь их как «невидимые стены».</p>
+<p class="kz"><b>Бөлшек-сызықтық функция</b> $y = \dfrac{ax + b}{cx + d}$ — дәл сол гипербола, тек солға-оңға, жоғары-төмен жылжытылған. Сондықтан бізге тек екі «қабырғаны» табу керек. $y = \dfrac{x + 1}{x - 2}$ мысалында қадамдап көрейік:</p>
+<p class="ru"><b>Дробно-линейная функция</b> $y = \dfrac{ax + b}{cx + d}$ — та же гипербола, только сдвинутая влево-вправо и вверх-вниз. Поэтому нам нужно найти только две «стены». Разберём по шагам на примере $y = \dfrac{x + 1}{x - 2}$:</p>
+<ol class="steps kz">
+  <li><b>Тік қабырға.</b> Қай $x$-те бөлім нөлге айналады? $x - 2 = 0 \Rightarrow x = 2$. Бұл $x$-ті қоюға болмайды, сондықтан $x = 2$ — тік асимптота.</li>
+  <li><b>Көлденең қабырға.</b> $x$ өте үлкен болса не болады? $x = 1000$: $y = \dfrac{1001}{998} \approx 1{,}003$. $x = 1\,000\,000$: $y \approx 1{,}000003$. $y$ бірге жақындайды, демек $y = 1$ — көлденең асимптота. Қысқа жолы: $x$-тің алдындағы сандарды бөлеміз: $\dfrac{1}{1} = 1$.</li>
+  <li><b>Осьтермен қиылысу.</b> $x = 0$ қойсақ: $y = \dfrac{1}{-2} = -\dfrac12$. Алымы нөл болса: $x + 1 = 0 \Rightarrow x = -1$.</li>
+  <li>Енді асимптоталарды пунктирмен сызып, табылған нүктелер арқылы гиперболаның екі тармағын саламыз.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Вертикальная стена.</b> При каком $x$ знаменатель равен нулю? $x - 2 = 0 \Rightarrow x = 2$. Этот $x$ подставлять нельзя, поэтому $x = 2$ — вертикальная асимптота.</li>
+  <li><b>Горизонтальная стена.</b> Что будет при очень большом $x$? $x = 1000$: $y = \dfrac{1001}{998} \approx 1{,}003$. $x = 1\,000\,000$: $y \approx 1{,}000003$. $y$ приближается к единице, значит $y = 1$ — горизонтальная асимптота. Короткий путь: делим числа перед $x$: $\dfrac{1}{1} = 1$.</li>
+  <li><b>Пересечение с осями.</b> Подставим $x = 0$: $y = \dfrac{1}{-2} = -\dfrac12$. Числитель равен нулю: $x + 1 = 0 \Rightarrow x = -1$.</li>
+  <li>Чертим асимптоты пунктиром и через найденные точки рисуем две ветви гиперболы.</li>
+</ol>
+<p class="kz"><b>Функция түрлері (спецификацияда бар):</b> функция <b>жұп</b> ($f(-x) = f(x)$), <b>тақ</b> ($f(-x) = -f(x)$) немесе ешқайсысы емес болуы мүмкін; <b>өспелі</b> немесе <b>кемімелі</b> болуы мүмкін. Тексеру үшін $x$ орнына $-x$ қойып көр (<a href="00.html">00-тақырып</a>, 7-бөлім).</p>
+<p class="ru"><b>Виды функций (есть в спецификации):</b> функция бывает <b>чётной</b> ($f(-x) = f(x)$), <b>нечётной</b> ($f(-x) = -f(x)$) или ни той, ни другой; <b>возрастающей</b> или <b>убывающей</b>. Чтобы проверить, подставь $-x$ вместо $x$ (<a href="00.html">тема 00</a>, раздел 7).</p>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $y = \dfrac{3x}{x + 5}$ — <span class="kz">асимптоталары қандай?</span><span class="ru">какие асимптоты?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$x + 5 = 0 \Rightarrow x = -5$; $\ y = \dfrac31 = 3$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p><b>Бөлшек-сызықтық функция</b> деп мына түрдегі функцияны айтады:</p>
+  $$y = \frac{ax + b}{cx + d}, \qquad c \ne 0,\quad ad - bc \ne 0.$$
+  <p>Егер $c = 0$ болса, функция сызықтық болады; егер $ad - bc = 0$ болса, бөлшек қысқарып, тұрақты сан шығады. Сондықтан бұл екі жағдай қарастырылмайды.</p>
+  <p>Бөлшектің бүтін бөлігін бөліп алсақ, функцияны былай жазуға болады:</p>
+  $$y = \frac{a}{c} + \frac{k}{x + \frac{d}{c}}, \qquad k = \frac{bc - ad}{c^2}.$$
+  <p>Демек, бөлшек-сызықтық функцияның графигі — $y = \dfrac{k}{x}$ <b>гиперболасы</b>, тек ол солға/оңға және жоғары/төмен жылжытылған. Гиперболаның центрі — асимптоталардың қиылысу нүктесі $\left(-\dfrac{d}{c};\ \dfrac{a}{c}\right)$.</p>
+</div>
+<div class="ru">
+  <p><b>Дробно-линейной</b> называют функцию вида</p>
+  $$y = \frac{ax + b}{cx + d}, \qquad c \ne 0,\quad ad - bc \ne 0.$$
+  <p>Если $c = 0$, функция линейная; если $ad - bc = 0$, дробь сокращается и получается константа. Поэтому эти два случая исключают.</p>
+  <p>Выделив целую часть дроби, функцию можно записать так:</p>
+  $$y = \frac{a}{c} + \frac{k}{x + \frac{d}{c}}, \qquad k = \frac{bc - ad}{c^2}.$$
+  <p>Значит, график дробно-линейной функции — <b>гипербола</b> $y = \dfrac{k}{x}$, сдвинутая влево/вправо и вверх/вниз. Центр гиперболы — точка пересечения асимптот $\left(-\dfrac{d}{c};\ \dfrac{a}{c}\right)$.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Тік асимптота (бөлім нөлге тең):</span><span class="ru">Вертикальная асимптота (знаменатель равен нулю):</span> $x = -\dfrac{d}{c}$</li>
+    <li><span class="kz">Көлденең асимптота (бас коэффициенттердің қатынасы):</span><span class="ru">Горизонтальная асимптота (отношение старших коэффициентов):</span> $y = \dfrac{a}{c}$</li>
+    <li><span class="kz">Анықталу облысы:</span><span class="ru">Область определения:</span> $D(y) = \left(-\infty; -\dfrac{d}{c}\right) \cup \left(-\dfrac{d}{c}; +\infty\right)$</li>
+    <li><span class="kz">Мәндер облысы:</span><span class="ru">Множество значений:</span> $E(y) = \left(-\infty; \dfrac{a}{c}\right) \cup \left(\dfrac{a}{c}; +\infty\right)$</li>
+    <li><span class="kz">Туынды:</span><span class="ru">Производная:</span> $y' = \dfrac{ad - bc}{(cx + d)^2}$. <span class="kz">$ad - bc > 0$ болса, әр аралықта өседі; $ad - bc < 0$ болса, кемиді.</span><span class="ru">Если $ad - bc > 0$, функция возрастает на каждом промежутке; если $ad - bc < 0$ — убывает.</span></li>
+  </ul>
+</div>
+
+<figure data-plot='{"box":[-3,9,-5,9],"fns":["2+7/(x-3)"],"vx":[3],"hy":[2],"ticks":[["x",3,"3"],["y",2,"2"]],"labels":[[4.6,7.6,"y = (2x+1)/(x−3)",0]]}'>
+  <figcaption><span class="kz">$y = \dfrac{2x+1}{x-3}$ графигі: асимптоталар $x = 3$ және $y = 2$</span><span class="ru">График $y = \dfrac{2x+1}{x-3}$: асимптоты $x = 3$ и $y = 2$</span></figcaption>
+</figure>
+
+<h3><span class="kz">Графикті салу жоспары</span><span class="ru">План построения графика</span></h3>
+<ol class="kz">
+  <li>Бөлімді нөлге теңестіріп, тік асимптотаны тап.</li>
+  <li>$x$-тің алдындағы коэффициенттерді бөліп, көлденең асимптотаны тап.</li>
+  <li>Осьтермен қиылысу нүктелерін тап: $x = 0$ болғанда — $Oy$ осімен, алым $= 0$ болғанда — $Ox$ осімен.</li>
+  <li>Асимптоталарды пунктирмен сызып, гиперболаның екі тармағын саламыз.</li>
+</ol>
+<ol class="ru">
+  <li>Приравняй знаменатель к нулю — получишь вертикальную асимптоту.</li>
+  <li>Раздели коэффициенты при $x$ — получишь горизонтальную асимптоту.</li>
+  <li>Найди точки пересечения с осями: при $x = 0$ — с осью $Oy$, при числителе $= 0$ — с осью $Ox$.</li>
+  <li>Начерти асимптоты пунктиром и построй две ветви гиперболы.</li>
+</ol>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $y = \dfrac{2x + 1}{x - 3}$</div>
+  <p class="kz">Асимптоталарын, анықталу облысын және мәндер облысын тап.</p>
+  <p class="ru">Найдите асимптоты, область определения и множество значений.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Тік асимптота — бөлім нөлге айналатын жер. Бөлімді нөлге теңестіреміз.</span><span class="ru">Вертикальная асимптота — там, где знаменатель обращается в ноль. Приравниваем знаменатель к нулю.</span></p><div class="f">$$x - 3 = 0 \;\Rightarrow\; x = 3$$</div></li><li><p><span class="kz">Көлденең асимптота — $x$-тің алдындағы сандардың қатынасы: алымда 2, бөлімде 1.</span><span class="ru">Горизонтальная асимптота — отношение чисел перед $x$: в числителе 2, в знаменателе 1.</span></p><div class="f">$$y = \dfrac{2}{1} = 2$$</div></li><li><p><span class="kz">Тексеру үшін бүтін бөлігін бөліп аламыз: алымды $2(x - 3) + 7$ түрінде жазамыз. Бөлшек ешқашан 0 болмайды, сондықтан $y$ ешқашан 2-ге тең емес.</span><span class="ru">Для проверки выделим целую часть: запишем числитель как $2(x - 3) + 7$. Дробь никогда не равна 0, поэтому $y$ никогда не равен 2.</span></p><div class="f">$$\dfrac{2x + 1}{x - 3} = \dfrac{2(x - 3) + 7}{x - 3} = 2 + \dfrac{7}{x - 3}$$</div></li><li><p><span class="kz">Анықталу облысы — $x = 3$-тен басқа барлық сан; мәндер облысы — $y = 2$-ден басқа барлық сан.</span><span class="ru">Область определения — все числа, кроме $x = 3$; множество значений — все числа, кроме $y = 2$.</span></p><div class="f">$$D(y) = (-\infty; 3) \cup (3; +\infty), \quad E(y) = (-\infty; 2) \cup (2; +\infty)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 3,\ y = 2;\ D(y) = (-\infty; 3) \cup (3; +\infty),\ E(y) = (-\infty; 2) \cup (2; +\infty)$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $y = \dfrac{3x - 2}{x + 1}$</div>
+  <p class="kz">Графиктің координата осьтерімен қиылысу нүктелерін тап.</p>
+  <p class="ru">Найдите точки пересечения графика с осями координат.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$Oy$ осі — бұл тік ось, онда әрқашан $x = 0$. Функцияға $x = 0$ қоямыз.</span><span class="ru">Ось $Oy$ — вертикальная ось, на ней всегда $x = 0$. Подставляем $x = 0$.</span></p><div class="f">$$y = \dfrac{3 \cdot 0 - 2}{0 + 1} = \dfrac{-2}{1} = -2$$</div></li><li><p><span class="kz">$Ox$ осі — көлденең ось, онда әрқашан $y = 0$. Бөлшек нөлге тең болады, егер оның алымы нөл болса.</span><span class="ru">Ось $Ox$ — горизонтальная ось, на ней всегда $y = 0$. Дробь равна нулю, когда её числитель равен нулю.</span></p><div class="f">$$3x - 2 = 0 \;\Rightarrow\; x = \dfrac23$$</div></li><li><p><span class="kz">Бұл жерде бөлім нөл емес екенін тексереміз: $\dfrac23 + 1 \ne 0$ — бәрі дұрыс.</span><span class="ru">Проверяем, что знаменатель здесь не ноль: $\dfrac23 + 1 \ne 0$ — всё верно.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(0; -2);\ \left(\dfrac23; 0\right)$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (C деңгейі).</span><span class="ru">Пример 3 (уровень C).</span></div>
+  <p class="kz">Графигінің асимптоталары $x = -2$ және $y = 1$, ал өзі $(0; 3)$ нүктесі арқылы өтетін бөлшек-сызықтық функцияны жаз.</p>
+  <p class="ru">Запишите дробно-линейную функцию, график которой имеет асимптоты $x = -2$ и $y = 1$ и проходит через точку $(0; 3)$.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Кез келген гиперболаны «көлденең асимптота + бөлшек» түрінде жазуға болады. Бөлімі $x = -2$-де нөлге айналуы керек, яғни $x + 2$.</span><span class="ru">Любую такую гиперболу можно записать как «горизонтальная асимптота + дробь». Знаменатель должен обращаться в ноль при $x = -2$, то есть это $x + 2$.</span></p><div class="f">$$y = 1 + \dfrac{k}{x + 2}$$</div></li><li><p><span class="kz">Тек $k$ белгісіз. График $(0; 3)$ арқылы өтеді: $x = 0$ қойсақ, $y = 3$ шығуы керек.</span><span class="ru">Неизвестно только $k$. График проходит через $(0; 3)$: при $x = 0$ должно получиться $y = 3$.</span></p><div class="f">$$3 = 1 + \dfrac{k}{0 + 2} \;\Rightarrow\; \dfrac{k}{2} = 2 \;\Rightarrow\; k = 4$$</div></li><li><p><span class="kz">Функцияны жазып, бір бөлшекке келтіреміз.</span><span class="ru">Записываем функцию и приводим к одной дроби.</span></p><div class="f">$$y = 1 + \dfrac{4}{x + 2} = \dfrac{x + 2 + 4}{x + 2} = \dfrac{x + 6}{x + 2}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = \dfrac{x + 6}{x + 2}$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Тік асимптотаның таңбасын шатастыру: $x + 4 = 0$ болса, асимптота $x = -4$, ал $x = 4$ емес.</li>
+    <li>Көлденең асимптотаны бос мүшелерден табу: $y = \dfrac{b}{d}$ емес, $y = \dfrac{a}{c}$.</li>
+    <li>Мәндер облысына $y = \dfrac{a}{c}$ мәнін қосып жіберу — функция бұл мәнді ешқашан қабылдамайды.</li>
+  </ul>
+  <ul class="ru">
+    <li>Путают знак вертикальной асимптоты: если $x + 4 = 0$, асимптота $x = -4$, а не $x = 4$.</li>
+    <li>Ищут горизонтальную асимптоту по свободным членам: не $y = \dfrac{b}{d}$, а $y = \dfrac{a}{c}$.</li>
+    <li>Включают значение $y = \dfrac{a}{c}$ в множество значений — функция его никогда не принимает.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Тапсырмалар оңайдан қиынға қарай. Алдымен дәптерде шығар, сосын шешуін аш.</p>
+<p class="ru">Задания идут от лёгких к сложным. Сначала реши в тетради, потом открой решение.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">$y = \dfrac{5}{x - 1}$ функциясына қай $x$-ті қоюға болмайды?</span><span class="ru">Какой $x$ нельзя подставлять в $y = \dfrac{5}{x - 1}$?</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлшекте бөлім нөлге тең бола алмайды. Бөлім — $x - 1$.</span><span class="ru">В дроби знаменатель не может быть нулём. Знаменатель — $x - 1$.</span></p></li><li><p><span class="kz">Бөлім қашан нөлге тең болатынын табамыз.</span><span class="ru">Находим, когда знаменатель равен нулю.</span></p><div class="f">$$x - 1 = 0 \;\Rightarrow\; x = 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$f(x) = \dfrac{x + 2}{x - 1}$. $\ f(3) = ?$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$f(3)$ дегеніміз — формуладағы әр $x$-тің орнына 3 қою.</span><span class="ru">$f(3)$ — значит подставить 3 вместо каждого $x$.</span></p><div class="f">$$f(3) = \dfrac{3 + 2}{3 - 1}$$</div></li><li><p><span class="kz">Алымы мен бөлімін бөлек есептейміз.</span><span class="ru">Считаем числитель и знаменатель отдельно.</span></p><div class="f">$$\dfrac{5}{2}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac52$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">$y = \dfrac{2x + 3}{x - 4}$ асимптоталарын тап.</span><span class="ru">Найдите асимптоты $y = \dfrac{2x + 3}{x - 4}$.</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Тік асимптота: бөлімді нөлге теңестіреміз.</span><span class="ru">Вертикальная асимптота: приравниваем знаменатель к нулю.</span></p><div class="f">$$x - 4 = 0 \;\Rightarrow\; x = 4$$</div></li><li><p><span class="kz">Көлденең асимптота: $x$-тің алдындағы сандарды бөлеміз (алымда 2, бөлімде 1).</span><span class="ru">Горизонтальная асимптота: делим числа перед $x$ (в числителе 2, в знаменателе 1).</span></p><div class="f">$$y = \dfrac21 = 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 4,\ y = 2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">$y = \dfrac{x - 3}{x + 1}$ графигі осьтерді қай нүктелерде қияды?</span><span class="ru">В каких точках график $y = \dfrac{x - 3}{x + 1}$ пересекает оси?</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$Oy$ осімен қиылысу: $x = 0$ қоямыз.</span><span class="ru">Пересечение с $Oy$: подставляем $x = 0$.</span></p><div class="f">$$y = \dfrac{0 - 3}{0 + 1} = -3 \;\Rightarrow\; (0; -3)$$</div></li><li><p><span class="kz">$Ox$ осімен қиылысу: $y = 0$, яғни алымы нөлге тең.</span><span class="ru">Пересечение с $Ox$: $y = 0$, то есть числитель равен нулю.</span></p><div class="f">$$x - 3 = 0 \;\Rightarrow\; x = 3 \;\Rightarrow\; (3; 0)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(0; -3),\ (3; 0)$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">$y = \dfrac{6x - 1}{3x + 2}$ мәндер облысын тап.</span><span class="ru">Найдите множество значений $y = \dfrac{6x - 1}{3x + 2}$.</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Мәндер облысы — функция қабылдай алатын барлық $y$. Бөлшек-сызықтық функция тек бір ғана мәнді қабылдамайды — көлденең асимптотаның мәнін.</span><span class="ru">Множество значений — все $y$, которые принимает функция. Дробно-линейная функция не принимает только одно значение — значение горизонтальной асимптоты.</span></p></li><li><p><span class="kz">Көлденең асимптотаны табамыз: $x$-тің алдындағы сандар 6 және 3.</span><span class="ru">Находим горизонтальную асимптоту: числа перед $x$ — 6 и 3.</span></p><div class="f">$$y = \dfrac63 = 2$$</div></li><li><p><span class="kz">Демек функция 2-ден басқа барлық мәнді қабылдайды.</span><span class="ru">Значит, функция принимает все значения, кроме 2.</span></p><div class="f">$$E(y) = (-\infty; 2) \cup (2; +\infty)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(-\infty; 2) \cup (2; +\infty)$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">$f(x) = x^3 - x$ жұп па, тақ па?</span><span class="ru">$f(x) = x^3 - x$ чётная или нечётная?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Тексеру тәсілі: $x$ орнына $-x$ қоямыз да, не шыққанын қараймыз.</span><span class="ru">Способ проверки: подставляем $-x$ вместо $x$ и смотрим, что получится.</span></p><div class="f">$$f(-x) = (-x)^3 - (-x)$$</div></li><li><p><span class="kz">Тақ дәрежеде минус сақталады: $(-x)^3 = -x^3$. Ал $-(-x) = +x$.</span><span class="ru">В нечётной степени минус сохраняется: $(-x)^3 = -x^3$. А $-(-x) = +x$.</span></p><div class="f">$$f(-x) = -x^3 + x$$</div></li><li><p><span class="kz">Минусты жақшаның сыртына шығарамыз — бастапқы функцияның минус таңбалысы шықты. Бұл — тақ функцияның белгісі.</span><span class="ru">Выносим минус за скобку — получилась исходная функция с минусом. Это признак нечётной функции.</span></p><div class="f">$$-x^3 + x = -(x^3 - x) = -f(x)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b> <span class="kz">тақ функция</span><span class="ru">нечётная функция</span></div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">$y = \dfrac{ax + b}{x + c}$ графигінің асимптоталары $x = -1$, $y = 2$, ал өзі $(0; 5)$ арқылы өтеді. $a$, $b$, $c$ тап.</span><span class="ru">График $y = \dfrac{ax + b}{x + c}$ имеет асимптоты $x = -1$, $y = 2$ и проходит через $(0; 5)$. Найдите $a$, $b$, $c$.</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Тік асимптота бөлім нөлге айналған жерде: $x + c = 0$, яғни $x = -c$. Ол $x = -1$-ге тең болуы керек.</span><span class="ru">Вертикальная асимптота там, где знаменатель равен нулю: $x + c = 0$, то есть $x = -c$. Она должна быть $x = -1$.</span></p><div class="f">$$-c = -1 \;\Rightarrow\; c = 1$$</div></li><li><p><span class="kz">Көлденең асимптота — $x$-тің алдындағы сандардың қатынасы: $\dfrac{a}{1}$. Ол 2-ге тең болуы керек.</span><span class="ru">Горизонтальная асимптота — отношение чисел перед $x$: $\dfrac{a}{1}$. Она должна быть 2.</span></p><div class="f">$$\dfrac{a}{1} = 2 \;\Rightarrow\; a = 2$$</div></li><li><p><span class="kz">Енді $y = \dfrac{2x + b}{x + 1}$. График $(0; 5)$ арқылы өтеді — $x = 0$ қойсақ, $y = 5$.</span><span class="ru">Теперь $y = \dfrac{2x + b}{x + 1}$. График проходит через $(0; 5)$ — при $x = 0$ должно быть $y = 5$.</span></p><div class="f">$$\dfrac{2 \cdot 0 + b}{0 + 1} = 5 \;\Rightarrow\; b = 5$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $a = 2,\ b = 5,\ c = 1;\ y = \dfrac{2x + 5}{x + 1}$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = \dfrac{x + 5}{x - 4}$ функциясы графигінің тік асимптотасы:</span><span class="ru">Вертикальная асимптота графика функции $y = \dfrac{x + 5}{x - 4}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x = -5$</li><li>$x = 4$</li><li>$x = -4$</li><li>$x = 1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тік асимптота — бөлім нөлге тең болатын жер.</span><span class="ru">Вертикальная асимптота — там, где знаменатель равен нулю.</span></p><div class="f">$$x - 4 = 0 \;\Rightarrow\; x = 4$$</div></li><li><p><span class="kz">Назар аудар: алымдағы $-5$ асимптотаға әсер етпейді.</span><span class="ru">Обрати внимание: $-5$ из числителя на асимптоту не влияет.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{6x - 1}{2x + 3}$ функциясы графигінің көлденең асимптотасы:</span><span class="ru">Горизонтальная асимптота графика функции $y = \dfrac{6x - 1}{2x + 3}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$y = 6$</li><li>$y = -\dfrac{3}{2}$</li><li>$y = 3$</li><li>$y = -\dfrac{1}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көлденең асимптота — $x$-тің алдындағы сандардың қатынасы (бос мүшелер есептелмейді).</span><span class="ru">Горизонтальная асимптота — отношение чисел перед $x$ (свободные члены не считаются).</span></p><div class="f">$$y = \dfrac{6}{2} = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = \dfrac{2x - 1}{3x + 6}$ функциясының анықталу облысы:</span><span class="ru">Область определения функции $y = \dfrac{2x - 1}{3x + 6}$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-\infty; 2) \cup (2; +\infty)$</li><li>$(-\infty; -2) \cup (-2; +\infty)$</li><li>$\left(-\infty; \frac{1}{2}\right) \cup \left(\frac{1}{2}; +\infty\right)$</li><li>$(-\infty; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлім нөлге тең бола алмайды.</span><span class="ru">Знаменатель не может быть нулём.</span></p><div class="f">$$3x + 6 = 0 \;\Rightarrow\; 3x = -6 \;\Rightarrow\; x = -2$$</div></li><li><p><span class="kz">Демек $-2$-ден басқа барлық сандар.</span><span class="ru">Значит, все числа, кроме $-2$.</span></p><div class="f">$$(-\infty; -2) \cup (-2; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = \dfrac{4x + 3}{x - 1}$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $y = \dfrac{4x + 3}{x - 1}$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-\infty; 1) \cup (1; +\infty)$</li><li>$(-\infty; -3) \cup (-3; +\infty)$</li><li>$(-\infty; +\infty)$</li><li>$(-\infty; 4) \cup (4; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүтін бөлігін бөлеміз: алымды $4(x - 1) + 7$ деп жазамыз.</span><span class="ru">Выделяем целую часть: числитель пишем как $4(x - 1) + 7$.</span></p><div class="f">$$\dfrac{4x + 3}{x - 1} = 4 + \dfrac{7}{x - 1}$$</div></li><li><p><span class="kz">$\dfrac{7}{x - 1}$ бөлшегі ешқашан 0 болмайды, сондықтан $y$ ешқашан 4-ке тең болмайды.</span><span class="ru">Дробь $\dfrac{7}{x - 1}$ никогда не равна 0, поэтому $y$ никогда не равен 4.</span></p><div class="f">$$E(y) = (-\infty; 4) \cup (4; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = \dfrac{x - 6}{x + 2}$ графигінің $Ox$ осімен қиылысу нүктесі:</span><span class="ru">Точка пересечения графика $y = \dfrac{x - 6}{x + 2}$ с осью $Ox$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(6; 0)$</li><li>$(0; -3)$</li><li>$(-6; 0)$</li><li>$(-2; 0)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осінде $y = 0$. Бөлшек нөл болады, егер алымы нөл болса.</span><span class="ru">На оси $Ox$ $y = 0$. Дробь равна нулю, если её числитель равен нулю.</span></p><div class="f">$$x - 6 = 0 \;\Rightarrow\; x = 6$$</div></li><li><p><span class="kz">Нүкте $(6; 0)$. Ал $(0; -3)$ — бұл $Oy$ осімен қиылысу ($x = 0$ қойсақ), оны шатастырма.</span><span class="ru">Точка $(6; 0)$. А $(0; -3)$ — это пересечение с осью $Oy$ (при $x = 0$), не путай.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = \dfrac{2x + 5}{x + 3}$ функциясы өзінің анықталу облысының әр аралығында:</span><span class="ru">Функция $y = \dfrac{2x + 5}{x + 3}$ на каждом промежутке области определения:</span><span class="lvl">C</span></div>
+  <ol class="opts">
+    <li><span class="kz">өседі</span><span class="ru">возрастает</span></li>
+    <li><span class="kz">кемиді</span><span class="ru">убывает</span></li>
+    <li><span class="kz">тұрақты</span><span class="ru">постоянна</span></li>
+    <li><span class="kz">алдымен өседі, сосын кемиді</span><span class="ru">сначала возрастает, потом убывает</span></li>
+  </ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Өсу/кемуді $ad - bc$ саны анықтайды. Мұнда $a = 2$, $b = 5$, $c = 1$, $d = 3$.</span><span class="ru">Возрастание/убывание определяет число $ad - bc$. Здесь $a = 2$, $b = 5$, $c = 1$, $d = 3$.</span></p><div class="f">$$ad - bc = 2 \cdot 3 - 5 \cdot 1 = 1$$</div></li><li><p><span class="kz">Сан оң, демек туынды оң — функция әр аралықта өседі.</span><span class="ru">Число положительное, значит производная положительна — функция возрастает на каждом промежутке.</span></p><div class="f">$$y' = \dfrac{1}{(x + 3)^2} > 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Графигінің асимптоталары $x = 1$, $y = -2$ және ол координаталар басы арқылы өтетін функция:</span><span class="ru">Функция, график которой имеет асимптоты $x = 1$, $y = -2$ и проходит через начало координат:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = \dfrac{2x}{x - 1}$</li><li>$y = -\dfrac{2x}{x + 1}$</li><li>$y = \dfrac{-2x + 1}{x - 1}$</li><li>$y = -\dfrac{2x}{x - 1}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Асимптоталар $x = 1$ және $y = -2$, сондықтан функцияны былай іздейміз.</span><span class="ru">Асимптоты $x = 1$ и $y = -2$, поэтому ищем функцию так.</span></p><div class="f">$$y = -2 + \dfrac{k}{x - 1}$$</div></li><li><p><span class="kz">Координаталар басы — $(0; 0)$ нүктесі. $x = 0$ қойсақ, $y = 0$ шығуы керек.</span><span class="ru">Начало координат — точка $(0; 0)$. При $x = 0$ должно получиться $y = 0$.</span></p><div class="f">$$0 = -2 + \dfrac{k}{-1} \;\Rightarrow\; k = -2$$</div></li><li><p><span class="kz">Бір бөлшекке келтіреміз.</span><span class="ru">Приводим к одной дроби.</span></p><div class="f">$$y = -2 - \dfrac{2}{x - 1} = \dfrac{-2(x - 1) - 2}{x - 1} = \dfrac{-2x}{x - 1}$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{4x - 4}{x + 6}$ функциясы графигінің тік асимптотасы:</span><span class="ru">Вертикальная асимптота графика $\,y = \dfrac{4x - 4}{x + 6}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x = 1$</li><li>$x = 6$</li><li>$x = -6$</li><li>$x = 4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тік асимптота — бөлім нөлге айналатын жер (нөлге бөлуге болмайды). Бөлімді нөлге теңестіреміз.</span><span class="ru">Вертикальная асимптота — там, где знаменатель обращается в ноль (на ноль делить нельзя). Приравниваем знаменатель к нулю.</span></p><div class="f">$$x + 6 = 0 \;\Rightarrow\; x = -6$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{-x + 4}{3x - 2}$ функциясы графигінің көлденең асимптотасы:</span><span class="ru">Горизонтальная асимптота графика $\,y = \dfrac{-x + 4}{3x - 2}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$y = -3$</li><li>$y = -2$</li><li>$y = -\dfrac{1}{3}$</li><li>$y = \dfrac{2}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көлденең асимптота — $x$-тің алдындағы сандардың қатынасы (алымдағы сан : бөлімдегі сан). Бос мүшелер есептелмейді.</span><span class="ru">Горизонтальная асимптота — отношение чисел перед $x$ (в числителе : в знаменателе). Свободные члены не учитываются.</span></p><div class="f">$$y = \dfrac{-1}{3} = -\dfrac{1}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{x + 3}{x - 5}$ графигінің $Oy$ осімен қиылысу нүктесі:</span><span class="ru">Точка пересечения графика $\,y = \dfrac{x + 3}{x - 5}$ с осью $Oy$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(-3; 0)$</li><li>$(-\dfrac{3}{5}; 0)$</li><li>$(0; -\dfrac{3}{5})$</li><li>$(0; 1)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Oy$ осінде әрқашан $x = 0$. Функцияға $x = 0$ қоямыз — тек бос мүшелер қалады.</span><span class="ru">На оси $Oy$ всегда $x = 0$. Подставляем $x = 0$ — остаются только свободные члены.</span></p><div class="f">$$y = \dfrac{3}{-5} = -\dfrac{3}{5}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$f(x) = \dfrac{-x + 7}{x + 2}$. $\ f(-1) = ?$</span><span class="ru">$f(x) = \dfrac{-x + 7}{x + 2}$. $\ f(-1) = ?$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-8$</li><li>$-6$</li><li>$8$</li><li>$9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр $x$-тің орнына $-1$ қоямыз; алымы мен бөлімін бөлек есептейміз.</span><span class="ru">Подставляем $-1$ вместо каждого $x$; считаем числитель и знаменатель отдельно.</span></p><div class="f">$$f(-1) = \dfrac{-1 \cdot \left(-1\right) + 7}{1 \cdot \left(-1\right) + 2} = \dfrac{8}{1} = 8$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{x + 6}{x + 2}$ функциясы графигінің тік асимптотасы:</span><span class="ru">Вертикальная асимптота графика $\,y = \dfrac{x + 6}{x + 2}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x = 2$</li><li>$x = 1$</li><li>$x = -2$</li><li>$x = -6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тік асимптота — бөлім нөлге айналатын жер (нөлге бөлуге болмайды). Бөлімді нөлге теңестіреміз.</span><span class="ru">Вертикальная асимптота — там, где знаменатель обращается в ноль (на ноль делить нельзя). Приравниваем знаменатель к нулю.</span></p><div class="f">$$x + 2 = 0 \;\Rightarrow\; x = -2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{5x - 7}{x + 2}$ функциясы графигінің көлденең асимптотасы:</span><span class="ru">Горизонтальная асимптота графика $\,y = \dfrac{5x - 7}{x + 2}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$y = -\dfrac{7}{2}$</li><li>$y = \dfrac{1}{5}$</li><li>$y = 5$</li><li>$y = -2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көлденең асимптота — $x$-тің алдындағы сандардың қатынасы (алымдағы сан : бөлімдегі сан). Бос мүшелер есептелмейді.</span><span class="ru">Горизонтальная асимптота — отношение чисел перед $x$ (в числителе : в знаменателе). Свободные члены не учитываются.</span></p><div class="f">$$y = \dfrac{5}{1} = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = \dfrac{3x + 5}{2x - 3}$ функциясының анықталу облысы:</span><span class="ru">Область определения функции $\,y = \dfrac{3x + 5}{2x - 3}$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-\infty; -\dfrac{3}{2}) \cup (-\dfrac{3}{2}; +\infty)$</li><li>$(-\infty; \dfrac{3}{2}) \cup (\dfrac{3}{2}; +\infty)$</li><li>$(-\infty; -\dfrac{5}{3}) \cup (-\dfrac{5}{3}; +\infty)$</li><li>$(-\infty; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшектің бөлімі нөлге тең бола алмайды. Сол «тыйым салынған» $x$-ті табамыз.</span><span class="ru">Знаменатель дроби не может быть нулём. Находим этот «запрещённый» $x$.</span></p><div class="f">$$2x - 3 \ne 0 \;\Rightarrow\; x \ne \dfrac{3}{2}$$</div></li><li><p><span class="kz">Демек осы нүктеден басқа барлық сандар.</span><span class="ru">Значит, все числа, кроме этой точки.</span></p><div class="f">$$(-\infty; \dfrac{3}{2}) \cup (\dfrac{3}{2}; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{-x + 4}{x + 3}$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $\,y = \dfrac{-x + 4}{x + 3}$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-\infty; -3) \cup (-3; +\infty)$</li><li>$(-\infty; 1) \cup (1; +\infty)$</li><li>$(-\infty; -1) \cup (-1; +\infty)$</li><li>$(-\infty; \dfrac{4}{3}) \cup (\dfrac{4}{3}; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшек-сызықтық функция тек бір мәнді қабылдамайды — көлденең асимптотаның мәнін.</span><span class="ru">Дробно-линейная функция не принимает только одно значение — значение горизонтальной асимптоты.</span></p><div class="f">$$y = \dfrac{-1}{1} = -1$$</div></li><li><p><span class="kz">Демек бұл саннан басқа барлық мәндер.</span><span class="ru">Значит, все значения, кроме этого числа.</span></p><div class="f">$$(-\infty; -1) \cup (-1; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{-x - 7}{2x - 1}$ графигінің $Ox$ осімен қиылысу нүктесі:</span><span class="ru">Точка пересечения графика $\,y = \dfrac{-x - 7}{2x - 1}$ с осью $Ox$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(7; 0)$</li><li>$(0; -7)$</li><li>$(-7; 0)$</li><li>$(0; 7)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осінде $y = 0$. Бөлшек нөлге тең болады, егер оның алымы нөл болса.</span><span class="ru">На оси $Ox$ $y = 0$. Дробь равна нулю, когда её числитель равен нулю.</span></p><div class="f">$$-x - 7 = 0 \;\Rightarrow\; x = -7$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{5x - 3}{3x - 3}$ функциясының анықталу облысы:</span><span class="ru">Область определения функции $\,y = \dfrac{5x - 3}{3x - 3}$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-\infty; \dfrac{5}{3}) \cup (\dfrac{5}{3}; +\infty)$</li><li>$(-\infty; \dfrac{3}{5}) \cup (\dfrac{3}{5}; +\infty)$</li><li>$(-\infty; 1) \cup (1; +\infty)$</li><li>$(-\infty; -1) \cup (-1; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшектің бөлімі нөлге тең бола алмайды. Сол «тыйым салынған» $x$-ті табамыз.</span><span class="ru">Знаменатель дроби не может быть нулём. Находим этот «запрещённый» $x$.</span></p><div class="f">$$3x - 3 \ne 0 \;\Rightarrow\; x \ne 1$$</div></li><li><p><span class="kz">Демек осы нүктеден басқа барлық сандар.</span><span class="ru">Значит, все числа, кроме этой точки.</span></p><div class="f">$$(-\infty; 1) \cup (1; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = \dfrac{-2x - 5}{3x + 4}$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $\,y = \dfrac{-2x - 5}{3x + 4}$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-\infty; -\dfrac{4}{3}) \cup (-\dfrac{4}{3}; +\infty)$</li><li>$(-\infty; -\dfrac{5}{4}) \cup (-\dfrac{5}{4}; +\infty)$</li><li>$(-\infty; \dfrac{2}{3}) \cup (\dfrac{2}{3}; +\infty)$</li><li>$(-\infty; -\dfrac{2}{3}) \cup (-\dfrac{2}{3}; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшек-сызықтық функция тек бір мәнді қабылдамайды — көлденең асимптотаның мәнін.</span><span class="ru">Дробно-линейная функция не принимает только одно значение — значение горизонтальной асимптоты.</span></p><div class="f">$$y = \dfrac{-2}{3} = -\dfrac{2}{3}$$</div></li><li><p><span class="kz">Демек бұл саннан басқа барлық мәндер.</span><span class="ru">Значит, все значения, кроме этого числа.</span></p><div class="f">$$(-\infty; -\dfrac{2}{3}) \cup (-\dfrac{2}{3}; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = \dfrac{2x + 6}{3x + 5}$ графигінің $Ox$ осімен қиылысу нүктесі:</span><span class="ru">Точка пересечения графика $\,y = \dfrac{2x + 6}{3x + 5}$ с осью $Ox$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(0; -3)$</li><li>$(0; \dfrac{6}{5})$</li><li>$(3; 0)$</li><li>$(-3; 0)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осінде $y = 0$. Бөлшек нөлге тең болады, егер оның алымы нөл болса.</span><span class="ru">На оси $Ox$ $y = 0$. Дробь равна нулю, когда её числитель равен нулю.</span></p><div class="f">$$2x + 6 = 0 \;\Rightarrow\; x = -3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{-x + 3}{2x + 4}$ функциясы анықталу облысының әр аралығында:</span><span class="ru">Функция $\,y = \dfrac{-x + 3}{2x + 4}$ на каждом промежутке области определения:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li><span class="kz">тұрақты</span><span class="ru">постоянна</span></li><li><span class="kz">алдымен өседі, сосын кемиді</span><span class="ru">сначала возрастает, потом убывает</span></li><li><span class="kz">кемиді</span><span class="ru">убывает</span></li><li><span class="kz">өседі</span><span class="ru">возрастает</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Өсу/кемуді $ad - bc$ саны анықтайды (ол туындының алымы).</span><span class="ru">Возрастание/убывание определяет число $ad - bc$ (это числитель производной).</span></p><div class="f">$$ad - bc = \left(-1\right) \cdot 4 - 3 \cdot 2 = -10$$</div></li><li><p><span class="kz">Оң болса — өседі, теріс болса — кемиді.</span><span class="ru">Положительное — возрастает, отрицательное — убывает.</span></p><div class="f">$$y' = \dfrac{-10}{(2x + 4)^2} < 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Асимптоталары $x = 1$, $y = 3$ және $(0; 5)$ нүктесі арқылы өтетін функция:</span><span class="ru">Функция с асимптотами $x = 1$, $y = 3$, проходящая через точку $(0; 5)$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = \dfrac{3x - 5}{x - 1}$</li><li>$y = \dfrac{3x + 1}{x - 1}$</li><li>$y = \dfrac{3x - 5}{x + 1}$</li><li>$y = \dfrac{-3x - 5}{x - 1}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Функцияны «көлденең асимптота + бөлшек» түрінде іздейміз; бөлім $x = 1$ болғанда нөлге айналуы керек.</span><span class="ru">Ищем функцию в виде «горизонтальная асимптота + дробь»; знаменатель обращается в ноль при $x = 1$.</span></p><div class="f">$$y = 3 + \dfrac{k}{x - 1}$$</div></li><li><p><span class="kz">$(0; 5)$ нүктесін қоямыз да $k$-ны табамыз.</span><span class="ru">Подставляем точку $(0; 5)$ и находим $k$.</span></p><div class="f">$$5 = 3 + \dfrac{k}{-1} \;\Rightarrow\; k = -2$$</div></li><li><p><span class="kz">Бір бөлшекке келтіреміз.</span><span class="ru">Приводим к одной дроби.</span></p><div class="f">$$y = 3 + \dfrac{-2}{x - 1} = \dfrac{3x - 5}{x - 1}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac{x + 3}{x + 4}$ функциясы анықталу облысының әр аралығында:</span><span class="ru">Функция $\,y = \dfrac{x + 3}{x + 4}$ на каждом промежутке области определения:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li><span class="kz">кемиді</span><span class="ru">убывает</span></li><li><span class="kz">тұрақты</span><span class="ru">постоянна</span></li><li><span class="kz">өседі</span><span class="ru">возрастает</span></li><li><span class="kz">алдымен өседі, сосын кемиді</span><span class="ru">сначала возрастает, потом убывает</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Өсу/кемуді $ad - bc$ саны анықтайды (ол туындының алымы).</span><span class="ru">Возрастание/убывание определяет число $ad - bc$ (это числитель производной).</span></p><div class="f">$$ad - bc = 1 \cdot 4 - 3 \cdot 1 = 1$$</div></li><li><p><span class="kz">Оң болса — өседі, теріс болса — кемиді.</span><span class="ru">Положительное — возрастает, отрицательное — убывает.</span></p><div class="f">$$y' = \dfrac{1}{(x + 4)^2} > 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Асимптоталары $x = -1$, $y = -1$ және $(0; 3)$ нүктесі арқылы өтетін функция:</span><span class="ru">Функция с асимптотами $x = -1$, $y = -1$, проходящая через точку $(0; 3)$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = \dfrac{-x + 3}{x - 1}$</li><li>$y = \dfrac{-x + 3}{x + 1}$</li><li>$y = \dfrac{-x + 5}{x + 1}$</li><li>$y = \dfrac{x + 3}{x + 1}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Функцияны «көлденең асимптота + бөлшек» түрінде іздейміз; бөлім $x = -1$ болғанда нөлге айналуы керек.</span><span class="ru">Ищем функцию в виде «горизонтальная асимптота + дробь»; знаменатель обращается в ноль при $x = -1$.</span></p><div class="f">$$y = -1 + \dfrac{k}{x + 1}$$</div></li><li><p><span class="kz">$(0; 3)$ нүктесін қоямыз да $k$-ны табамыз.</span><span class="ru">Подставляем точку $(0; 3)$ и находим $k$.</span></p><div class="f">$$3 = -1 + \dfrac{k}{1} \;\Rightarrow\; k = 4$$</div></li><li><p><span class="kz">Бір бөлшекке келтіреміз.</span><span class="ru">Приводим к одной дроби.</span></p><div class="f">$$y = -1 + \dfrac{4}{x + 1} = \dfrac{-x + 3}{x + 1}$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ (Әбылқасымова А.Е. немесе Шыныбеков А.Н.) — «Функция, оның қасиеттері және графигі» тарауы.</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН (Әбылқасымова А.Е. или Шыныбеков А.Н.) — глава «Функция, её свойства и график».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

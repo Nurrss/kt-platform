@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="20">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> призма мен пирамиданың көлемдері (<a href="19.html">19-тақырып</a>), цилиндр мен конус (<a href="17.html">17</a>, <a href="18.html">18</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> объёмы призмы и пирамиды (<a href="19.html">тема 19</a>), цилиндр и конус (<a href="17.html">17</a>, <a href="18.html">18</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: стақандағы су</span><span class="ru">Пример из жизни: вода в стакане</span></div>
+  <p class="kz">Цилиндр — табаны дөңгелек «призма». Сондықтан ереже сол: табан ауданы × биіктік = $\pi R^2 \cdot H$. Мысалы, радиусы 3 см, биіктігі 10 см стақанға $\pi \cdot 9 \cdot 10 = 90\pi \approx 283$ см³ су сияды. 1 см³ = 1 мл, демек шамамен 283 мл.</p>
+  <p class="ru">Цилиндр — «призма» с круглым основанием. Поэтому правило то же: площадь основания × высота = $\pi R^2 \cdot H$. Например, в стакан радиусом 3 см и высотой 10 см помещается $\pi \cdot 9 \cdot 10 = 90\pi \approx 283$ см³ воды. 1 см³ = 1 мл, значит примерно 283 мл.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Конус — цилиндрдің үштен бірі</b> (пирамида мен призма сияқты): $V = \dfrac13\pi R^2H$. Балмұздақ вафлиін судан толтырып, сол табанды, сол биіктікті стақанға құйсаң — 3 рет керек.</li>
+  <li><b>Конуста биіктік берілмесе</b>, Пифагормен табамыз: $H = \sqrt{l^2 - R^2}$.</li>
+  <li><b>Қиық конус</b> (шелек): $V = \dfrac13\pi H(R^2 + Rr + r^2)$ — тек сандарды қой.</li>
+  <li><b>Айналу денесі.</b> Тіктөртбұрышты бір қабырғасынан айналдырсақ — цилиндр: айналу осі болған қабырға — <b>биіктік</b>, екіншісі — <b>радиус</b>. Тікбұрышты үшбұрышты катетінен айналдырсақ — конус.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Конус — треть цилиндра</b> (как пирамида и призма): $V = \dfrac13\pi R^2H$. Если наполнить рожок водой и переливать в стакан с тем же основанием и высотой — понадобится 3 раза.</li>
+  <li><b>Если у конуса не дана высота</b>, находим её по Пифагору: $H = \sqrt{l^2 - R^2}$.</li>
+  <li><b>Усечённый конус</b> (ведро): $V = \dfrac13\pi H(R^2 + Rr + r^2)$ — просто подставь числа.</li>
+  <li><b>Тело вращения.</b> Вращаем прямоугольник вокруг стороны — получаем цилиндр: сторона-ось — <b>высота</b>, другая — <b>радиус</b>. Вращаем прямоугольный треугольник вокруг катета — получаем конус.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> <span class="kz">$R = 1$, $H = 1$ цилиндрдің көлемі?</span><span class="ru">объём цилиндра с $R = 1$, $H = 1$?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$\pi$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Цилиндр мен конустың көлемдері призма мен пирамиданың формулаларына ұқсас: табан ауданы — дөңгелектің ауданы $\pi R^2$. Табаны мен биіктігі бірдей болса, конустың көлемі цилиндрдің көлемінен үш есе кіші.</p>
+  <p>Жиі кездесетін есеп түрі — <b>айналу денесі</b>: тіктөртбұрышты қабырғасын айналдыра бұрсақ — цилиндр, тікбұрышты үшбұрышты катетін айналдыра бұрсақ — конус шығады. Айналу осі болған қабырға — биіктік, екіншісі — радиус.</p>
+</div>
+<div class="ru">
+  <p>Объёмы цилиндра и конуса похожи на формулы призмы и пирамиды: площадь основания — площадь круга $\pi R^2$. При одинаковых основании и высоте объём конуса в три раза меньше объёма цилиндра.</p>
+  <p>Частый тип задач — <b>тело вращения</b>: вращая прямоугольник вокруг стороны, получаем цилиндр; прямоугольный треугольник вокруг катета — конус. Сторона, ставшая осью, — высота, другая — радиус.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Цилиндр:</span><span class="ru">Цилиндр:</span> $V = \pi R^2 H$</li>
+    <li><span class="kz">Конус:</span><span class="ru">Конус:</span> $V = \dfrac13 \pi R^2 H$</li>
+    <li><span class="kz">Қиық конус:</span><span class="ru">Усечённый конус:</span> $V = \dfrac13 \pi H\left(R^2 + Rr + r^2\right)$</li>
+    <li><span class="kz">Конустың биіктігі:</span><span class="ru">Высота конуса:</span> $H = \sqrt{l^2 - R^2}$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> <span class="kz">Цилиндр:</span><span class="ru">Цилиндр:</span> $R = 3$, $H = 5$</div>
+  <p class="kz">Цилиндрдің көлемін тап.</p>
+  <p class="ru">Найдите объём цилиндра.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Цилиндр — табаны дөңгелек «призма». Көлем = табан ауданы × биіктік.</span><span class="ru">Цилиндр — «призма» с круглым основанием. Объём = площадь основания × высота.</span></p><div class="f">$$V = \pi R^2 H$$</div></li><li><p><span class="kz">Сандарды қоямыз: $R^2 = 9$.</span><span class="ru">Подставляем числа: $R^2 = 9$.</span></p><div class="f">$$V = \pi \cdot 9 \cdot 5 = 45\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $45\pi$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> <span class="kz">Конус:</span><span class="ru">Конус:</span> $l = 13$, $R = 5$</div>
+  <p class="kz">Конустың көлемін тап.</p>
+  <p class="ru">Найдите объём конуса.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Биіктік берілмеген — Пифагор: жасаушы $l$ — гипотенуза, $R$ және $H$ — катеттер.</span><span class="ru">Высота не дана — Пифагор: образующая $l$ — гипотенуза, $R$ и $H$ — катеты.</span></p><div class="f">$$H = \sqrt{13^2 - 5^2} = \sqrt{144} = 12$$</div></li><li><p><span class="kz">Конус — цилиндрдің үштен бірі.</span><span class="ru">Конус — треть цилиндра.</span></p><div class="f">$$V = \dfrac13 \pi R^2 H = \dfrac13 \pi \cdot 25 \cdot 12 = 100\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $100\pi$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (қиық конус).</span><span class="ru">Пример 3 (усечённый конус).</span> $R = 4$, $r = 2$, $H = 3$</div>
+  <p class="kz">Қиық конустың көлемін тап.</p>
+  <p class="ru">Найдите объём усечённого конуса.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақша ішін бөлек есептейміз.</span><span class="ru">Отдельно считаем скобку.</span></p><div class="f">$$R^2 + Rr + r^2 = 16 + 8 + 4 = 28$$</div></li><li><p><span class="kz">Формулаға қоямыз: $\dfrac13 \cdot 3 = 1$.</span><span class="ru">Подставляем в формулу: $\dfrac13 \cdot 3 = 1$.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 3 \cdot 28 = 28\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $28\pi$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (айналу денесі).</span><span class="ru">Пример 4 (тело вращения).</span></div>
+  <p class="kz">Катеттері 3 және 4 болатын тікбұрышты үшбұрыш ұзын катетін айналдыра бұрылды. Шыққан дененің көлемін тап.</p>
+  <p class="ru">Прямоугольный треугольник с катетами 3 и 4 вращается вокруг большего катета. Найдите объём полученного тела.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Үшбұрышты катетінен айналдырсақ — конус шығады. Айналу осі болған катет — биіктік, екіншісі — табан радиусы.</span><span class="ru">Если вращать треугольник вокруг катета — получится конус. Катет-ось — высота, другой катет — радиус основания.</span></p><div class="f">$$H = 4, \quad R = 3$$</div></li><li><p><span class="kz">Конустың көлемі.</span><span class="ru">Объём конуса.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 9 \cdot 4 = 12\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12\pi$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Радиустың орнына диаметрді қою: $d = 6$ болса, $R = 3$.</li>
+    <li>Конуста жасаушыны биіктік деп алу.</li>
+    <li>Айналу денесінде қай қабырға радиус, қайсысы биіктік екенін шатастыру.</li>
+  </ul>
+  <ul class="ru">
+    <li>Подставляют диаметр вместо радиуса: если $d = 6$, то $R = 3$.</li>
+    <li>Принимают образующую конуса за высоту.</li>
+    <li>В теле вращения путают, какая сторона — радиус, а какая — высота.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">Цилиндр:</span><span class="ru">Цилиндр:</span> $R = 1$, $H = 5$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$V = \pi R^2 H$.</span><span class="ru">$V = \pi R^2 H$.</span></p><div class="f">$$\pi \cdot 1 \cdot 5 = 5\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">Конус:</span><span class="ru">Конус:</span> $R = 2$, $H = 3$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$V = \dfrac13 \pi R^2 H$.</span><span class="ru">$V = \dfrac13 \pi R^2 H$.</span></p><div class="f">$$\dfrac13 \pi \cdot 4 \cdot 3 = 4\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">Цилиндрдің диаметрі 6, биіктігі 2</span><span class="ru">Диаметр цилиндра 6, высота 2</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Радиус — диаметрдің жартысы.</span><span class="ru">Радиус — половина диаметра.</span></p><div class="f">$$R = 6 : 2 = 3$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$\pi \cdot 9 \cdot 2 = 18\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $18\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">Конус:</span><span class="ru">Конус:</span> $l = 5$, $R = 3$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Биіктік — Пифагор.</span><span class="ru">Высота — Пифагор.</span></p><div class="f">$$H = \sqrt{25 - 9} = 4$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$\dfrac13 \pi \cdot 9 \cdot 4 = 12\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">Конустың көлемі $12\pi$, $R = 3$. Биіктігі?</span><span class="ru">Объём конуса $12\pi$, $R = 3$. Высота?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Формулаға белгілілерді қоямыз.</span><span class="ru">Подставляем известное в формулу.</span></p><div class="f">$$\dfrac13 \pi \cdot 9 \cdot H = 12\pi$$</div></li><li><p><span class="kz">$\pi$-лер қысқарады: $3H = 12$.</span><span class="ru">$\pi$ сокращается: $3H = 12$.</span></p><div class="f">$$H = 4$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $H = 4$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">Қиық конус:</span><span class="ru">Усечённый конус:</span> $R = 2$, $r = 1$, $H = 3$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақша.</span><span class="ru">Скобка.</span></p><div class="f">$$4 + 2 + 1 = 7$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$\dfrac13 \pi \cdot 3 \cdot 7 = 7\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $7\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Қабырғасы 4 шаршы бір қабырғасын айналдыра бұрылды. Дененің көлемі?</span><span class="ru">Квадрат со стороной 4 вращается вокруг стороны. Объём тела?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Шаршыны қабырғасынан айналдырсақ — цилиндр: биіктігі де, радиусы да 4.</span><span class="ru">Вращая квадрат вокруг стороны, получаем цилиндр: и высота, и радиус равны 4.</span></p><div class="f">$$R = 4, \quad H = 4$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$\pi \cdot 16 \cdot 4 = 64\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $64\pi$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$R = 2$, $H = 5$ цилиндрдің көлемі:</span><span class="ru">Объём цилиндра с $R = 2$, $H = 5$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$10\pi$</li><li>$20\pi$</li><li>$40\pi$</li><li>$\dfrac{20\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$V = \pi R^2 H$.</span><span class="ru">$V = \pi R^2 H$.</span></p><div class="f">$$\pi \cdot 4 \cdot 5 = 20\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$R = 3$, $H = 4$ конустың көлемі:</span><span class="ru">Объём конуса с $R = 3$, $H = 4$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$12\pi$</li><li>$36\pi$</li><li>$4\pi$</li><li>$15\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$V = \dfrac13\pi R^2 H$.</span><span class="ru">$V = \dfrac13\pi R^2 H$.</span></p><div class="f">$$\dfrac13 \pi \cdot 9 \cdot 4 = 12\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Цилиндрдің көлемі $72\pi$, биіктігі 8. Табан радиусы:</span><span class="ru">Объём цилиндра $72\pi$, высота 8. Радиус основания:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$9$</li><li>$6$</li><li>$3$</li><li>$4{,}5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Белгілілерді қоямыз.</span><span class="ru">Подставляем известное.</span></p><div class="f">$$\pi R^2 \cdot 8 = 72\pi \;\Rightarrow\; R^2 = 9$$</div></li><li><p><span class="kz">Радиус оң.</span><span class="ru">Радиус положительный.</span></p><div class="f">$$R = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың жасаушысы 10, табан радиусы 6. Көлемі:</span><span class="ru">Образующая конуса 10, радиус основания 6. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$288\pi$</li><li>$120\pi$</li><li>$48\pi$</li><li>$96\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Биіктік — Пифагор.</span><span class="ru">Высота — Пифагор.</span></p><div class="f">$$H = \sqrt{100 - 36} = 8$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$\dfrac13 \pi \cdot 36 \cdot 8 = 96\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Қиық конустың табандарының радиустары 3 және 1, биіктігі 6. Көлемі:</span><span class="ru">Радиусы оснований усечённого конуса 3 и 1, высота 6. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$20\pi$</li><li>$26\pi$</li><li>$52\pi$</li><li>$13\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақша: $9 + 3 + 1 = 13$.</span><span class="ru">Скобка: $9 + 3 + 1 = 13$.</span></p><div class="f">$$\dfrac13 \pi \cdot 6 \cdot 13 = 26\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Қабырғалары 3 және 5 болатын тіктөртбұрыш ұзын қабырғасын айналдыра бұрылды. Шыққан дененің көлемі:</span><span class="ru">Прямоугольник со сторонами 3 и 5 вращается вокруг большей стороны. Объём полученного тела:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$75\pi$</li><li>$15\pi$</li><li>$45\pi$</li><li>$30\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ұзын қабырға (5) — айналу осі, яғни биіктік; қысқасы (3) — радиус.</span><span class="ru">Длинная сторона (5) — ось вращения, то есть высота; короткая (3) — радиус.</span></p><div class="f">$$V = \pi \cdot 9 \cdot 5 = 45\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Катеттері 6 және 8 тікбұрышты үшбұрыш 8-ге тең катетін айналдыра бұрылды. Шыққан дененің көлемі:</span><span class="ru">Прямоугольный треугольник с катетами 6 и 8 вращается вокруг катета, равного 8. Объём полученного тела:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$96\pi$</li><li>$128\pi$</li><li>$288\pi$</li><li>$48\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конус: ось болған катет 8 — биіктік, екіншісі 6 — радиус.</span><span class="ru">Конус: катет-ось 8 — высота, другой 6 — радиус.</span></p><div class="f">$$\dfrac13 \pi \cdot 36 \cdot 8 = 96\pi$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 2$, $H = 7$ цилиндрдің көлемі:</span><span class="ru">Объём цилиндра с $R = 2$, $H = 7$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{28\pi}{3}$</li><li>$56\pi$</li><li>$14\pi$</li><li>$28\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Цилиндр — табаны дөңгелек «призма».</span><span class="ru">Цилиндр — «призма» с круглым основанием.</span></p><div class="f">$$V = \pi R^2 H = \pi \cdot 4 \cdot 7 = 28\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 4$, $H = 2$ конустың көлемі:</span><span class="ru">Объём конуса с $R = 4$, $H = 2$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{8\pi}{3}$</li><li>$\dfrac{64\pi}{3}$</li><li>$32\pi$</li><li>$\dfrac{32\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конус — цилиндрдің үштен бірі.</span><span class="ru">Конус — треть цилиндра.</span></p><div class="f">$$V = \dfrac13 \pi R^2 H = \dfrac13 \pi \cdot 16 \cdot 2 = \dfrac{32\pi}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Цилиндрдің көлемі $27\pi$. Табаны мен биіктігі сондай конустың көлемі:</span><span class="ru">Объём цилиндра $27\pi$. Объём конуса с тем же основанием и высотой:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{27\pi}{2}$</li><li>$81\pi$</li><li>$9\pi$</li><li>$27\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табаны мен биіктігі бірдей болса, конус цилиндрдің үштен бірі.</span><span class="ru">При одинаковых основании и высоте конус — треть цилиндра.</span></p><div class="f">$$\dfrac13 \cdot 27\pi = 9\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 4$, $H = 7$ цилиндрдің көлемі:</span><span class="ru">Объём цилиндра с $R = 4$, $H = 7$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$28\pi$</li><li>$56\pi$</li><li>$\dfrac{112\pi}{3}$</li><li>$112\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Цилиндр — табаны дөңгелек «призма».</span><span class="ru">Цилиндр — «призма» с круглым основанием.</span></p><div class="f">$$V = \pi R^2 H = \pi \cdot 16 \cdot 7 = 112\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$R = 2$, $H = 4$ конустың көлемі:</span><span class="ru">Объём конуса с $R = 2$, $H = 4$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{16\pi}{3}$</li><li>$\dfrac{32\pi}{3}$</li><li>$16\pi$</li><li>$\dfrac{8\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конус — цилиндрдің үштен бірі.</span><span class="ru">Конус — треть цилиндра.</span></p><div class="f">$$V = \dfrac13 \pi R^2 H = \dfrac13 \pi \cdot 4 \cdot 4 = \dfrac{16\pi}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Цилиндрдің көлемі $18\pi$. Табаны мен биіктігі сондай конустың көлемі:</span><span class="ru">Объём цилиндра $18\pi$. Объём конуса с тем же основанием и высотой:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$9\pi$</li><li>$6\pi$</li><li>$54\pi$</li><li>$18\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табаны мен биіктігі бірдей болса, конус цилиндрдің үштен бірі.</span><span class="ru">При одинаковых основании и высоте конус — треть цилиндра.</span></p><div class="f">$$\dfrac13 \cdot 18\pi = 6\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$R = 4$, $H = 4$ конустың көлемі:</span><span class="ru">Объём конуса с $R = 4$, $H = 4$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{16\pi}{3}$</li><li>$64\pi$</li><li>$\dfrac{64\pi}{3}$</li><li>$\dfrac{128\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конус — цилиндрдің үштен бірі.</span><span class="ru">Конус — треть цилиндра.</span></p><div class="f">$$V = \dfrac13 \pi R^2 H = \dfrac13 \pi \cdot 16 \cdot 4 = \dfrac{64\pi}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Конустың жасаушысы $13$, табан радиусы $12$. Көлемі:</span><span class="ru">Образующая конуса $13$, радиус основания $12$. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$100\pi$</li><li>$720\pi$</li><li>$240\pi$</li><li>$624\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Биіктік — Пифагор.</span><span class="ru">Высота — Пифагор.</span></p><div class="f">$$H = \sqrt{13^2 - 12^2} = 5$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 144 \cdot 5 = 240\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Цилиндрдің көлемі $50\pi$, биіктігі $2$. Табан радиусы:</span><span class="ru">Объём цилиндра $50\pi$, высота $2$. Радиус основания:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$25$</li><li>$6$</li><li>$10$</li><li>$5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Формулаға белгілілерді қоямыз, $\pi$ қысқарады.</span><span class="ru">Подставляем известное в формулу, $\pi$ сокращается.</span></p><div class="f">$$\pi R^2 \cdot 2 = 50\pi \;\Rightarrow\; R^2 = 25$$</div></li><li><p><span class="kz">Радиус оң.</span><span class="ru">Радиус положительный.</span></p><div class="f">$$R = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың көлемі $75\pi$, табан радиусы $5$. Биіктігі:</span><span class="ru">Объём конуса $75\pi$, радиус основания $5$. Высота:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$75$</li><li>$3$</li><li>$27$</li><li>$9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Белгілілерді қоямыз, $\pi$ қысқарады.</span><span class="ru">Подставляем известное, $\pi$ сокращается.</span></p><div class="f">$$\dfrac13 \cdot 25 \cdot H = 75$$</div></li><li><p><span class="kz">$H$-ты табамыз.</span><span class="ru">Находим $H$.</span></p><div class="f">$$H = 9$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың жасаушысы $13$, табан радиусы $5$. Көлемі:</span><span class="ru">Образующая конуса $13$, радиус основания $5$. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$240\pi$</li><li>$100\pi$</li><li>$300\pi$</li><li>$\dfrac{325\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Биіктік — Пифагор.</span><span class="ru">Высота — Пифагор.</span></p><div class="f">$$H = \sqrt{13^2 - 5^2} = 12$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 25 \cdot 12 = 100\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың көлемі $\dfrac{16\pi}{3}$, табан радиусы $2$. Биіктігі:</span><span class="ru">Объём конуса $\dfrac{16\pi}{3}$, радиус основания $2$. Высота:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{4}{3}$</li><li>$\dfrac{16}{3}$</li><li>$12$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Белгілілерді қоямыз, $\pi$ қысқарады.</span><span class="ru">Подставляем известное, $\pi$ сокращается.</span></p><div class="f">$$\dfrac13 \cdot 4 \cdot H = \dfrac{16}{3}$$</div></li><li><p><span class="kz">$H$-ты табамыз.</span><span class="ru">Находим $H$.</span></p><div class="f">$$H = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Қиық конустың табандарының радиустары $5$ және $2$, биіктігі $9$. Көлемі:</span><span class="ru">Радиусы оснований усечённого конуса $5$ и $2$, высота $9$. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$87\pi$</li><li>$147\pi$</li><li>$351\pi$</li><li>$117\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақша ішін есептейміз.</span><span class="ru">Считаем скобку.</span></p><div class="f">$$R^2 + Rr + r^2 = 25 + 10 + 4 = 39$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 9 \cdot 39 = 117\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Катеттері $6$ және $8$ тікбұрышты үшбұрыш $6$-ке тең катетін айналдыра бұрылды. Шыққан дененің көлемі:</span><span class="ru">Прямоугольный треугольник с катетами $6$ и $8$ вращается вокруг катета, равного $6$. Объём тела:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{640\pi}{3}$</li><li>$128\pi$</li><li>$96\pi$</li><li>$384\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Үшбұрыш катетінен айналса — конус. Ось болған катет — биіктік, екіншісі — радиус.</span><span class="ru">Треугольник, вращаясь вокруг катета, даёт конус. Катет-ось — высота, другой — радиус.</span></p><div class="f">$$H = 6,\quad R = 8$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 64 \cdot 6 = 128\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Қабырғалары $4$ және $3$ тіктөртбұрыш қысқа қабырғасын айналдыра бұрылды. Шыққан дененің көлемі:</span><span class="ru">Прямоугольник со сторонами $4$ и $3$ вращается вокруг меньшей стороны. Объём тела:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$48\pi$</li><li>$36\pi$</li><li>$16\pi$</li><li>$24\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тіктөртбұрыш қабырғасын айналса — цилиндр. Айналу осі болған қабырға — биіктік, екіншісі — радиус.</span><span class="ru">Прямоугольник, вращаясь вокруг стороны, даёт цилиндр. Сторона-ось — высота, другая — радиус.</span></p><div class="f">$$H = 3,\quad R = 4$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \pi \cdot 16 \cdot 3 = 48\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Катеттері $5$ және $12$ тікбұрышты үшбұрыш $5$-ке тең катетін айналдыра бұрылды. Шыққан дененің көлемі:</span><span class="ru">Прямоугольный треугольник с катетами $5$ и $12$ вращается вокруг катета, равного $5$. Объём тела:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$100\pi$</li><li>$720\pi$</li><li>$624\pi$</li><li>$240\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Үшбұрыш катетінен айналса — конус. Ось болған катет — биіктік, екіншісі — радиус.</span><span class="ru">Треугольник, вращаясь вокруг катета, даёт конус. Катет-ось — высота, другой — радиус.</span></p><div class="f">$$H = 5,\quad R = 12$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \pi \cdot 144 \cdot 5 = 240\pi$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 сынып ЖМБ — §25 «Цилиндр көлемі», §27 «Конус және қиық конус көлемдері».</span>
+  <span class="ru">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 класс ЕМН — §25 «Объём цилиндра», §27 «Объёмы конуса и усечённого конуса».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

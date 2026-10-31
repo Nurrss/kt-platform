@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="10">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> дәреже ережелері, әсіресе $\sqrt x = x^{\frac12}$ және $\dfrac1x = x^{-1}$ (<a href="00.html">00-тақырып</a>, 3-бөлім; <a href="07.html">07-тақырып</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> правила степеней, особенно $\sqrt x = x^{\frac12}$ и $\dfrac1x = x^{-1}$ (<a href="00.html">тема 00</a>, раздел 3; <a href="07.html">тема 07</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: спидометр</span><span class="ru">Пример из жизни: спидометр</span></div>
+  <p class="kz">Көлік жүріп келеді. Жүрілген жол уақытқа байланысты өзгереді. Спидометр <b>дәл қазір</b> жол қаншалықты жылдам өзгеріп жатқанын көрсетеді — бұл жылдамдық. <b>Туынды</b> — кез келген функцияның «спидометрі»: функция дәл осы нүктеде қаншалықты жылдам өзгеріп жатыр. Жол $s(t)$ болса, жылдамдық $v(t) = s'(t)$.</p>
+  <p class="ru">Машина едет. Пройденный путь меняется со временем. Спидометр показывает, как быстро путь меняется <b>прямо сейчас</b> — это скорость. <b>Производная</b> — «спидометр» любой функции: насколько быстро функция меняется в данной точке. Если путь $s(t)$, то скорость $v(t) = s'(t)$.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Орташа жылдамдық</b> = жол өзгерісі : уақыт өзгерісі = $\dfrac{\Delta s}{\Delta t}$. Мысалы, 2 сағатта 120 км — орташа 60 км/сағ.</li>
+  <li><b>Лездік жылдамдық</b> — уақыт аралығын өте кішкентай етіп алсақ. Мысалы, $y = x^2$ функциясының $x = 3$ нүктесіндегі «жылдамдығы»: $\dfrac{3{,}01^2 - 3^2}{0{,}01} = \dfrac{9{,}0601 - 9}{0{,}01} = 6{,}01 \approx 6$. Аралықты кішірейтсек, дәл 6 шығады.</li>
+  <li>Формуламен: $(x^2)' = 2x$, $x = 3$ болғанда $2 \cdot 3 = 6$ ✓. Формула ұзақ есептеуді алмастырады!</li>
+  <li><b>Дәреженің ережесі:</b> «дәрежені алдына түсір, дәрежеден 1 азайт»: $x^5 \to 5x^4$, $x^2 \to 2x$, $x \to 1$.</li>
+  <li><b>Тұрақты санның</b> туындысы 0: тұрған көліктің жылдамдығы нөл. $(7)' = 0$, $(5x)' = 5$.</li>
+  <li>Көпмүшені мүшелеп туындылаймыз: $(3x^2 + 5x - 4)' = 6x + 5 - 0 = 6x + 5$.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Средняя скорость</b> = изменение пути : изменение времени = $\dfrac{\Delta s}{\Delta t}$. Например, 120 км за 2 часа — в среднем 60 км/ч.</li>
+  <li><b>Мгновенная скорость</b> — если взять очень маленький промежуток времени. Например, «скорость» функции $y = x^2$ в точке $x = 3$: $\dfrac{3{,}01^2 - 3^2}{0{,}01} = \dfrac{9{,}0601 - 9}{0{,}01} = 6{,}01 \approx 6$. Если уменьшать промежуток, получится ровно 6.</li>
+  <li>По формуле: $(x^2)' = 2x$, при $x = 3$ это $2 \cdot 3 = 6$ ✓. Формула заменяет долгий расчёт!</li>
+  <li><b>Правило для степени:</b> «сноси степень вперёд, из степени вычти 1»: $x^5 \to 5x^4$, $x^2 \to 2x$, $x \to 1$.</li>
+  <li>Производная <b>постоянного числа</b> равна 0: скорость стоящей машины — ноль. $(7)' = 0$, $(5x)' = 5$.</li>
+  <li>Многочлен дифференцируем почленно: $(3x^2 + 5x - 4)' = 6x + 5 - 0 = 6x + 5$.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $(x^3)' = ?$, $\ (10)' = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$3x^2$; $\ 0$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Функцияның $x_0$ нүктесіндегі <b>туындысы</b> — функция өсімшесінің аргумент өсімшесіне қатынасының шегі:</p>
+  $$f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}.$$
+  <p>Физикалық мағынасы: егер $s(t)$ — қозғалыс заңы болса, $v(t) = s'(t)$ — жылдамдық, $a(t) = v'(t)$ — үдеу.</p>
+  <p>Геометриялық мағынасы: $f'(x_0)$ — графикке $x_0$ нүктесінде жүргізілген жанаманың бұрыштық коэффициенті (келесі тақырып).</p>
+</div>
+<div class="ru">
+  <p><b>Производная</b> функции в точке $x_0$ — предел отношения приращения функции к приращению аргумента:</p>
+  $$f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}.$$
+  <p>Физический смысл: если $s(t)$ — закон движения, то $v(t) = s'(t)$ — скорость, $a(t) = v'(t)$ — ускорение.</p>
+  <p>Геометрический смысл: $f'(x_0)$ — угловой коэффициент касательной к графику в точке $x_0$ (следующая тема).</p>
+</div>
+
+<h3><span class="kz">Туындылар кестесі</span><span class="ru">Таблица производных</span></h3>
+<div class="table-wrap"><table>
+  <tr><th>$f(x)$</th><th>$f'(x)$</th><th>$f(x)$</th><th>$f'(x)$</th></tr>
+  <tr><td>$C$</td><td>$0$</td><td>$\sin x$</td><td>$\cos x$</td></tr>
+  <tr><td>$x^n$ <span class="kz">($n$ — кез келген нақты сан)</span><span class="ru">($n$ — любое действительное)</span></td><td>$n x^{n-1}$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+  <tr><td>$\sqrt x$</td><td>$\dfrac{1}{2\sqrt x}$</td><td>$\operatorname{tg} x$</td><td>$\dfrac{1}{\cos^2 x}$</td></tr>
+  <tr><td>$\dfrac1x$</td><td>$-\dfrac{1}{x^2}$</td><td>$e^x$</td><td>$e^x$</td></tr>
+  <tr><td>$\ln x$</td><td>$\dfrac1x$</td><td>$a^x$</td><td>$a^x \ln a$</td></tr>
+</table></div>
+
+<div class="card formulas">
+  <ul>
+    <li>$(u \pm v)' = u' \pm v'$, $\quad (C \cdot u)' = C \cdot u'$</li>
+    <li>$(uv)' = u'v + uv'$</li>
+    <li>$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$</li>
+    <li><span class="kz">Күрделі функция:</span><span class="ru">Сложная функция:</span> $\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)$. <span class="kz">Мысалы,</span><span class="ru">Например,</span> $(\sin 3x)' = 3\cos 3x$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $y = 3x^4 - 2x + 5$</div>
+  <p class="kz">Туындыны тап.</p>
+  <p class="ru">Найдите производную.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің туындысын бөлек табамыз (қосындының туындысы — туындылардың қосындысы).</span><span class="ru">Находим производную каждого члена отдельно (производная суммы — сумма производных).</span></p><div class="f">$$y' = (3x^4)' - (2x)' + (5)'$$</div></li><li><p><span class="kz">$3x^4$: санды (3) қалдырамыз, дәрежені (4) алдына түсіріп, дәрежеден 1 азайтамыз.</span><span class="ru">$3x^4$: число (3) оставляем, степень (4) сносим вперёд, из степени вычитаем 1.</span></p><div class="f">$$(3x^4)' = 3 \cdot 4x^3 = 12x^3$$</div></li><li><p><span class="kz">$(2x)' = 2$ (жай сан көбейткіш қалады). $(5)' = 0$ (тұрақты сан өзгермейді).</span><span class="ru">$(2x)' = 2$ (остаётся только число). $(5)' = 0$ (постоянное число не меняется).</span></p><div class="f">$$y' = 12x^3 - 2 + 0$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12x^3 - 2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал (көбейтінді).</span><span class="ru">Пример 2 (произведение).</span> $y = x^2 \sin x$</div>
+  <p class="kz">Туындыны тап.</p>
+  <p class="ru">Найдите производную.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бұл екі функцияның көбейтіндісі: $u = x^2$ және $v = \sin x$. Көбейтінді ережесі:</span><span class="ru">Это произведение двух функций: $u = x^2$ и $v = \sin x$. Правило произведения:</span></p><div class="f">$$(uv)' = u'v + uv'$$</div></li><li><p><span class="kz">Әрқайсысының туындысын табамыз.</span><span class="ru">Находим производную каждой.</span></p><div class="f">$$u' = 2x, \qquad v' = \cos x$$</div></li><li><p><span class="kz">Формулаға қоямыз.</span><span class="ru">Подставляем в формулу.</span></p><div class="f">$$y' = 2x \cdot \sin x + x^2 \cdot \cos x$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2x\sin x + x^2\cos x$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (бөлінді).</span><span class="ru">Пример 3 (частное).</span> $y = \dfrac{2x + 1}{x - 1}$</div>
+  <p class="kz">Туындыны тап.</p>
+  <p class="ru">Найдите производную.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бұл бөлінді: $u = 2x + 1$ (алымы), $v = x - 1$ (бөлімі). Бөлінді ережесі:</span><span class="ru">Это частное: $u = 2x + 1$ (числитель), $v = x - 1$ (знаменатель). Правило частного:</span></p><div class="f">$$\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$$</div></li><li><p><span class="kz">Туындылар:</span><span class="ru">Производные:</span></p><div class="f">$$u' = 2, \qquad v' = 1$$</div></li><li><p><span class="kz">Қоямыз да, алымдағы жақшаларды ашамыз.</span><span class="ru">Подставляем и раскрываем скобки в числителе.</span></p><div class="f">$$y' = \dfrac{2(x - 1) - (2x + 1) \cdot 1}{(x - 1)^2} = \dfrac{2x - 2 - 2x - 1}{(x - 1)^2} = \dfrac{-3}{(x - 1)^2}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-\dfrac{3}{(x - 1)^2}$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (күрделі функция).</span><span class="ru">Пример 4 (сложная функция).</span> $y = (3x - 5)^4$</div>
+  <p class="kz">Туындыны тап.</p>
+  <p class="ru">Найдите производную.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бұл күрделі функция: «сыртқы» — 4-ші дәреже, «ішкі» — $3x - 5$. Матрешка сияқты: алдымен сыртын, сосын ішін.</span><span class="ru">Это сложная функция: «внешняя» — 4-я степень, «внутренняя» — $3x - 5$. Как матрёшка: сначала внешнюю, потом внутреннюю.</span></p></li><li><p><span class="kz">Сыртқы дәреженің туындысы (ішін өзгертпей қалдырамыз).</span><span class="ru">Производная внешней степени (внутренность не трогаем).</span></p><div class="f">$$4(3x - 5)^3$$</div></li><li><p><span class="kz">Ішкі функцияның туындысына көбейтеміз: $(3x - 5)' = 3$.</span><span class="ru">Умножаем на производную внутренней функции: $(3x - 5)' = 3$.</span></p><div class="f">$$y' = 4(3x - 5)^3 \cdot 3 = 12(3x - 5)^3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12(3x - 5)^3$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">5-мысал (нақты көрсеткіш).</span><span class="ru">Пример 5 (действительный показатель).</span> $f(x) = \sqrt[3]{x^2}$, $f'(8) = ?$</div>
+  <p class="kz">Туындының $x = 8$ нүктесіндегі мәнін тап.</p>
+  <p class="ru">Найдите значение производной в точке $x = 8$.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже етіп жазамыз.</span><span class="ru">Записываем корень как степень.</span></p><div class="f">$$\sqrt[3]{x^2} = x^{\frac23}$$</div></li><li><p><span class="kz">Дәреже ережесі бөлшек дәрежеге де жарайды: $\frac23$-ні алдына түсіріп, $\frac23 - 1 = -\frac13$.</span><span class="ru">Правило степени работает и для дробной степени: сносим $\frac23$, и $\frac23 - 1 = -\frac13$.</span></p><div class="f">$$f'(x) = \dfrac23 x^{-\frac13} = \dfrac{2}{3\sqrt[3]{x}}$$</div></li><li><p><span class="kz">$x = 8$ қоямыз: $\sqrt[3]{8} = 2$.</span><span class="ru">Подставляем $x = 8$: $\sqrt[3]{8} = 2$.</span></p><div class="f">$$f'(8) = \dfrac{2}{3 \cdot 2} = \dfrac13$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac13$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>$(uv)' = u'v'$ деп жазу. Көбейтіндінің туындысы — екі мүшенің қосындысы.</li>
+    <li>Бөліндінің туындысында алымдағы айырманың ретін шатастыру: $u'v - uv'$, ал $uv' - u'v$ емес.</li>
+    <li>Күрделі функцияда ішкі функцияның туындысына көбейтуді ұмыту: $(\sin 3x)' \ne \cos 3x$.</li>
+    <li>$(\cos x)' = \sin x$ деп жазу — минус таңбасы жоғалады.</li>
+  </ul>
+  <ul class="ru">
+    <li>Пишут $(uv)' = u'v'$. Производная произведения — сумма двух слагаемых.</li>
+    <li>Путают порядок в числителе производной частного: $u'v - uv'$, а не $uv' - u'v$.</li>
+    <li>В сложной функции забывают умножить на производную внутренней: $(\sin 3x)' \ne \cos 3x$.</li>
+    <li>Пишут $(\cos x)' = \sin x$ — теряется минус.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$(x^4)'$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Дәрежені алдына түсіріп, 1-ді азайтамыз.</span><span class="ru">Сносим степень вперёд и вычитаем 1.</span></p><div class="f">$$(x^4)' = 4x^{4-1} = 4x^3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4x^3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$(6x^2 - 3x + 1)'$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Әр мүшені бөлек: $(6x^2)' = 6 \cdot 2x = 12x$; $(3x)' = 3$; $(1)' = 0$.</span><span class="ru">Каждый член отдельно: $(6x^2)' = 6 \cdot 2x = 12x$; $(3x)' = 3$; $(1)' = 0$.</span></p><div class="f">$$12x - 3 + 0 = 12x - 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12x - 3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$f(x) = x^3 - 2x$, $\ f'(2) = ?$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен туындыны табамыз.</span><span class="ru">Сначала находим производную.</span></p><div class="f">$$f'(x) = 3x^2 - 2$$</div></li><li><p><span class="kz">Сосын $x = 2$ қоямыз.</span><span class="ru">Потом подставляем $x = 2$.</span></p><div class="f">$$f'(2) = 3 \cdot 4 - 2 = 10$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $10$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$f(x) = \sqrt x$, $\ f'(4) = ?$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\sqrt x = x^{\frac12}$. Дәрежені түсіреміз: $\frac12 - 1 = -\frac12$.</span><span class="ru">$\sqrt x = x^{\frac12}$. Сносим степень: $\frac12 - 1 = -\frac12$.</span></p><div class="f">$$f'(x) = \dfrac12 x^{-\frac12} = \dfrac{1}{2\sqrt x}$$</div></li><li><p><span class="kz">$x = 4$ қоямыз: $\sqrt4 = 2$.</span><span class="ru">Подставляем $x = 4$: $\sqrt4 = 2$.</span></p><div class="f">$$f'(4) = \dfrac{1}{2 \cdot 2} = \dfrac14$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac14$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$(x\cos x)'$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Көбейтінді: $u = x$, $v = \cos x$. Туындылары: $u' = 1$, $v' = -\sin x$ (косинуста минус!).</span><span class="ru">Произведение: $u = x$, $v = \cos x$. Производные: $u' = 1$, $v' = -\sin x$ (у косинуса минус!).</span></p></li><li><p><span class="kz">Формула $u'v + uv'$.</span><span class="ru">Формула $u'v + uv'$.</span></p><div class="f">$$1 \cdot \cos x + x \cdot (-\sin x) = \cos x - x\sin x$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\cos x - x\sin x$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$\left(\dfrac{x^2 + 1}{x}\right)'$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлінді ережесінен оңай жол бар: алдымен бөлшекті бөліп жазамыз.</span><span class="ru">Есть путь проще правила частного: сначала разделим дробь почленно.</span></p><div class="f">$$\dfrac{x^2 + 1}{x} = \dfrac{x^2}{x} + \dfrac1x = x + x^{-1}$$</div></li><li><p><span class="kz">Әр мүшенің туындысы.</span><span class="ru">Производная каждого члена.</span></p><div class="f">$$(x)' = 1, \qquad (x^{-1})' = -1 \cdot x^{-2} = -\dfrac{1}{x^2}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $1 - \dfrac{1}{x^2}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$(e^{2x})'$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Күрделі функция: сыртқы — $e^{(\dots)}$, ішкі — $2x$. $e$-нің туындысы — өзі.</span><span class="ru">Сложная функция: внешняя — $e^{(\dots)}$, внутренняя — $2x$. Производная $e$ — она сама.</span></p><div class="f">$$(e^{2x})' = e^{2x} \cdot (2x)'$$</div></li><li><p><span class="kz">Ішкі туынды: $(2x)' = 2$.</span><span class="ru">Внутренняя производная: $(2x)' = 2$.</span></p><div class="f">$$e^{2x} \cdot 2 = 2e^{2x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2e^{2x}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$f(x) = (2x + 1)^5$, $\ f'(0) = ?$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Күрделі функция: сыртқы — 5-ші дәреже, ішкі — $2x + 1$.</span><span class="ru">Сложная функция: внешняя — 5-я степень, внутренняя — $2x + 1$.</span></p><div class="f">$$f'(x) = 5(2x + 1)^4 \cdot (2x + 1)' = 5(2x + 1)^4 \cdot 2 = 10(2x + 1)^4$$</div></li><li><p><span class="kz">$x = 0$ қоямыз: $(2 \cdot 0 + 1)^4 = 1$.</span><span class="ru">Подставляем $x = 0$: $(2 \cdot 0 + 1)^4 = 1$.</span></p><div class="f">$$f'(0) = 10 \cdot 1 = 10$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $10$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Туындыны тап:</span><span class="ru">Найдите производную:</span> $y = x^5$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$x^4$</li><li>$5x^4$</li><li>$5x^6$</li><li>$\dfrac{x^6}{6}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дәрежені түсіріп, 1-ді азайтамыз.</span><span class="ru">Сносим степень, вычитаем 1.</span></p><div class="f">$$(x^5)' = 5x^4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text">$f(x) = 4x^3 - x$. $f'(1) = ?$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$11$</li><li>$3$</li><li>$12$</li><li>$13$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Туынды:</span><span class="ru">Производная:</span></p><div class="f">$$f'(x) = 12x^2 - 1$$</div></li><li><p><span class="kz">$x = 1$ қоямыз.</span><span class="ru">Подставляем $x = 1$.</span></p><div class="f">$$f'(1) = 12 - 1 = 11$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Туындыны тап:</span><span class="ru">Найдите производную:</span> $y = x e^x$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$e^x$</li><li>$x e^x$</li><li>$e^x(x + 1)$</li><li>$e^x(x - 1)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көбейтінді: $u = x$, $v = e^x$; $u' = 1$, $v' = e^x$.</span><span class="ru">Произведение: $u = x$, $v = e^x$; $u' = 1$, $v' = e^x$.</span></p><div class="f">$$y' = 1 \cdot e^x + x \cdot e^x$$</div></li><li><p><span class="kz">$e^x$-ті жақша сыртына шығарамыз.</span><span class="ru">Выносим $e^x$ за скобку.</span></p><div class="f">$$e^x(1 + x)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Туындыны тап:</span><span class="ru">Найдите производную:</span> $y = \sin 3x$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\cos 3x$</li><li>$-3\cos 3x$</li><li>$3\sin 3x$</li><li>$3\cos 3x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Күрделі функция: синустың туындысы — косинус, ішкі $3x$-тің туындысы — 3.</span><span class="ru">Сложная функция: производная синуса — косинус, производная внутренней $3x$ — 3.</span></p><div class="f">$$(\sin 3x)' = \cos 3x \cdot 3 = 3\cos 3x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Туындыны тап:</span><span class="ru">Найдите производную:</span> $y = \dfrac{1}{x^2}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$-\dfrac{2}{x^3}$</li><li>$\dfrac{2}{x^3}$</li><li>$-\dfrac{1}{x^3}$</li><li>$-\dfrac{2}{x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{1}{x^2} = x^{-2}$. Дәрежені түсіреміз: $-2 - 1 = -3$.</span><span class="ru">$\dfrac{1}{x^2} = x^{-2}$. Сносим степень: $-2 - 1 = -3$.</span></p><div class="f">$$(x^{-2})' = -2x^{-3} = -\dfrac{2}{x^3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Нүкте $s(t) = t^3 - 3t^2 + 5$ заңы бойынша қозғалады ($s$ — метр, $t$ — секунд). $t = 3$ с кезіндегі жылдамдығы:</span><span class="ru">Точка движется по закону $s(t) = t^3 - 3t^2 + 5$ ($s$ — метры, $t$ — секунды). Скорость в момент $t = 3$ с:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$5$ <span class="kz">м/с</span><span class="ru">м/с</span></li><li>$9$ <span class="kz">м/с</span><span class="ru">м/с</span></li><li>$27$ <span class="kz">м/с</span><span class="ru">м/с</span></li><li>$18$ <span class="kz">м/с</span><span class="ru">м/с</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жылдамдық — жолдың туындысы.</span><span class="ru">Скорость — производная пути.</span></p><div class="f">$$v(t) = s'(t) = 3t^2 - 6t$$</div></li><li><p><span class="kz">$t = 3$ қоямыз.</span><span class="ru">Подставляем $t = 3$.</span></p><div class="f">$$v(3) = 27 - 18 = 9\ \text{м/с}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Туындыны тап:</span><span class="ru">Найдите производную:</span> $y = \ln(x^2 + 1)$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{1}{x^2 + 1}$</li><li>$2x\ln(x^2 + 1)$</li><li>$\dfrac{2x}{x^2 + 1}$</li><li>$\dfrac{x}{x^2 + 1}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Күрделі функция: $(\ln u)' = \dfrac{1}{u} \cdot u'$, мұнда $u = x^2 + 1$, $u' = 2x$.</span><span class="ru">Сложная функция: $(\ln u)' = \dfrac{1}{u} \cdot u'$, здесь $u = x^2 + 1$, $u' = 2x$.</span></p><div class="f">$$\dfrac{1}{x^2 + 1} \cdot 2x = \dfrac{2x}{x^2 + 1}$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = 4x^{4}$</span><span class="ru">Найдите производную: $y = 4x^{4}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4x^{3}$</li><li>$16x^{4}$</li><li>$\dfrac{4}{5}x^{5}$</li><li>$16x^{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: дәрежені алдына түсіреміз, дәрежеден 1 азайтамыз. Сан көбейткіш сақталады.</span><span class="ru">Правило: сносим степень вперёд, из степени вычитаем 1. Числовой множитель сохраняется.</span></p><div class="f">$$(4x^{4})' = 4 \cdot 4x^{3} = 16x^{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = 5x^{4}$</span><span class="ru">Найдите производную: $y = 5x^{4}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$20x^{4}$</li><li>$x^{5}$</li><li>$5x^{3}$</li><li>$20x^{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: дәрежені алдына түсіреміз, дәрежеден 1 азайтамыз. Сан көбейткіш сақталады.</span><span class="ru">Правило: сносим степень вперёд, из степени вычитаем 1. Числовой множитель сохраняется.</span></p><div class="f">$$(5x^{4})' = 5 \cdot 4x^{3} = 20x^{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$f(x) = 2x^3 + 3x^2 - 4x + 2$. $\ f'(-1) = ?$</span><span class="ru">$f(x) = 2x^3 + 3x^2 - 4x + 2$. $\ f'(-1) = ?$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-3$</li><li>$7$</li><li>$-4$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің туындысын табамыз; тұрақты санның туындысы 0.</span><span class="ru">Находим производную каждого члена; производная числа равна 0.</span></p><div class="f">$$f'(x) = 6x^2 + 6x - 4$$</div></li><li><p><span class="kz">$x = -1$ қоямыз.</span><span class="ru">Подставляем $x = -1$.</span></p><div class="f">$$f'(-1) = -4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = x\ln x$</span><span class="ru">Найдите производную: $y = x\ln x$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\ln x + 1$</li><li>$\dfracx$</li><li>$\ln x$</li><li>$x + \ln x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұл екі функцияның көбейтіндісі. Ереже: $(uv)' = u'v + uv'$.</span><span class="ru">Это произведение двух функций. Правило: $(uv)' = u'v + uv'$.</span></p><div class="f">$$u = x,\ v = \ln x:\quad u' = 1,\ v' = \dfracx$$</div></li><li><p><span class="kz">Формулаға қойып, ықшамдаймыз.</span><span class="ru">Подставляем в формулу и упрощаем.</span></p><div class="f">$$y' = \ln x + 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = (4x - 5)^{3}$</span><span class="ru">Найдите производную: $y = (4x - 5)^{3}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$3(4x - 5)^{2}$</li><li>$12(4x - 5)^{3}$</li><li>$4(4x - 5)^{2}$</li><li>$12(4x - 5)^{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Күрделі функция: сыртқы — дәреже, ішкі — жақша. Алдымен сыртқысының туындысы (іші өзгермейді).</span><span class="ru">Сложная функция: внешняя — степень, внутренняя — скобка. Сначала производная внешней (внутренность не трогаем).</span></p><div class="f">$$3(4x - 5)^{2}$$</div></li><li><p><span class="kz">Ішкі функцияның туындысына көбейтеміз: $(4x - 5)' = 4$.</span><span class="ru">Умножаем на производную внутренней: $(4x - 5)' = 4$.</span></p><div class="f">$$y' = 3(4x - 5)^{2} \cdot 4 = 12(4x - 5)^{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = \cos 4x$</span><span class="ru">Найдите производную: $y = \cos 4x$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$4\sin 4x$</li><li>$-4\sin 4x$</li><li>$4\cos 4x$</li><li>$-\sin 4x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$(\cos u)' = -\sin u \cdot u'$ (минус!), $u' = 4$.</span><span class="ru">$(\cos u)' = -\sin u \cdot u'$ (минус!), $u' = 4$.</span></p><div class="f">$$y' = -4\sin 4x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$f(x) = 6\sqrt x$. $\ f'(25) = ?$</span><span class="ru">$f(x) = 6\sqrt x$. $\ f'(25) = ?$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{3}{5}$</li><li>$15$</li><li>$\dfrac{6}{5}$</li><li>$\dfrac{1}{10}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\sqrt x = x^{\frac12}$, туындысы:</span><span class="ru">$\sqrt x = x^{\frac12}$, производная:</span></p><div class="f">$$f'(x) = 6\cdot\dfrac{1}{2\sqrt x}$$</div></li><li><p><span class="kz">$x = 25$ қоямыз: $\sqrt{25} = 5$.</span><span class="ru">Подставляем $x = 25$: $\sqrt{25} = 5$.</span></p><div class="f">$$f'(25) = \dfrac{6}{2 \cdot 5} = \dfrac{3}{5}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$f(x) = x^3 + x^2 - 4x - 5$. $\ f'(1) = ?$</span><span class="ru">$f(x) = x^3 + x^2 - 4x - 5$. $\ f'(1) = ?$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$1$</li><li>$-7$</li><li>$2$</li><li>$-1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің туындысын табамыз; тұрақты санның туындысы 0.</span><span class="ru">Находим производную каждого члена; производная числа равна 0.</span></p><div class="f">$$f'(x) = 3x^2 + 2x - 4$$</div></li><li><p><span class="kz">$x = 1$ қоямыз.</span><span class="ru">Подставляем $x = 1$.</span></p><div class="f">$$f'(1) = 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = (3x - 1)^{6}$</span><span class="ru">Найдите производную: $y = (3x - 1)^{6}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$18(3x - 1)^{5}$</li><li>$18(3x - 1)^{6}$</li><li>$3(3x - 1)^{5}$</li><li>$6(3x - 1)^{5}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Күрделі функция: сыртқы — дәреже, ішкі — жақша. Алдымен сыртқысының туындысы (іші өзгермейді).</span><span class="ru">Сложная функция: внешняя — степень, внутренняя — скобка. Сначала производная внешней (внутренность не трогаем).</span></p><div class="f">$$6(3x - 1)^{5}$$</div></li><li><p><span class="kz">Ішкі функцияның туындысына көбейтеміз: $(3x - 1)' = 3$.</span><span class="ru">Умножаем на производную внутренней: $(3x - 1)' = 3$.</span></p><div class="f">$$y' = 6(3x - 1)^{5} \cdot 3 = 18(3x - 1)^{5}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = \cos 2x$</span><span class="ru">Найдите производную: $y = \cos 2x$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$2\cos 2x$</li><li>$2\sin 2x$</li><li>$-\sin 2x$</li><li>$-2\sin 2x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$(\cos u)' = -\sin u \cdot u'$ (минус!), $u' = 2$.</span><span class="ru">$(\cos u)' = -\sin u \cdot u'$ (минус!), $u' = 2$.</span></p><div class="f">$$y' = -2\sin 2x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$f(x) = 2\sqrt x$. $\ f'(9) = ?$</span><span class="ru">$f(x) = 2\sqrt x$. $\ f'(9) = ?$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{2}{3}$</li><li>$\dfrac{1}{3}$</li><li>$\dfrac{1}{6}$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\sqrt x = x^{\frac12}$, туындысы:</span><span class="ru">$\sqrt x = x^{\frac12}$, производная:</span></p><div class="f">$$f'(x) = 2\cdot\dfrac{1}{2\sqrt x}$$</div></li><li><p><span class="kz">$x = 9$ қоямыз: $\sqrt{9} = 3$.</span><span class="ru">Подставляем $x = 9$: $\sqrt{9} = 3$.</span></p><div class="f">$$f'(9) = \dfrac{2}{2 \cdot 3} = \dfrac{1}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = \dfrac{-x + 2}{x - 3}$</span><span class="ru">Найдите производную: $y = \dfrac{-x + 2}{x - 3}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{1}{x - 3}$</li><li>$\dfrac{1}{(x - 3)^2}$</li><li>$\dfrac{-1}{(x - 3)^2}$</li><li>$\dfrac{5}{(x - 3)^2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлінді ережесі: $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$. Мұнда $u' = -1$, $v' = 1$.</span><span class="ru">Правило частного: $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$. Здесь $u' = -1$, $v' = 1$.</span></p><div class="f">$$y' = \dfrac{-1(x - 3) - 1(-x + 2)}{(x - 3)^2}$$</div></li><li><p><span class="kz">Алымдағы жақшаларды ашамыз — $x$-тер жойылады.</span><span class="ru">Раскрываем скобки в числителе — $x$ сокращаются.</span></p><div class="f">$$y' = \dfrac{1}{(x - 3)^2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Нүкте $s(t) = 2t^3 + t^2$ заңы бойынша қозғалады. $t = 2$ кезіндегі жылдамдығы:</span><span class="ru">Точка движется по закону $s(t) = 2t^3 + t^2$. Скорость при $t = 2$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$20$</li><li>$31$</li><li>$28$</li><li>$26$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жылдамдық — жолдың туындысы.</span><span class="ru">Скорость — производная пути.</span></p><div class="f">$$v(t) = s'(t) = 6t^2 + 2t$$</div></li><li><p><span class="kz">$t = 2$ қоямыз.</span><span class="ru">Подставляем $t = 2$.</span></p><div class="f">$$v(2) = 28$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$f(x) = \sqrt[3]{x}$. $\ f'(27) = ?$</span><span class="ru">$f(x) = \sqrt[3]{x}$. $\ f'(27) = ?$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$9$</li><li>$\dfrac{1}{27}$</li><li>$-\dfrac{1}{27}$</li><li>$\dfrac{2}{27}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дәреже түрінде жазамыз.</span><span class="ru">Записываем как степень.</span></p><div class="f">$$\sqrt[3]{x} = x^{\frac{1}{3}}$$</div></li><li><p><span class="kz">Дәреже ережесі бөлшек дәрежеге де жарайды.</span><span class="ru">Правило степени работает и для дробной степени.</span></p><div class="f">$$f'(x) = \dfrac{1}{3}x^{-\frac{2}{3}}$$</div></li><li><p><span class="kz">$x = 27 = 3^{3}$ қоямыз.</span><span class="ru">Подставляем $x = 27 = 3^{3}$.</span></p><div class="f">$$f'(27) = \dfrac{1}{3} \cdot 3^{-2} = \dfrac{1}{27}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Туындыны тап: $y = \dfrac{2x + 5}{x - 1}$</span><span class="ru">Найдите производную: $y = \dfrac{2x + 5}{x - 1}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{-7}{(x - 1)^2}$</li><li>$\dfrac{7}{(x - 1)^2}$</li><li>$\dfrac{3}{(x - 1)^2}$</li><li>$\dfrac{-7}{x - 1}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлінді ережесі: $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$. Мұнда $u' = 2$, $v' = 1$.</span><span class="ru">Правило частного: $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$. Здесь $u' = 2$, $v' = 1$.</span></p><div class="f">$$y' = \dfrac{2(x - 1) - 1(2x + 5)}{(x - 1)^2}$$</div></li><li><p><span class="kz">Алымдағы жақшаларды ашамыз — $x$-тер жойылады.</span><span class="ru">Раскрываем скобки в числителе — $x$ сокращаются.</span></p><div class="f">$$y' = \dfrac{-7}{(x - 1)^2}$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ — «Туынды» тарауы; 11 сынып (Әбылқасымова) — §13 «Нақты көрсеткішті дәрежелік функцияның туындысы мен интегралы», §22.</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН — глава «Производная»; 11 класс (Әбылқасымова) — §13 «Производная и интеграл степенной функции с действительным показателем», §22.</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

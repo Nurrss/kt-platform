@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="06">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> дәреже және квадрат түбір (<a href="00.html">00-тақырып</a>, 3 және 4-бөлімдер).</p>
+  <p class="ru"><b>Сначала вспомни:</b> степень и квадратный корень (<a href="00.html">тема 00</a>, разделы 3 и 4).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: текше</span><span class="ru">Пример из жизни: кубик</span></div>
+  <p class="kz">Квадрат түбір шаршының ауданынан қабырғасын табады: аудан 25 → қабырға 5. <b>Куб түбір</b> текшенің көлемінен қырын табады: көлемі 27 текшенің қыры қанша? $3 \cdot 3 \cdot 3 = 27$, демек $\sqrt[3]{27} = 3$. Жалпы, $\sqrt[n]{a}$ сұрағы: «қандай санды өзіне $n$ рет көбейтсек, $a$ шығады?»</p>
+  <p class="ru">Квадратный корень находит сторону квадрата по площади: площадь 25 → сторона 5. <b>Кубический корень</b> находит ребро куба по объёму: какое ребро у куба объёмом 27? $3 \cdot 3 \cdot 3 = 27$, значит $\sqrt[3]{27} = 3$. В общем случае $\sqrt[n]{a}$ спрашивает: «какое число, умноженное на себя $n$ раз, даёт $a$?»</p>
+</div>
+<ol class="steps kz">
+  <li>$\sqrt[4]{16}$: қай сан 4 рет көбейткенде 16 береді? $2 \cdot 2 \cdot 2 \cdot 2 = 16$. Жауабы 2.</li>
+  <li><b>Неге $\sqrt{-4}$ жоқ?</b> Кез келген санды өзіне <b>жұп</b> рет көбейтсек, нәтиже теріс болмайды: $(-2) \cdot (-2) = 4$. Сондықтан жұп дәрежелі түбір теріс саннан алынбайды.</li>
+  <li><b>Ал $\sqrt[3]{-8}$ бар!</b> $(-2) \cdot (-2) \cdot (-2) = -8$. Тақ дәрежеде минус сақталады, сондықтан $\sqrt[3]{-8} = -2$.</li>
+  <li><b>Қасиеттер</b> сандармен: $\sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3 = 6$, ал $\sqrt[3]{8 \cdot 27} = \sqrt[3]{216} = 6$ — бірдей! Демек түбірлерді көбейтуге/біріктіруге болады.</li>
+  <li><b>Тұзақ:</b> $\sqrt{(-3)^2} = \sqrt9 = 3$, ал $-3$ емес. Сондықтан $\sqrt{x^2} = |x|$.</li>
+</ol>
+<ol class="steps ru">
+  <li>$\sqrt[4]{16}$: какое число, умноженное 4 раза, даёт 16? $2 \cdot 2 \cdot 2 \cdot 2 = 16$. Ответ 2.</li>
+  <li><b>Почему нет $\sqrt{-4}$?</b> Если умножить любое число на себя <b>чётное</b> число раз, отрицательного не получится: $(-2) \cdot (-2) = 4$. Поэтому корень чётной степени из отрицательного числа не извлекается.</li>
+  <li><b>А $\sqrt[3]{-8}$ есть!</b> $(-2) \cdot (-2) \cdot (-2) = -8$. В нечётной степени минус сохраняется, поэтому $\sqrt[3]{-8} = -2$.</li>
+  <li><b>Свойства</b> на числах: $\sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3 = 6$, а $\sqrt[3]{8 \cdot 27} = \sqrt[3]{216} = 6$ — одинаково! Значит, корни можно перемножать и объединять.</li>
+  <li><b>Ловушка:</b> $\sqrt{(-3)^2} = \sqrt9 = 3$, а не $-3$. Поэтому $\sqrt{x^2} = |x|$.</li>
+</ol>
+<p class="kz">Жатқа: $\sqrt[3]{8} = 2$, $\sqrt[3]{27} = 3$, $\sqrt[3]{64} = 4$, $\sqrt[3]{125} = 5$, $\sqrt[4]{16} = 2$, $\sqrt[4]{81} = 3$, $\sqrt[5]{32} = 2$.</p>
+<p class="ru">Наизусть: $\sqrt[3]{8} = 2$, $\sqrt[3]{27} = 3$, $\sqrt[3]{64} = 4$, $\sqrt[3]{125} = 5$, $\sqrt[4]{16} = 2$, $\sqrt[4]{81} = 3$, $\sqrt[5]{32} = 2$.</p>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\sqrt[3]{1000} = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$10 \cdot 10 \cdot 10 = 1000 \Rightarrow 10$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>$a$ санының <b>$n$-ші дәрежелі түбірі</b> деп $n$-ші дәрежесі $a$-ға тең болатын $b$ санын айтады: $\sqrt[n]{a} = b \iff b^n = a$.</p>
+  <ul>
+    <li><b>$n$ жұп</b> болса: түбір тек $a \ge 0$ үшін анықталған және өзі де теріс емес. Мысалы, $\sqrt[4]{16} = 2$ (ал $-2$ емес), $\sqrt[4]{-16}$ — мағынасы жоқ.</li>
+    <li><b>$n$ тақ</b> болса: түбір кез келген $a$ үшін бар: $\sqrt[3]{-27} = -3$, жалпы $\sqrt[n]{-a} = -\sqrt[n]{a}$.</li>
+  </ul>
+</div>
+<div class="ru">
+  <p><b>Корнем $n$-й степени</b> из числа $a$ называют число $b$, $n$-я степень которого равна $a$: $\sqrt[n]{a} = b \iff b^n = a$.</p>
+  <ul>
+    <li><b>$n$ чётное</b>: корень определён только при $a \ge 0$ и сам неотрицателен. Например, $\sqrt[4]{16} = 2$ (а не $-2$), $\sqrt[4]{-16}$ — не имеет смысла.</li>
+    <li><b>$n$ нечётное</b>: корень существует при любом $a$: $\sqrt[3]{-27} = -3$, в общем виде $\sqrt[n]{-a} = -\sqrt[n]{a}$.</li>
+  </ul>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Төменде $a \ge 0$, $b \ge 0$:</span><span class="ru">Ниже $a \ge 0$, $b \ge 0$:</span></li>
+    <li>$\sqrt[n]{ab} = \sqrt[n]{a} \cdot \sqrt[n]{b}$, $\quad \sqrt[n]{\dfrac{a}{b}} = \dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}\ (b \ne 0)$</li>
+    <li>$\left(\sqrt[n]{a}\right)^k = \sqrt[n]{a^k}$, $\quad \sqrt[n]{\sqrt[k]{a}} = \sqrt[nk]{a}$</li>
+    <li>$\sqrt[nk]{a^{mk}} = \sqrt[n]{a^m}$ <span class="kz">(түбір көрсеткіші мен дәреже көрсеткішін бірдей санға қысқартуға болады)</span><span class="ru">(показатели корня и степени можно сокращать на одно число)</span></li>
+    <li>$\sqrt[n]{a^n} = |a|$, <span class="kz">егер $n$ жұп;</span><span class="ru">если $n$ чётное;</span> $\ \sqrt[n]{a^n} = a$, <span class="kz">егер $n$ тақ</span><span class="ru">если $n$ нечётное</span></li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\sqrt[4]{16 \cdot 81}$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Көбейтіндінің түбірі = түбірлердің көбейтіндісі. Сондықтан бір үлкен түбірді екі кішіге бөлеміз.</span><span class="ru">Корень произведения = произведение корней. Поэтому разбиваем один большой корень на два маленьких.</span></p><div class="f">$$\sqrt[4]{16 \cdot 81} = \sqrt[4]{16} \cdot \sqrt[4]{81}$$</div></li><li><p><span class="kz">$\sqrt[4]{16}$: қай санды 4 рет көбейтсек 16 шығады? $2 \cdot 2 \cdot 2 \cdot 2 = 16$.</span><span class="ru">$\sqrt[4]{16}$: какое число, умноженное 4 раза, даёт 16? $2 \cdot 2 \cdot 2 \cdot 2 = 16$.</span></p><div class="f">$$\sqrt[4]{16} = 2$$</div></li><li><p><span class="kz">$\sqrt[4]{81}$: $3 \cdot 3 \cdot 3 \cdot 3 = 81$.</span><span class="ru">$\sqrt[4]{81}$: $3 \cdot 3 \cdot 3 \cdot 3 = 81$.</span></p><div class="f">$$\sqrt[4]{81} = 3$$</div></li><li><p><span class="kz">Көбейтеміз.</span><span class="ru">Перемножаем.</span></p><div class="f">$$2 \cdot 3 = 6$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $6$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $\sqrt[3]{9 + \sqrt{17}} \cdot \sqrt[3]{9 - \sqrt{17}}$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлек-бөлек есептеу қиын. Бірақ түбірлердің көрсеткіштері бірдей (3), сондықтан оларды бір түбірге біріктіре аламыз.</span><span class="ru">По отдельности считать трудно. Но показатели корней одинаковые (3), поэтому их можно объединить под один корень.</span></p><div class="f">$$\sqrt[3]{(9 + \sqrt{17})(9 - \sqrt{17})}$$</div></li><li><p><span class="kz">Жақшаларда — квадраттар айырмасы: $(a + b)(a - b) = a^2 - b^2$. Сонда түбір жоғалады.</span><span class="ru">В скобках — разность квадратов: $(a + b)(a - b) = a^2 - b^2$. Тогда корень исчезает.</span></p><div class="f">$$(9 + \sqrt{17})(9 - \sqrt{17}) = 81 - 17 = 64$$</div></li><li><p><span class="kz">Енді $\sqrt[3]{64}$: $4 \cdot 4 \cdot 4 = 64$.</span><span class="ru">Теперь $\sqrt[3]{64}$: $4 \cdot 4 \cdot 4 = 64$.</span></p><div class="f">$$\sqrt[3]{64} = 4$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал.</span><span class="ru">Пример 3.</span> $\sqrt{(2 - \sqrt5)^2}$</div>
+  <p class="kz">Ықшамда.</p>
+  <p class="ru">Упростите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Ереже: квадраттың түбірі — модуль (санның «минуссыз» мәні).</span><span class="ru">Правило: корень из квадрата — это модуль (значение числа «без минуса»).</span></p><div class="f">$$\sqrt{a^2} = |a|$$</div></li><li><p><span class="kz">Жақша ішіндегі сан оң ба, теріс пе? $\sqrt5 \approx 2{,}24$, ал $2 - 2{,}24 < 0$. Демек теріс.</span><span class="ru">Число в скобке положительное или отрицательное? $\sqrt5 \approx 2{,}24$, а $2 - 2{,}24 < 0$. Значит, отрицательное.</span></p><div class="f">$$2 - \sqrt5 < 0$$</div></li><li><p><span class="kz">Теріс санның модулі — сол сан минус таңбасымен, яғни таңбаларын ауыстырамыз.</span><span class="ru">Модуль отрицательного числа — это то же число со знаком минус, то есть меняем знаки.</span></p><div class="f">$$|2 - \sqrt5| = -(2 - \sqrt5) = \sqrt5 - 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt5 - 2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал.</span><span class="ru">Пример 4.</span> $\sqrt[6]{8}$ <span class="kz">өрнегін ықшамда</span><span class="ru">упростите</span></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">8-ді 2-нің дәрежесі ретінде жазамыз: $8 = 2^3$.</span><span class="ru">Записываем 8 как степень двойки: $8 = 2^3$.</span></p><div class="f">$$\sqrt[6]{8} = \sqrt[6]{2^3}$$</div></li><li><p><span class="kz">Түбір көрсеткіші (6) мен дәреже көрсеткішін (3) бір санға (3-ке) қысқартуға болады — бөлшекті қысқартқан сияқты.</span><span class="ru">Показатель корня (6) и показатель степени (3) можно сократить на одно число (на 3) — как дробь.</span></p><div class="f">$$\sqrt[6]{2^3} = \sqrt[2]{2^1} = \sqrt2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt2$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>$\sqrt[4]{16} = \pm 2$ деп жазу. Арифметикалық түбір әрқашан теріс емес.</li>
+    <li>$\sqrt{x^2} = x$ деп жазу. Дұрысы: $|x|$.</li>
+    <li>$\sqrt{a + b} = \sqrt a + \sqrt b$ деп есептеу — бұл қате. Мысалы, $\sqrt{9 + 16} = 5$, бірақ $3 + 4 = 7$.</li>
+  </ul>
+  <ul class="ru">
+    <li>Пишут $\sqrt[4]{16} = \pm 2$. Арифметический корень всегда неотрицателен.</li>
+    <li>Пишут $\sqrt{x^2} = x$. Правильно: $|x|$.</li>
+    <li>Считают $\sqrt{a + b} = \sqrt a + \sqrt b$ — это неверно. Например, $\sqrt{9 + 16} = 5$, но $3 + 4 = 7$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\sqrt[3]{64}$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: қай санды 3 рет көбейтсек 64 шығады? Байқап көреміз: $3^3 = 27$ — аз, $4^3 = 64$ — дәл!</span><span class="ru">Вопрос: какое число, умноженное 3 раза, даёт 64? Пробуем: $3^3 = 27$ — мало, $4^3 = 64$ — точно!</span></p><div class="f">$$4 \cdot 4 \cdot 4 = 64$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\sqrt[4]{625}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Қай санды 4 рет көбейтсек 625 шығады? 625 саны 5-ке аяқталады — 5-ті байқаймыз.</span><span class="ru">Какое число, умноженное 4 раза, даёт 625? 625 оканчивается на 5 — пробуем 5.</span></p><div class="f">$$5 \cdot 5 = 25, \quad 25 \cdot 5 = 125, \quad 125 \cdot 5 = 625$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\sqrt[5]{-32}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбір дәрежесі тақ (5), сондықтан теріс саннан да алынады. Минусты сыртқа шығарамыз.</span><span class="ru">Степень корня нечётная (5), поэтому корень извлекается и из отрицательного числа. Выносим минус.</span></p><div class="f">$$\sqrt[5]{-32} = -\sqrt[5]{32}$$</div></li><li><p><span class="kz">$2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$.</span><span class="ru">$2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$.</span></p><div class="f">$$-\sqrt[5]{32} = -2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\sqrt3 \cdot \sqrt{12}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбірлерді бір түбірге біріктіреміз.</span><span class="ru">Объединяем корни под один.</span></p><div class="f">$$\sqrt3 \cdot \sqrt{12} = \sqrt{3 \cdot 12} = \sqrt{36}$$</div></li><li><p><span class="kz">$6 \cdot 6 = 36$.</span><span class="ru">$6 \cdot 6 = 36$.</span></p><div class="f">$$\sqrt{36} = 6$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $6$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөліндінің түбірі = түбірлердің бөліндісі. Керісінше де болады — біріктіреміз.</span><span class="ru">Корень частного = частное корней. Работает и обратно — объединяем.</span></p><div class="f">$$\dfrac{\sqrt[3]{54}}{\sqrt[3]{2}} = \sqrt[3]{\dfrac{54}{2}} = \sqrt[3]{27}$$</div></li><li><p><span class="kz">$3 \cdot 3 \cdot 3 = 27$.</span><span class="ru">$3 \cdot 3 \cdot 3 = 27$.</span></p><div class="f">$$\sqrt[3]{27} = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$\sqrt[3]{-0{,}001}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбір дәрежесі тақ — минус сыртқа шығады.</span><span class="ru">Степень корня нечётная — минус выносится.</span></p><div class="f">$$\sqrt[3]{-0{,}001} = -\sqrt[3]{0{,}001}$$</div></li><li><p><span class="kz">$0{,}1 \cdot 0{,}1 \cdot 0{,}1 = 0{,}001$ (үтірден кейін 3 таңба).</span><span class="ru">$0{,}1 \cdot 0{,}1 \cdot 0{,}1 = 0{,}001$ (3 знака после запятой).</span></p><div class="f">$$-\sqrt[3]{0{,}001} = -0{,}1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-0{,}1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$\sqrt{(1 - \sqrt2)^2} + 1$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Квадраттың түбірі — модуль.</span><span class="ru">Корень из квадрата — модуль.</span></p><div class="f">$$\sqrt{(1 - \sqrt2)^2} = |1 - \sqrt2|$$</div></li><li><p><span class="kz">$\sqrt2 \approx 1{,}41 > 1$, сондықтан $1 - \sqrt2$ теріс. Модуль таңбаларды ауыстырады.</span><span class="ru">$\sqrt2 \approx 1{,}41 > 1$, поэтому $1 - \sqrt2$ отрицательно. Модуль меняет знаки.</span></p><div class="f">$$|1 - \sqrt2| = \sqrt2 - 1$$</div></li><li><p><span class="kz">1-ді қосамыз.</span><span class="ru">Прибавляем 1.</span></p><div class="f">$$\sqrt2 - 1 + 1 = \sqrt2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$\sqrt{7 + 4\sqrt3}$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Айла: түбір астындағы $7 + 4\sqrt3$ қандай да бір $(a + b)^2$ болуы мүмкін. $(a + b)^2 = a^2 + 2ab + b^2$. Ортаңғы мүше $4\sqrt3 = 2 \cdot 2 \cdot \sqrt3$, демек $a = 2$, $b = \sqrt3$ деп байқаймыз.</span><span class="ru">Приём: $7 + 4\sqrt3$ под корнем может быть каким-то $(a + b)^2$. $(a + b)^2 = a^2 + 2ab + b^2$. Средний член $4\sqrt3 = 2 \cdot 2 \cdot \sqrt3$, значит пробуем $a = 2$, $b = \sqrt3$.</span></p></li><li><p><span class="kz">Тексереміз.</span><span class="ru">Проверяем.</span></p><div class="f">$$(2 + \sqrt3)^2 = 4 + 4\sqrt3 + 3 = 7 + 4\sqrt3 \;\checkmark$$</div></li><li><p><span class="kz">Демек түбір астында толық квадрат. $2 + \sqrt3 > 0$, модуль керек емес.</span><span class="ru">Значит, под корнем полный квадрат. $2 + \sqrt3 > 0$, модуль не нужен.</span></p><div class="f">$$\sqrt{(2 + \sqrt3)^2} = 2 + \sqrt3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2 + \sqrt3$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\sqrt[4]{81}$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$9$</li><li>$3$</li><li>$\pm 3$</li><li>$27$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қай санды 4 рет көбейтсек 81 шығады? $3 \cdot 3 \cdot 3 \cdot 3 = 81$.</span><span class="ru">Какое число, умноженное 4 раза, даёт 81? $3 \cdot 3 \cdot 3 \cdot 3 = 81$.</span></p><div class="f">$$\sqrt[4]{81} = 3$$</div></li><li><p><span class="kz">Жұп дәрежелі түбір әрқашан теріс емес, сондықтан $\pm 3$ емес, тек $3$.</span><span class="ru">Корень чётной степени всегда неотрицателен, поэтому не $\pm 3$, а только $3$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\sqrt[3]{-125}$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$5$</li><li><span class="kz">мағынасы жоқ</span><span class="ru">не имеет смысла</span></li><li>$-5$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тақ дәреже — минус сақталады: $(-5)^3 = -125$.</span><span class="ru">Нечётная степень — минус сохраняется: $(-5)^3 = -125$.</span></p><div class="f">$$\sqrt[3]{-125} = -5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\sqrt[3]{2} \cdot \sqrt[3]{4}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$2$</li><li>$\sqrt[3]{6}$</li><li>$8$</li><li>$6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бір түбірге біріктіреміз.</span><span class="ru">Объединяем под один корень.</span></p><div class="f">$$\sqrt[3]{2 \cdot 4} = \sqrt[3]{8} = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\sqrt[5]{32 \cdot 243}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$5$</li><li>$12$</li><li>$30$</li><li>$6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Екі түбірге бөлеміз.</span><span class="ru">Разбиваем на два корня.</span></p><div class="f">$$\sqrt[5]{32} \cdot \sqrt[5]{243} = 2 \cdot 3 = 6$$</div></li><li><p><span class="kz">Тексеру: $2^5 = 32$, $3^5 = 243$.</span><span class="ru">Проверка: $2^5 = 32$, $3^5 = 243$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\sqrt{\sqrt{256}}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$16$</li><li>$4$</li><li>$2$</li><li>$8$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбірдің ішіндегі түбір — көрсеткіштер көбейтіледі: $2 \cdot 2 = 4$.</span><span class="ru">Корень из корня — показатели перемножаются: $2 \cdot 2 = 4$.</span></p><div class="f">$$\sqrt{\sqrt{256}} = \sqrt[4]{256}$$</div></li><li><p><span class="kz">$4^4 = 256$. Немесе қадамдап: $\sqrt{256} = 16$, $\sqrt{16} = 4$.</span><span class="ru">$4^4 = 256$. Или по шагам: $\sqrt{256} = 16$, $\sqrt{16} = 4$.</span></p><div class="f">$$4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Ықшамда:</span><span class="ru">Упростите:</span> $\sqrt{(3 - \sqrt{10})^2}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$3 - \sqrt{10}$</li><li>$13$</li><li>$\sqrt{10} - 3$</li><li>$3 + \sqrt{10}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Квадраттың түбірі — модуль. $\sqrt{10} \approx 3{,}16 > 3$, сондықтан жақша ішіндегі сан теріс.</span><span class="ru">Корень из квадрата — модуль. $\sqrt{10} \approx 3{,}16 > 3$, поэтому число в скобке отрицательное.</span></p><div class="f">$$|3 - \sqrt{10}| = \sqrt{10} - 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$x < 0$ болғанда ықшамда:</span><span class="ru">Упростите при $x < 0$:</span> $\sqrt[4]{x^4}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$x$</li><li>$-x$</li><li>$x^2$</li><li>$\pm x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жұп дәрежелі түбір: $\sqrt[4]{x^4} = |x|$.</span><span class="ru">Корень чётной степени: $\sqrt[4]{x^4} = |x|$.</span></p></li><li><p><span class="kz">$x < 0$ болса, модуль таңбаны ауыстырады: $|x| = -x$ (мысалы $x = -2$: $|-2| = 2 = -(-2)$).</span><span class="ru">При $x < 0$ модуль меняет знак: $|x| = -x$ (например, $x = -2$: $|-2| = 2 = -(-2)$).</span></p><div class="f">$$\sqrt[4]{x^4} = -x$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt[3]{125}$</span><span class="ru">Вычислите: $\sqrt[3]{125}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\pm 5$</li><li>$6$</li><li>$5$</li><li>$-5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: қай санды өзіне $3$ рет көбейтсек $125$ шығады?</span><span class="ru">Вопрос: какое число, умноженное на себя $3$ раз, даёт $125$?</span></p><div class="f">$$(5)^3 = 125$$</div></li><li><p><span class="kz">Жұп дәрежелі түбір әрқашан теріс емес; тақ дәрежеде минус сақталады.</span><span class="ru">Корень чётной степени всегда неотрицателен; при нечётной степени минус сохраняется.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt[3]{8}$</span><span class="ru">Вычислите: $\sqrt[3]{8}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$3$</li><li>$-2$</li><li>$2$</li><li>$\pm 2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: қай санды өзіне $3$ рет көбейтсек $8$ шығады?</span><span class="ru">Вопрос: какое число, умноженное на себя $3$ раз, даёт $8$?</span></p><div class="f">$$(2)^3 = 8$$</div></li><li><p><span class="kz">Жұп дәрежелі түбір әрқашан теріс емес; тақ дәрежеде минус сақталады.</span><span class="ru">Корень чётной степени всегда неотрицателен; при нечётной степени минус сохраняется.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt[3]{12} \cdot \sqrt[3]{18}$</span><span class="ru">Вычислите: $\sqrt[3]{12} \cdot \sqrt[3]{18}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$6$</li><li>$12$</li><li>$216$</li><li>$\sqrt[3]{30}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштері бірдей түбірлерді бір түбірге біріктіреміз.</span><span class="ru">Корни с одинаковым показателем объединяем под один.</span></p><div class="f">$$\sqrt[3]{12} \cdot \sqrt[3]{18} = \sqrt[3]{216}$$</div></li><li><p><span class="kz">$216 = 6^3$.</span><span class="ru">$216 = 6^3$.</span></p><div class="f">$$\sqrt[3]{216} = 6$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\dfrac{\sqrt[4]{243}}{\sqrt[4]{3}}$</span><span class="ru">Вычислите: $\dfrac{\sqrt[4]{243}}{\sqrt[4]{3}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$81$</li><li>$9$</li><li>$\sqrt[4]{240}$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөліндінің түбірі = түбірлердің бөліндісі — бір түбірге біріктіреміз.</span><span class="ru">Корень частного = частное корней — объединяем под один корень.</span></p><div class="f">$$\dfrac{\sqrt[4]{243}}{\sqrt[4]{3}} = \sqrt[4]{81}$$</div></li><li><p><span class="kz">$81 = 3^4$.</span><span class="ru">$81 = 3^4$.</span></p><div class="f">$$\sqrt[4]{81} = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt{-25}$</span><span class="ru">Вычислите: $\sqrt{-25}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li><span class="kz">мағынасы жоқ</span><span class="ru">не имеет смысла</span></li><li>$-5$</li><li>$\pm 5$</li><li>$5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір дәрежесі жұп ($2$). Кез келген санды жұп рет көбейтсек, нәтиже теріс болмайды.</span><span class="ru">Степень корня чётная ($2$). Любое число, умноженное на себя чётное число раз, не даёт отрицательного.</span></p><div class="f">$$(-5)^2 = 25 > 0$$</div></li><li><p><span class="kz">Демек нақты сандарда мұндай түбір жоқ.</span><span class="ru">Значит, в действительных числах такого корня нет.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt{\sqrt[3]{729}}$</span><span class="ru">Вычислите: $\sqrt{\sqrt[3]{729}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$3$</li><li>$2$</li><li>$4$</li><li>$9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбірдің ішіндегі түбір — көрсеткіштер көбейтіледі.</span><span class="ru">Корень из корня — показатели перемножаются.</span></p><div class="f">$$\sqrt{\sqrt[3]{729}} = \sqrt[6]{729}$$</div></li><li><p><span class="kz">Сол санды табамыз.</span><span class="ru">Находим это число.</span></p><div class="f">$$\sqrt[6]{729} = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt{5} \cdot \sqrt{20}$</span><span class="ru">Вычислите: $\sqrt{5} \cdot \sqrt{20}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\sqrt{25}$</li><li>$10$</li><li>$100$</li><li>$20$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштері бірдей түбірлерді бір түбірге біріктіреміз.</span><span class="ru">Корни с одинаковым показателем объединяем под один.</span></p><div class="f">$$\sqrt{5} \cdot \sqrt{20} = \sqrt{100}$$</div></li><li><p><span class="kz">$100 = 10^2$.</span><span class="ru">$100 = 10^2$.</span></p><div class="f">$$\sqrt{100} = 10$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $\dfrac{\sqrt{27}}{\sqrt{3}}$</span><span class="ru">Вычислите: $\dfrac{\sqrt{27}}{\sqrt{3}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$4$</li><li>$9$</li><li>$3$</li><li>$\sqrt{24}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөліндінің түбірі = түбірлердің бөліндісі — бір түбірге біріктіреміз.</span><span class="ru">Корень частного = частное корней — объединяем под один корень.</span></p><div class="f">$$\dfrac{\sqrt{27}}{\sqrt{3}} = \sqrt{9}$$</div></li><li><p><span class="kz">$9 = 3^2$.</span><span class="ru">$9 = 3^2$.</span></p><div class="f">$$\sqrt{9} = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\sqrt{-9}$</span><span class="ru">Вычислите: $\sqrt{-9}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\pm 3$</li><li><span class="kz">мағынасы жоқ</span><span class="ru">не имеет смысла</span></li><li>$-3$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір дәрежесі жұп ($2$). Кез келген санды жұп рет көбейтсек, нәтиже теріс болмайды.</span><span class="ru">Степень корня чётная ($2$). Любое число, умноженное на себя чётное число раз, не даёт отрицательного.</span></p><div class="f">$$(-3)^2 = 9 > 0$$</div></li><li><p><span class="kz">Демек нақты сандарда мұндай түбір жоқ.</span><span class="ru">Значит, в действительных числах такого корня нет.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Ықшамда: $\sqrt{(2 - \sqrt{26})^2}$</span><span class="ru">Упростите: $\sqrt{(2 - \sqrt{26})^2}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$22$</li><li>$2 - \sqrt{26}$</li><li>$\sqrt{26} - 2$</li><li>$2 + \sqrt{26}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Квадраттың түбірі — модуль.</span><span class="ru">Корень из квадрата — модуль.</span></p><div class="f">$$\sqrt{(2 - \sqrt{26})^2} = |2 - \sqrt{26}|$$</div></li><li><p><span class="kz">Салыстырамыз: $2^2 = 4$ және $26$. Демек $2 < \sqrt{26}$, жақша ішіндегі сан теріс.</span><span class="ru">Сравниваем: $2^2 = 4$ и $26$. Значит $2 < \sqrt{26}$, число в скобке отрицательное.</span></p></li><li><p><span class="kz">Теріс санның модулі таңбаны ауыстырады, оң санныкі — өзгертпейді.</span><span class="ru">Модуль отрицательного числа меняет знак, положительного — не меняет.</span></p><div class="f">$$\sqrt{26} - 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$x > 0$ болғанда ықшамда: $\sqrt{x^2}$</span><span class="ru">Упростите при $x > 0$: $\sqrt{x^2}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$-x$</li><li>$x^2$</li><li>$x$</li><li>$\pm x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жұп дәрежелі түбір: $\sqrt[n]{x^n} = |x|$.</span><span class="ru">Корень чётной степени: $\sqrt[n]{x^n} = |x|$.</span></p></li><li><p><span class="kz">Нәтиже:</span><span class="ru">Итог:</span></p><div class="f">$$\sqrt{x^2} = x \quad (x > 0)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Ықшамда: $\sqrt[6]{27}$</span><span class="ru">Упростите: $\sqrt[6]{27}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$2\sqrt{3}$</li><li>$\sqrt3$</li><li>$\sqrt[3]{3}$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астындағы санды дәреже етіп жазамыз.</span><span class="ru">Записываем число под корнем как степень.</span></p><div class="f">$$27 = 3^3$$</div></li><li><p><span class="kz">Түбір көрсеткіші мен дәреже көрсеткішін бір санға қысқартамыз (бөлшек сияқты).</span><span class="ru">Сокращаем показатели корня и степени на одно число (как дробь).</span></p><div class="f">$$\sqrt[6]{27} = \sqrt3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Ықшамда: $\sqrt{(5 - \sqrt{17})^2}$</span><span class="ru">Упростите: $\sqrt{(5 - \sqrt{17})^2}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$8$</li><li>$5 - \sqrt{17}$</li><li>$\sqrt{17} - 5$</li><li>$5 + \sqrt{17}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Квадраттың түбірі — модуль.</span><span class="ru">Корень из квадрата — модуль.</span></p><div class="f">$$\sqrt{(5 - \sqrt{17})^2} = |5 - \sqrt{17}|$$</div></li><li><p><span class="kz">Салыстырамыз: $5^2 = 25$ және $17$. Демек $5 > \sqrt{17}$, жақша ішіндегі сан оң.</span><span class="ru">Сравниваем: $5^2 = 25$ и $17$. Значит $5 > \sqrt{17}$, число в скобке положительное.</span></p></li><li><p><span class="kz">Теріс санның модулі таңбаны ауыстырады, оң санныкі — өзгертпейді.</span><span class="ru">Модуль отрицательного числа меняет знак, положительного — не меняет.</span></p><div class="f">$$5 - \sqrt{17}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$x < 0$ болғанда ықшамда: $\sqrt[6]{x^6}$</span><span class="ru">Упростите при $x < 0$: $\sqrt[6]{x^6}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$x$</li><li>$\pm x$</li><li>$x^2$</li><li>$-x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жұп дәрежелі түбір: $\sqrt[n]{x^n} = |x|$.</span><span class="ru">Корень чётной степени: $\sqrt[n]{x^n} = |x|$.</span></p></li><li><p><span class="kz">Нәтиже:</span><span class="ru">Итог:</span></p><div class="f">$$\sqrt[6]{x^6} = -x \quad (x < 0)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Ықшамда: $\sqrt[6]{8}$</span><span class="ru">Упростите: $\sqrt[6]{8}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$2\sqrt{2}$</li><li>$\sqrt[3]{2}$</li><li>$\sqrt2$</li><li>$2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астындағы санды дәреже етіп жазамыз.</span><span class="ru">Записываем число под корнем как степень.</span></p><div class="f">$$8 = 2^3$$</div></li><li><p><span class="kz">Түбір көрсеткіші мен дәреже көрсеткішін бір санға қысқартамыз (бөлшек сияқты).</span><span class="ru">Сокращаем показатели корня и степени на одно число (как дробь).</span></p><div class="f">$$\sqrt[6]{8} = \sqrt2$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §10 «Рационал және иррационал көрсеткішті дәрежелер».</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §10 «Степени с рациональным и иррациональным показателем».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

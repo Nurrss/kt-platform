@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="03">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> бірлік шеңбер, синус — нүктенің биіктігі, косинус — оның көлденең орны (<a href="00.html">00-тақырып</a>, 8-бөлім) және арксинус пен арккосинус (<a href="02.html">02-тақырып</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> единичную окружность, синус — высота точки, косинус — её положение по горизонтали (<a href="00.html">тема 00</a>, раздел 8), и арксинус с арккосинусом (<a href="02.html">тема 02</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: шолу дөңгелегі</span><span class="ru">Пример из жизни: колесо обозрения</span></div>
+  <p class="kz">Сен шолу дөңгелегінде отырсың. Кабинаның биіктігі айналған сайын бірдей қайталанады. Егер кабина бір сәтте жартылай биіктікте болса, ол <b>әр айналымда</b> сол биіктікте тағы болады — шексіз көп рет. Сондықтан тригонометриялық теңдеудің жауабы бір сан емес, шексіз көп сан: соңына «$+ 2\pi n$» (толық айналымдар саны) жазамыз.</p>
+  <p class="ru">Ты на колесе обозрения. Высота кабинки повторяется с каждым оборотом. Если в какой-то момент кабинка на половине высоты, она окажется там же <b>на каждом обороте</b> — бесконечно много раз. Поэтому ответ тригонометрического уравнения — не одно число, а бесконечно много: в конце пишем «$+ 2\pi n$» (число полных оборотов).</p>
+</div>
+<p class="kz">$\sin x = \dfrac12$ теңдеуін шеңберде шешейік:</p>
+<p class="ru">Решим уравнение $\sin x = \dfrac12$ на окружности:</p>
+<ol class="steps kz">
+  <li>Синус — биіктік. $y = \dfrac12$ биіктікте көлденең сызық жүргіземіз. Ол шеңберді <b>екі</b> нүктеде қияды.</li>
+  <li>Біріншісі — $\arcsin\dfrac12 = \dfrac{\pi}{6}$ ($30^\circ$). Екіншісі оған симметриялы: $\pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$ ($150^\circ$).</li>
+  <li>Әрқайсысына толық айналымдарды қосамыз: $x = \dfrac{\pi}{6} + 2\pi n$ және $x = \dfrac{5\pi}{6} + 2\pi n$.</li>
+  <li>Екі серияны бір формулаға жинауға болады: $x = (-1)^n\dfrac{\pi}{6} + \pi n$. Тексер: $n = 0 \to \dfrac{\pi}{6}$; $n = 1 \to -\dfrac{\pi}{6} + \pi = \dfrac{5\pi}{6}$; $n = 2 \to \dfrac{\pi}{6} + 2\pi$ ✓.</li>
+</ol>
+<ol class="steps ru">
+  <li>Синус — высота. Проводим горизонтальную линию на высоте $y = \dfrac12$. Она пересекает окружность в <b>двух</b> точках.</li>
+  <li>Первая — $\arcsin\dfrac12 = \dfrac{\pi}{6}$ ($30^\circ$). Вторая симметрична ей: $\pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$ ($150^\circ$).</li>
+  <li>К каждой добавляем полные обороты: $x = \dfrac{\pi}{6} + 2\pi n$ и $x = \dfrac{5\pi}{6} + 2\pi n$.</li>
+  <li>Две серии можно собрать в одну формулу: $x = (-1)^n\dfrac{\pi}{6} + \pi n$. Проверь: $n = 0 \to \dfrac{\pi}{6}$; $n = 1 \to -\dfrac{\pi}{6} + \pi = \dfrac{5\pi}{6}$; $n = 2 \to \dfrac{\pi}{6} + 2\pi$ ✓.</li>
+</ol>
+<p class="kz"><b>Косинус</b> — көлденең орын. $\cos x = \dfrac12$: $x = \dfrac12$ жерде тік сызық жүргіземіз, ол шеңберді жоғарыда $\dfrac{\pi}{3}$ және төменде $-\dfrac{\pi}{3}$ нүктелерінде қияды. Жауабы: $x = \pm\dfrac{\pi}{3} + 2\pi n$. <b>Тангенс</b> әр $\pi$ сайын қайталанады, сондықтан онда $+ \pi n$.</p>
+<p class="ru"><b>Косинус</b> — положение по горизонтали. $\cos x = \dfrac12$: проводим вертикальную линию в $x = \dfrac12$, она пересекает окружность вверху в $\dfrac{\pi}{3}$ и внизу в $-\dfrac{\pi}{3}$. Ответ: $x = \pm\dfrac{\pi}{3} + 2\pi n$. <b>Тангенс</b> повторяется через каждые $\pi$, поэтому у него $+ \pi n$.</p>
+<div class="card">
+  <p class="kz"><b>Кез келген теңдеуге алгоритм:</b> 1) теңдеуді $\sin(\dots) = a$ түріне келтір; 2) $|a| \le 1$ екенін тексер (әйтпесе шешімі жоқ); 3) кестеден $\arcsin a$ тап; 4) формуланы жаз; 5) жақша ішінде $kx$ болса, соңында бәрін $k$-ға бөл.</p>
+  <p class="ru"><b>Алгоритм для любого уравнения:</b> 1) приведи уравнение к виду $\sin(\dots) = a$; 2) проверь, что $|a| \le 1$ (иначе решений нет); 3) найди $\arcsin a$ по таблице; 4) запиши формулу; 5) если в скобке $kx$, в конце раздели всё на $k$.</p>
+</div>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\cos x = 1$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div><span class="kz">Нүкте ең оң жақта, бұл $0$ бұрышы:</span><span class="ru">Точка в самом правом положении, это угол $0$:</span> $x = 2\pi n$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Қарапайым тригонометриялық теңдеулер: $\sin x = a$, $\cos x = a$, $\operatorname{tg} x = a$, $\operatorname{ctg} x = a$. Тригонометриялық функциялар периодты болғандықтан, мұндай теңдеудің шешімдері шексіз көп. Сондықтан жауап $n \in Z$ бүтін санымен жазылады.</p>
+  <p>$\sin x = a$ және $\cos x = a$ теңдеулерінің шешімі тек $|a| \le 1$ болғанда бар. $\operatorname{tg} x = a$ кез келген $a$ үшін шешіледі.</p>
+</div>
+<div class="ru">
+  <p>Простейшие тригонометрические уравнения: $\sin x = a$, $\cos x = a$, $\operatorname{tg} x = a$, $\operatorname{ctg} x = a$. Так как тригонометрические функции периодичны, решений бесконечно много. Поэтому ответ записывают с целым числом $n \in Z$.</p>
+  <p>Уравнения $\sin x = a$ и $\cos x = a$ имеют решения только при $|a| \le 1$. Уравнение $\operatorname{tg} x = a$ решается при любом $a$.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$\sin x = a \;\Rightarrow\; x = (-1)^n \arcsin a + \pi n,\ n \in Z$</li>
+    <li>$\cos x = a \;\Rightarrow\; x = \pm\arccos a + 2\pi n,\ n \in Z$</li>
+    <li>$\operatorname{tg} x = a \;\Rightarrow\; x = \operatorname{arctg} a + \pi n,\ n \in Z$</li>
+    <li>$\operatorname{ctg} x = a \;\Rightarrow\; x = \operatorname{arcctg} a + \pi n,\ n \in Z$</li>
+  </ul>
+</div>
+
+<h3><span class="kz">Дербес жағдайлар (жатқа біл)</span><span class="ru">Частные случаи (знать наизусть)</span></h3>
+<div class="table-wrap"><table>
+  <tr><th></th><th>$a = 0$</th><th>$a = 1$</th><th>$a = -1$</th></tr>
+  <tr><td>$\sin x = a$</td><td>$x = \pi n$</td><td>$x = \frac{\pi}{2} + 2\pi n$</td><td>$x = -\frac{\pi}{2} + 2\pi n$</td></tr>
+  <tr><td>$\cos x = a$</td><td>$x = \frac{\pi}{2} + \pi n$</td><td>$x = 2\pi n$</td><td>$x = \pi + 2\pi n$</td></tr>
+</table></div>
+
+<h3><span class="kz">Негізгі бұрыштардың мәндері</span><span class="ru">Значения для основных углов</span></h3>
+<div class="table-wrap"><table>
+  <tr><th>$x$</th><th>$0$</th><th>$\frac{\pi}{6}$</th><th>$\frac{\pi}{4}$</th><th>$\frac{\pi}{3}$</th><th>$\frac{\pi}{2}$</th></tr>
+  <tr><td>$\sin x$</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>$1$</td></tr>
+  <tr><td>$\cos x$</td><td>$1$</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>$0$</td></tr>
+  <tr><td>$\operatorname{tg} x$</td><td>$0$</td><td>$\frac{\sqrt3}{3}$</td><td>$1$</td><td>$\sqrt3$</td><td>—</td></tr>
+</table></div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $2\cos x - 1 = 0$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен косинусты жалғыз қалдырамыз: екі жаққа 1 қосып, 2-ге бөлеміз.</span><span class="ru">Сначала оставляем косинус одного: прибавляем 1 к обеим частям и делим на 2.</span></p><div class="f">$$2\cos x = 1 \;\Rightarrow\; \cos x = \dfrac12$$</div></li><li><p><span class="kz">$\dfrac12$ — $-1$ мен $1$ арасында, демек шешім бар. Кестеден: косинусы $\dfrac12$ болатын бұрыш — $\dfrac{\pi}{3}$ ($60^\circ$).</span><span class="ru">$\dfrac12$ — между $-1$ и $1$, значит решение есть. По таблице: угол с косинусом $\dfrac12$ — $\dfrac{\pi}{3}$ ($60^\circ$).</span></p><div class="f">$$\arccos\dfrac12 = \dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Шеңберде $x = \dfrac12$ тік сызығы екі нүктені береді: жоғарыда $\dfrac{\pi}{3}$, төменде $-\dfrac{\pi}{3}$. Әрқайсысына толық айналымдарды ($2\pi n$) қосамыз.</span><span class="ru">На окружности вертикальная линия $x = \dfrac12$ даёт две точки: вверху $\dfrac{\pi}{3}$, внизу $-\dfrac{\pi}{3}$. К каждой добавляем полные обороты ($2\pi n$).</span></p><div class="f">$$x = \pm\dfrac{\pi}{3} + 2\pi n,\ n \in Z$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \pm\dfrac{\pi}{3} + 2\pi n,\ n \in Z$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал (аргумент күрделі).</span><span class="ru">Пример 2 (сложный аргумент).</span> $\sin 2x = \dfrac{\sqrt2}{2}$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақша ішінде $2x$ тұр. Оны бір әріп деп есептеп ($2x = t$), $\sin t = \dfrac{\sqrt2}{2}$ теңдеуін шешеміз.</span><span class="ru">В скобке стоит $2x$. Считаем его одной буквой ($2x = t$) и решаем $\sin t = \dfrac{\sqrt2}{2}$.</span></p><div class="f">$$\arcsin\dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Синустың формуласы бойынша жазамыз.</span><span class="ru">Записываем по формуле для синуса.</span></p><div class="f">$$2x = (-1)^n\dfrac{\pi}{4} + \pi n$$</div></li><li><p><span class="kz">Енді $x$-ті табу үшін <b>бүкіл</b> оң жағын 2-ге бөлеміз — периодты ($\pi n$) да!</span><span class="ru">Чтобы найти $x$, делим на 2 <b>всю</b> правую часть — и период ($\pi n$) тоже!</span></p><div class="f">$$x = (-1)^n\dfrac{\pi}{8} + \dfrac{\pi n}{2}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = (-1)^n\dfrac{\pi}{8} + \dfrac{\pi n}{2},\ n \in Z$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (квадрат теңдеуге келтіру, C деңгейі).</span><span class="ru">Пример 3 (сведение к квадратному, уровень C).</span> $2\sin^2 x - \sin x - 1 = 0$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Теңдеуде $\sin x$ екі рет кездеседі: квадратта және жай. Оны жаңа әріппен белгілейміз — сонда кәдімгі квадрат теңдеу шығады.</span><span class="ru">В уравнении $\sin x$ встречается дважды: в квадрате и просто так. Обозначим его новой буквой — получится обычное квадратное уравнение.</span></p><div class="f">$$t = \sin x,\ -1 \le t \le 1: \quad 2t^2 - t - 1 = 0$$</div></li><li><p><span class="kz">Дискриминант арқылы шешеміз.</span><span class="ru">Решаем через дискриминант.</span></p><div class="f">$$D = 1 + 8 = 9, \quad t = \dfrac{1 \pm 3}{4}: \quad t_1 = 1,\ t_2 = -\dfrac12$$</div></li><li><p><span class="kz">Екі мән де $-1$ мен $1$ арасында — екеуі де жарайды. Бірінші: $\sin x = 1$ — дербес жағдай, шеңбердің ең жоғарғы нүктесі.</span><span class="ru">Оба значения между $-1$ и $1$ — оба подходят. Первое: $\sin x = 1$ — частный случай, самая верхняя точка окружности.</span></p><div class="f">$$\sin x = 1 \;\Rightarrow\; x = \dfrac{\pi}{2} + 2\pi n$$</div></li><li><p><span class="kz">Екінші: $\sin x = -\dfrac12$. $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$, формулаға қоямыз.</span><span class="ru">Второе: $\sin x = -\dfrac12$. $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$, подставляем в формулу.</span></p><div class="f">$$x = (-1)^n\left(-\dfrac{\pi}{6}\right) + \pi n = (-1)^{n+1}\dfrac{\pi}{6} + \pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{\pi}{2} + 2\pi n;\ (-1)^{n+1}\dfrac{\pi}{6} + \pi n,\ n \in Z$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Синус пен косинус формулаларын шатастыру: $\pm$ және $2\pi n$ — косинуста, $(-1)^n$ және $\pi n$ — синуста.</li>
+    <li>$\sin 2x = a$ теңдеуінде периодты 2-ге бөлуді ұмыту.</li>
+    <li>$|a| > 1$ болғанда шешім іздеу: $\sin x = 1{,}5$ теңдеуінің шешімі жоқ.</li>
+  </ul>
+  <ul class="ru">
+    <li>Путают формулы синуса и косинуса: $\pm$ и $2\pi n$ — у косинуса, $(-1)^n$ и $\pi n$ — у синуса.</li>
+    <li>В уравнении $\sin 2x = a$ забывают разделить период на 2.</li>
+    <li>Ищут решения при $|a| > 1$: уравнение $\sin x = 1{,}5$ решений не имеет.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Әр тапсырмада шеңберді салып, нүктелерді белгіле.</p>
+<p class="ru">В каждом задании рисуй окружность и отмечай точки.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\sin x = 0$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Синус — шеңбердегі нүктенің биіктігі. Биіктігі 0 нүктелер — дәл ортадағы көлденең сызықта: оң жақ ($0$) және сол жақ ($\pi$).</span><span class="ru">Синус — высота точки на окружности. Точки с высотой 0 — на средней горизонтальной линии: справа ($0$) и слева ($\pi$).</span></p></li><li><p><span class="kz">Бұл нүктелер бір-бірінен жарты айналым ($\pi$) қашықтықта қайталанады.</span><span class="ru">Эти точки повторяются через каждые пол-оборота ($\pi$).</span></p><div class="f">$$x = 0,\ \pi,\ 2\pi,\ \dots \;\Rightarrow\; x = \pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \pi n,\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\cos x = -1$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Косинус — нүктенің көлденең орны. $-1$ — ең сол жақ нүкте, бұл $\pi$ бұрышы ($180^\circ$).</span><span class="ru">Косинус — положение точки по горизонтали. $-1$ — самая левая точка, это угол $\pi$ ($180^\circ$).</span></p><div class="f">$$\cos\pi = -1$$</div></li><li><p><span class="kz">Ол нүктеге әр толық айналымда ($2\pi$) қайта ораламыз.</span><span class="ru">В эту точку возвращаемся на каждом полном обороте ($2\pi$).</span></p><div class="f">$$x = \pi + 2\pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \pi + 2\pi n,\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$2\sin x = 1$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Синусты жалғыз қалдырамыз: екі жақты 2-ге бөлеміз.</span><span class="ru">Оставляем синус одного: делим обе части на 2.</span></p><div class="f">$$\sin x = \dfrac12$$</div></li><li><p><span class="kz">Кестеден $\arcsin\dfrac12 = \dfrac{\pi}{6}$. Синустың формуласына қоямыз.</span><span class="ru">По таблице $\arcsin\dfrac12 = \dfrac{\pi}{6}$. Подставляем в формулу синуса.</span></p><div class="f">$$x = (-1)^n\dfrac{\pi}{6} + \pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = (-1)^n\dfrac{\pi}{6} + \pi n,\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\operatorname{tg} x = 1$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Кестеден: тангенсі 1 болатын бұрыш — $\dfrac{\pi}{4}$.</span><span class="ru">По таблице: угол с тангенсом 1 — $\dfrac{\pi}{4}$.</span></p><div class="f">$$\operatorname{arctg} 1 = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Тангенс әр жарты айналым ($\pi$) сайын қайталанады, сондықтан $+\pi n$.</span><span class="ru">Тангенс повторяется через каждые пол-оборота ($\pi$), поэтому $+\pi n$.</span></p><div class="f">$$x = \dfrac{\pi}{4} + \pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \dfrac{\pi}{4} + \pi n,\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\cos x = \dfrac{\sqrt3}{2}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Кестеден: косинусы $\dfrac{\sqrt3}{2}$ болатын бұрыш — $\dfrac{\pi}{6}$ ($30^\circ$).</span><span class="ru">По таблице: угол с косинусом $\dfrac{\sqrt3}{2}$ — $\dfrac{\pi}{6}$ ($30^\circ$).</span></p><div class="f">$$\arccos\dfrac{\sqrt3}{2} = \dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Косинустың формуласы: $\pm$ және $2\pi n$.</span><span class="ru">Формула косинуса: $\pm$ и $2\pi n$.</span></p><div class="f">$$x = \pm\dfrac{\pi}{6} + 2\pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \pm\dfrac{\pi}{6} + 2\pi n,\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$\sin 3x = 0$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$3x$-ті бір әріп деп есептейміз. Синус нөл болатын бұрыштар — $\pi n$.</span><span class="ru">Считаем $3x$ одной буквой. Синус равен нулю при углах $\pi n$.</span></p><div class="f">$$3x = \pi n$$</div></li><li><p><span class="kz">$x$-ті табу үшін бәрін 3-ке бөлеміз.</span><span class="ru">Чтобы найти $x$, делим всё на 3.</span></p><div class="f">$$x = \dfrac{\pi n}{3}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \dfrac{\pi n}{3},\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$2\cos\dfrac{x}{2} = \sqrt2$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Косинусты жалғыз қалдырамыз: 2-ге бөлеміз.</span><span class="ru">Оставляем косинус одного: делим на 2.</span></p><div class="f">$$\cos\dfrac{x}{2} = \dfrac{\sqrt2}{2}$$</div></li><li><p><span class="kz">$\dfrac{x}{2}$-ні бір әріп деп есептеп, косинустың формуласын жазамыз. $\arccos\dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$.</span><span class="ru">Считаем $\dfrac{x}{2}$ одной буквой и пишем формулу косинуса. $\arccos\dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$.</span></p><div class="f">$$\dfrac{x}{2} = \pm\dfrac{\pi}{4} + 2\pi n$$</div></li><li><p><span class="kz">$x$-ті табу үшін бүкіл оң жақты 2-ге <b>көбейтеміз</b> (период та екі есе артады).</span><span class="ru">Чтобы найти $x$, <b>умножаем</b> всю правую часть на 2 (период тоже удваивается).</span></p><div class="f">$$x = \pm\dfrac{\pi}{2} + 4\pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \pm\dfrac{\pi}{2} + 4\pi n,\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$\sin^2 x = \dfrac14$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\sin^2 x$ — бұл $\sin x$-тің квадраты. Квадраты $\dfrac14$ болатын сан екеу: $\dfrac12$ және $-\dfrac12$.</span><span class="ru">$\sin^2 x$ — квадрат $\sin x$. Чисел с квадратом $\dfrac14$ два: $\dfrac12$ и $-\dfrac12$.</span></p><div class="f">$$\sin x = \pm\dfrac12$$</div></li><li><p><span class="kz">Шеңберде $y = \dfrac12$ және $y = -\dfrac12$ сызықтары 4 нүкте береді.</span><span class="ru">На окружности линии $y = \dfrac12$ и $y = -\dfrac12$ дают 4 точки.</span></p><div class="f">$$\dfrac{\pi}{6},\ \dfrac{5\pi}{6},\ \dfrac{7\pi}{6},\ \dfrac{11\pi}{6}$$</div></li><li><p><span class="kz">Байқа: $\dfrac{7\pi}{6} = \dfrac{\pi}{6} + \pi$ және $\dfrac{11\pi}{6} = -\dfrac{\pi}{6} + 2\pi$. Яғни нүктелер $\dfrac{\pi}{6}$ мен $-\dfrac{\pi}{6}$-ден басталып, әр $\pi$ сайын қайталанады.</span><span class="ru">Заметь: $\dfrac{7\pi}{6} = \dfrac{\pi}{6} + \pi$ и $\dfrac{11\pi}{6} = -\dfrac{\pi}{6} + 2\pi$. То есть точки начинаются с $\dfrac{\pi}{6}$ и $-\dfrac{\pi}{6}$ и повторяются через каждые $\pi$.</span></p><div class="f">$$x = \pm\dfrac{\pi}{6} + \pi n$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \pm\dfrac{\pi}{6} + \pi n,\ n \in Z$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\sin x = \dfrac12$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$\pm\dfrac{\pi}{6} + 2\pi n$</li><li>$(-1)^n\dfrac{\pi}{6} + \pi n$</li><li>$(-1)^n\dfrac{\pi}{3} + \pi n$</li><li>$\dfrac{\pi}{6} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестеден $\arcsin\dfrac12 = \dfrac{\pi}{6}$.</span><span class="ru">По таблице $\arcsin\dfrac12 = \dfrac{\pi}{6}$.</span></p></li><li><p><span class="kz">Синустың формуласы: $(-1)^n$ және $\pi n$ (косинустағы $\pm$ және $2\pi n$ емес!).</span><span class="ru">Формула синуса: $(-1)^n$ и $\pi n$ (не $\pm$ и $2\pi n$, как у косинуса!).</span></p><div class="f">$$x = (-1)^n\dfrac{\pi}{6} + \pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\cos x = 0$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$\pi n$</li><li>$2\pi n$</li><li>$\dfrac{\pi}{2} + \pi n$</li><li>$\dfrac{\pi}{2} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Косинус — көлденең орын. Ол 0 болатын нүктелер — шеңбердің ең жоғарғы ($\dfrac{\pi}{2}$) және ең төменгі ($\dfrac{3\pi}{2}$) нүктелері.</span><span class="ru">Косинус — положение по горизонтали. Он равен 0 в самой верхней ($\dfrac{\pi}{2}$) и самой нижней ($\dfrac{3\pi}{2}$) точках.</span></p></li><li><p><span class="kz">Олардың арасы — жарты айналым $\pi$.</span><span class="ru">Между ними — пол-оборота $\pi$.</span></p><div class="f">$$x = \dfrac{\pi}{2} + \pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\operatorname{tg} x = \sqrt3$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{\pi}{3} + \pi n$</li><li>$\dfrac{\pi}{6} + \pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n$</li><li>$\dfrac{\pi}{3} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестеден $\operatorname{arctg}\sqrt3 = \dfrac{\pi}{3}$, тангенстің периоды $\pi$.</span><span class="ru">По таблице $\operatorname{arctg}\sqrt3 = \dfrac{\pi}{3}$, период тангенса $\pi$.</span></p><div class="f">$$x = \dfrac{\pi}{3} + \pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $2\sin x = 3$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{\pi}{2} + 2\pi n$</li><li>$(-1)^n \arcsin\dfrac32 + \pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синусты жалғыз қалдырамыз.</span><span class="ru">Оставляем синус одного.</span></p><div class="f">$$\sin x = \dfrac32 = 1{,}5$$</div></li><li><p><span class="kz">Синус — биіктік, ол ешқашан 1-ден аспайды. $1{,}5 > 1$, сондықтан шешімі жоқ.</span><span class="ru">Синус — высота, она никогда не больше 1. $1{,}5 > 1$, поэтому решений нет.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\cos 2x = -1$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\pi + 2\pi n$</li><li>$\dfrac{\pi}{2} + \pi n$</li><li>$\dfrac{\pi}{2} + 2\pi n$</li><li>$\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$2x$-ті бір әріп деп есептейміз. Косинус $-1$ — ең сол жақ нүкте.</span><span class="ru">Считаем $2x$ одной буквой. Косинус $-1$ — самая левая точка.</span></p><div class="f">$$2x = \pi + 2\pi n$$</div></li><li><p><span class="kz">Бәрін 2-ге бөлеміз.</span><span class="ru">Делим всё на 2.</span></p><div class="f">$$x = \dfrac{\pi}{2} + \pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $2\cos^2 x + \cos x - 1 = 0$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\pm\dfrac{\pi}{6} + 2\pi n;\ \pi + 2\pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n;\ 2\pi n$</li><li>$\pm\dfrac{2\pi}{3} + 2\pi n;\ 2\pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n;\ \pi + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$t = \cos x$ деп белгілейміз — квадрат теңдеу шығады.</span><span class="ru">Обозначим $t = \cos x$ — получится квадратное уравнение.</span></p><div class="f">$$2t^2 + t - 1 = 0, \quad D = 1 + 8 = 9, \quad t = \dfrac{-1 \pm 3}{4}$$</div></li><li><p><span class="kz">Түбірлері:</span><span class="ru">Корни:</span></p><div class="f">$$t_1 = \dfrac12, \quad t_2 = -1$$</div></li><li><p><span class="kz">Әрқайсысын шешеміз.</span><span class="ru">Решаем каждое.</span></p><div class="f">$$\cos x = \dfrac12 \Rightarrow x = \pm\dfrac{\pi}{3} + 2\pi n; \qquad \cos x = -1 \Rightarrow x = \pi + 2\pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$\sin x = 0$ теңдеуінің $[0; 2\pi]$ кесіндісіндегі түбірлер саны:</span><span class="ru">Число корней уравнения $\sin x = 0$ на отрезке $[0; 2\pi]$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$1$</li><li>$2$</li><li>$3$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\sin x = 0$ шешімдері: $x = \pi n$. $n$-ге сан қойып, $[0; 2\pi]$ кесіндісіне түсетіндерін іздейміз.</span><span class="ru">Решения $\sin x = 0$: $x = \pi n$. Подставляем числа вместо $n$ и ищем те, что попадают в $[0; 2\pi]$.</span></p><div class="f">$$n = 0: 0, \quad n = 1: \pi, \quad n = 2: 2\pi$$</div></li><li><p><span class="kz">$n = 3$ болса $3\pi > 2\pi$ — шықпайды. Демек 3 түбір.</span><span class="ru">При $n = 3$ будет $3\pi > 2\pi$ — не подходит. Значит, 3 корня.</span></p></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $2\sin x = 1$</span><span class="ru">Решите уравнение: $2\sin x = 1$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(-1)^n\dfrac{\pi}{3} + \pi n$</li><li>$\dfrac{\pi}{6} + \pi n$</li><li>$(-1)^n\dfrac{\pi}{6} + \pi n$</li><li>$\pm\dfrac{\pi}{6} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синусты жалғыз қалдырамыз.</span><span class="ru">Оставляем синус одного.</span></p><div class="f">$$\sin x = \dfrac12$$</div></li><li><p><span class="kz">Кестеден арксинусты табамыз (минус болса, сыртқа шығады).</span><span class="ru">По таблице находим арксинус (минус выносится).</span></p><div class="f">$$\arcsin\left(\dfrac12\right) = \dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Синустың формуласы: $(-1)^n$ және $\pi n$.</span><span class="ru">Формула синуса: $(-1)^n$ и $\pi n$.</span></p><div class="f">$$x = (-1)^n\dfrac{\pi}{6} + \pi n,\ n \in Z$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $2\cos x = 1$</span><span class="ru">Решите уравнение: $2\cos x = 1$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\pm\dfrac{\pi}{3} + \pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n$</li><li>$\pm\dfrac{2\pi}{3} + 2\pi n$</li><li>$(-1)^n\dfrac{\pi}{3} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Косинусты жалғыз қалдырамыз.</span><span class="ru">Оставляем косинус одного.</span></p><div class="f">$$\cos x = \dfrac12$$</div></li><li><p><span class="kz">Арккосинусты табамыз (теріс сан үшін $\pi - \arccos a$).</span><span class="ru">Находим арккосинус (для отрицательного числа $\pi - \arccos a$).</span></p><div class="f">$$\arccos\left(\dfrac12\right) = \dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Косинустың формуласы: $\pm$ және $2\pi n$.</span><span class="ru">Формула косинуса: $\pm$ и $2\pi n$.</span></p><div class="f">$$x = \pm\dfrac{\pi}{3} + 2\pi n,\ n \in Z$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\operatorname{tg} x = \sqrt3$</span><span class="ru">Решите уравнение: $\operatorname{tg} x = \sqrt3$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{\pi}{3} + \pi n$</li><li>$\dfrac{\pi}{3} + 2\pi n$</li><li>$\dfrac{\pi}{6} + \pi n$</li><li>$-\dfrac{\pi}{3} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестеден арктангенсті табамыз.</span><span class="ru">По таблице находим арктангенс.</span></p><div class="f">$$\operatorname{arctg}\left(\sqrt3\right) = \dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Тангенс әр $\pi$ сайын қайталанады.</span><span class="ru">Тангенс повторяется через каждые $\pi$.</span></p><div class="f">$$x = \dfrac{\pi}{3} + \pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\cos x = 1$</span><span class="ru">Решите уравнение: $\cos x = 1$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$2\pi n$</li><li>$\dfrac{\pi}{2} + \pi n$</li><li>$\pi + 2\pi n$</li><li>$-\dfrac{\pi}{2} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұл — дербес жағдай, жалпы формуланы қажет етпейді. Шеңберде синус — биіктік, косинус — көлденең орын.</span><span class="ru">Это частный случай, общая формула не нужна. На окружности синус — высота, косинус — положение по горизонтали.</span></p></li><li><p><span class="kz">Шеңберден сәйкес нүктелерді тауып, олардың қайталану периодын қосамыз.</span><span class="ru">Находим нужные точки на окружности и добавляем период повторения.</span></p><div class="f">$$x = 2\pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $2\sin x = \sqrt3$</span><span class="ru">Решите уравнение: $2\sin x = \sqrt3$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(-1)^n\dfrac{\pi}{6} + \pi n$</li><li>$(-1)^n\dfrac{\pi}{3} + \pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n$</li><li>$\dfrac{\pi}{3} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синусты жалғыз қалдырамыз.</span><span class="ru">Оставляем синус одного.</span></p><div class="f">$$\sin x = \dfrac{\sqrt3}{2}$$</div></li><li><p><span class="kz">Кестеден арксинусты табамыз (минус болса, сыртқа шығады).</span><span class="ru">По таблице находим арксинус (минус выносится).</span></p><div class="f">$$\arcsin\left(\dfrac{\sqrt3}{2}\right) = \dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Синустың формуласы: $(-1)^n$ және $\pi n$.</span><span class="ru">Формула синуса: $(-1)^n$ и $\pi n$.</span></p><div class="f">$$x = (-1)^n\dfrac{\pi}{3} + \pi n,\ n \in Z$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $2\cos x = \sqrt3$</span><span class="ru">Решите уравнение: $2\cos x = \sqrt3$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\pm\dfrac{5\pi}{6} + 2\pi n$</li><li>$\pm\dfrac{\pi}{6} + \pi n$</li><li>$\pm\dfrac{\pi}{6} + 2\pi n$</li><li>$(-1)^n\dfrac{\pi}{6} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Косинусты жалғыз қалдырамыз.</span><span class="ru">Оставляем косинус одного.</span></p><div class="f">$$\cos x = \dfrac{\sqrt3}{2}$$</div></li><li><p><span class="kz">Арккосинусты табамыз (теріс сан үшін $\pi - \arccos a$).</span><span class="ru">Находим арккосинус (для отрицательного числа $\pi - \arccos a$).</span></p><div class="f">$$\arccos\left(\dfrac{\sqrt3}{2}\right) = \dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Косинустың формуласы: $\pm$ және $2\pi n$.</span><span class="ru">Формула косинуса: $\pm$ и $2\pi n$.</span></p><div class="f">$$x = \pm\dfrac{\pi}{6} + 2\pi n,\ n \in Z$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\operatorname{tg} x = \dfrac{\sqrt3}{3}$</span><span class="ru">Решите уравнение: $\operatorname{tg} x = \dfrac{\sqrt3}{3}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-\dfrac{\pi}{6} + \pi n$</li><li>$\dfrac{\pi}{6} + 2\pi n$</li><li>$\dfrac{\pi}{3} + \pi n$</li><li>$\dfrac{\pi}{6} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестеден арктангенсті табамыз.</span><span class="ru">По таблице находим арктангенс.</span></p><div class="f">$$\operatorname{arctg}\left(\dfrac{\sqrt3}{3}\right) = \dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Тангенс әр $\pi$ сайын қайталанады.</span><span class="ru">Тангенс повторяется через каждые $\pi$.</span></p><div class="f">$$x = \dfrac{\pi}{6} + \pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\sin x = 1$</span><span class="ru">Решите уравнение: $\sin x = 1$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-\dfrac{\pi}{2} + 2\pi n$</li><li>$\pi n$</li><li>$\dfrac{\pi}{2} + \pi n$</li><li>$\dfrac{\pi}{2} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұл — дербес жағдай, жалпы формуланы қажет етпейді. Шеңберде синус — биіктік, косинус — көлденең орын.</span><span class="ru">Это частный случай, общая формула не нужна. На окружности синус — высота, косинус — положение по горизонтали.</span></p></li><li><p><span class="kz">Шеңберден сәйкес нүктелерді тауып, олардың қайталану периодын қосамыз.</span><span class="ru">Находим нужные точки на окружности и добавляем период повторения.</span></p><div class="f">$$x = \dfrac{\pi}{2} + 2\pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $3\cos x = 4$</span><span class="ru">Решите уравнение: $3\cos x = 4$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\pi + 2\pi n$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$\pm\arccos\left(\dfrac43\right) + 2\pi n$</li><li>$\dfrac{\pi}{2} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Косинусты жалғыз қалдырамыз.</span><span class="ru">Оставляем косинус одного.</span></p><div class="f">$$\cos x = \dfrac43$$</div></li><li><p><span class="kz">Синус пен косинус әрқашан $-1$ мен $1$ арасында. Бұл сан одан тыс — шешімі жоқ.</span><span class="ru">Синус и косинус всегда между $-1$ и $1$. Это число вне — решений нет.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\sin x + 2 = 0$</span><span class="ru">Решите уравнение: $\sin x + 2 = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-1)^n\arcsin\left(-2\right) + \pi n$</li><li>$\pi + 2\pi n$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$\dfrac{\pi}{2} + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синусты жалғыз қалдырамыз.</span><span class="ru">Оставляем синус одного.</span></p><div class="f">$$\sin x = -2$$</div></li><li><p><span class="kz">Синус пен косинус әрқашан $-1$ мен $1$ арасында. Бұл сан одан тыс — шешімі жоқ.</span><span class="ru">Синус и косинус всегда между $-1$ и $1$. Это число вне — решений нет.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\sin 4x = \dfrac{\sqrt3}{2}$</span><span class="ru">Решите уравнение: $\sin 4x = \dfrac{\sqrt3}{2}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(-1)^n\dfrac{\pi}{12} + \dfrac{\pi n}{4}$</li><li>$\pm\dfrac{\pi}{12} + \dfrac{\pi n}{2}$</li><li>$(-1)^n\dfrac{4\pi}{3} + 4\pi n$</li><li>$(-1)^n\dfrac{\pi}{12} + \pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$4x$-ті бір әріп деп есептеп, қарапайым теңдеудің формуласын жазамыз.</span><span class="ru">Считаем $4x$ одной буквой и пишем формулу простейшего уравнения.</span></p><div class="f">$$4x = (-1)^n\dfrac{\pi}{3} + \pi n$$</div></li><li><p><span class="kz">Енді <b>бүкіл</b> оң жақты $4$-ге бөлеміз — периодты да!</span><span class="ru">Делим на $4$ <b>всю</b> правую часть — и период тоже!</span></p><div class="f">$$x = (-1)^n\dfrac{\pi}{12} + \dfrac{\pi n}{4}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$\cos x = -1$ теңдеуінің $[0; \pi]$ кесіндісіндегі түбірлер саны:</span><span class="ru">Число корней уравнения $\cos x = -1$ на отрезке $[0; \pi]$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$3$</li><li>$0$</li><li>$1$</li><li>$2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шеңберді (немесе графикті) салып, кесіндіге түсетін нүктелерді санаймыз. Кесіндінің шеттері де кіреді.</span><span class="ru">Рисуем окружность (или график) и считаем точки, попадающие на отрезок. Концы отрезка тоже входят.</span></p></li><li><p><span class="kz">Санасақ — 1 нүкте.</span><span class="ru">Считаем — 1 точка.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\cos^2 x - \cos x = 0$</span><span class="ru">Решите уравнение: $\cos^2 x - \cos x = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\pi n;\ 2\pi n$</li><li>$\dfrac{\pi}{2} + \pi n;\ 2\pi n$</li><li>$\dfrac{\pi}{2} + \pi n;\ \pi + 2\pi n$</li><li>$\dfrac{\pi}{2} + 2\pi n;\ 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тригонометриялық функцияны жаңа әріппен белгілейміз — кәдімгі квадрат теңдеу шығады. Түбірлер $-1$ мен $1$ арасында болуы керек.</span><span class="ru">Обозначаем тригонометрическую функцию новой буквой — получается обычное квадратное уравнение. Корни должны быть между $-1$ и $1$.</span></p><div class="f">$$t = \cos x:\ t(t - 1) = 0,\ t = 0;\ 1$$</div></li><li><p><span class="kz">Әр мәнге қарапайым теңдеуді шешеміз (дербес жағдайларды есте сақта).</span><span class="ru">Для каждого значения решаем простейшее уравнение (помни частные случаи).</span></p><div class="f">$$\dfrac{\pi}{2} + \pi n;\ 2\pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$\sin x = -1$ теңдеуінің $[0; 2\pi]$ кесіндісіндегі түбірлер саны:</span><span class="ru">Число корней уравнения $\sin x = -1$ на отрезке $[0; 2\pi]$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$0$</li><li>$1$</li><li>$3$</li><li>$2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шеңберді (немесе графикті) салып, кесіндіге түсетін нүктелерді санаймыз. Кесіндінің шеттері де кіреді.</span><span class="ru">Рисуем окружность (или график) и считаем точки, попадающие на отрезок. Концы отрезка тоже входят.</span></p></li><li><p><span class="kz">Санасақ — 1 нүкте.</span><span class="ru">Считаем — 1 точка.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $2\sin^2 x + \sin x - 1 = 0$</span><span class="ru">Решите уравнение: $2\sin^2 x + \sin x - 1 = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(-1)^n\dfrac{\pi}{6} + \pi n;\ -\dfrac{\pi}{2} + 2\pi n$</li><li>$(-1)^{n+1}\dfrac{\pi}{6} + \pi n;\ -\dfrac{\pi}{2} + 2\pi n$</li><li>$(-1)^n\dfrac{\pi}{6} + \pi n;\ \dfrac{\pi}{2} + 2\pi n$</li><li>$\pm\dfrac{\pi}{3} + 2\pi n;\ \pi + 2\pi n$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Тригонометриялық функцияны жаңа әріппен белгілейміз — кәдімгі квадрат теңдеу шығады. Түбірлер $-1$ мен $1$ арасында болуы керек.</span><span class="ru">Обозначаем тригонометрическую функцию новой буквой — получается обычное квадратное уравнение. Корни должны быть между $-1$ и $1$.</span></p><div class="f">$$t = \sin x:\ 2t^2 + t - 1 = 0,\ t = \tfrac12;\ -1$$</div></li><li><p><span class="kz">Әр мәнге қарапайым теңдеуді шешеміз (дербес жағдайларды есте сақта).</span><span class="ru">Для каждого значения решаем простейшее уравнение (помни частные случаи).</span></p><div class="f">$$(-1)^n\dfrac{\pi}{6} + \pi n;\ -\dfrac{\pi}{2} + 2\pi n$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ — «Тригонометриялық теңдеулер» тарауы.</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН — глава «Тригонометрические уравнения».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

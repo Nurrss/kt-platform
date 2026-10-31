@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="18">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> Пифагор теоремасы, шеңбер ұзындығы, дөңгелек ауданы (<a href="00.html">00-тақырып</a>, 9-бөлім) және цилиндр (<a href="17.html">17-тақырып</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> теорему Пифагора, длину окружности, площадь круга (<a href="00.html">тема 00</a>, раздел 9) и цилиндр (<a href="17.html">тема 17</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: балмұздақ вафлиі және мерекелік қалпақ</span><span class="ru">Пример из жизни: вафельный рожок и праздничный колпак</span></div>
+  <p class="kz">Мерекелік қалпақты қайшымен ұшынан шетіне дейін кесіп, жазып жіберсең — <b>пиццаның бір кесегі</b> (сектор) шығады. Оның радиусы — қалпақтың ұшынан шетіне дейінгі ұзындық, яғни <b>жасаушы $l$</b>. Ал доғасы — қалпақтың шетінің ұзындығы $2\pi R$.</p>
+  <p class="ru">Если разрезать праздничный колпак ножницами от макушки до края и развернуть — получится <b>кусок пиццы</b> (сектор). Его радиус — длина от макушки до края колпака, то есть <b>образующая $l$</b>. А дуга — длина края колпака $2\pi R$.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Үш өлшем — бір тікбұрышты үшбұрыш.</b> Конустың ішінде: биіктігі $H$ (ұшынан табан центріне), радиус $R$, жасаушы $l$ (гипотенуза). Сондықтан $l^2 = R^2 + H^2$. Мысалы $R = 3$, $H = 4$ болса, $l = 5$.</li>
+  <li><b>Бүйір беті</b> = сектордың ауданы. Сектордың ауданы = доға × радиус : 2 = $\dfrac{2\pi R \cdot l}{2} = \pi R l$.</li>
+  <li><b>Толық беті</b> = бүйір + бір табан (конуста табан біреу!) = $\pi R l + \pi R^2$.</li>
+  <li><b>Осьтік қима</b> — конусты ұшынан тігінен кессек, теңбүйірлі <b>үшбұрыш</b> шығады: табаны $2R$, бүйір қабырғалары $l$, биіктігі $H$.</li>
+  <li><b>Қиық конус</b> — ұшы кесілген конус, шелек немесе шам қалпағы сияқты. Оның екі табаны бар: үлкен $R$ және кіші $r$.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Три размера — один прямоугольный треугольник.</b> Внутри конуса: высота $H$ (от макушки до центра основания), радиус $R$, образующая $l$ (гипотенуза). Поэтому $l^2 = R^2 + H^2$. Например, при $R = 3$, $H = 4$ получаем $l = 5$.</li>
+  <li><b>Боковая поверхность</b> = площадь сектора. Площадь сектора = дуга × радиус : 2 = $\dfrac{2\pi R \cdot l}{2} = \pi R l$.</li>
+  <li><b>Полная поверхность</b> = боковая + одно основание (у конуса основание одно!) = $\pi R l + \pi R^2$.</li>
+  <li><b>Осевое сечение</b> — если разрезать конус вертикально через макушку, получится равнобедренный <b>треугольник</b>: основание $2R$, боковые стороны $l$, высота $H$.</li>
+  <li><b>Усечённый конус</b> — конус со срезанной макушкой, как ведро или абажур. У него два основания: большое $R$ и малое $r$.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $R = 6$, $H = 8$, $\ l = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$\sqrt{36 + 64} = 10$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p><b>Конус</b> — тікбұрышты үшбұрышты оның бір катетін айналдыра бұрғанда шығатын дене. Элементтері:</p>
+  <ul>
+    <li><b>төбесі</b> және <b>табаны</b> — радиусы $R$ дөңгелек;</li>
+    <li><b>биіктігі</b> $H$ — төбеден табан центріне дейінгі кесінді;</li>
+    <li><b>жасаушысы</b> $l$ — төбені табан шеңберінің нүктесімен қосатын кесінді: $l^2 = R^2 + H^2$;</li>
+    <li><b>осьтік қимасы</b> — бүйір қабырғалары $l$, табаны $2R$ болатын теңбүйірлі үшбұрыш. Егер ол теңқабырғалы болса, $l = 2R$.</li>
+  </ul>
+  <p>Бүйір бетінің <b>жазбасы</b> — радиусы $l$ болатын дөңгелек сектор; оның доғасы $2\pi R$, ал бұрышы $\varphi = \dfrac{360^\circ \cdot R}{l}$.</p>
+  <p><b>Қиық конус</b> — конустың табан мен оған параллель жазықтықтың арасындағы бөлігі. Табандарының радиустары $R$ және $r$, осьтік қимасы — теңбүйірлі трапеция, $l^2 = H^2 + (R - r)^2$.</p>
+</div>
+<div class="ru">
+  <p><b>Конус</b> — тело, полученное вращением прямоугольного треугольника вокруг катета. Элементы:</p>
+  <ul>
+    <li><b>вершина</b> и <b>основание</b> — круг радиуса $R$;</li>
+    <li><b>высота</b> $H$ — отрезок от вершины до центра основания;</li>
+    <li><b>образующая</b> $l$ — отрезок от вершины до точки окружности основания: $l^2 = R^2 + H^2$;</li>
+    <li><b>осевое сечение</b> — равнобедренный треугольник с боковыми сторонами $l$ и основанием $2R$. Если он равносторонний, то $l = 2R$.</li>
+  </ul>
+  <p><b>Развёртка</b> боковой поверхности — круговой сектор радиуса $l$; длина его дуги $2\pi R$, угол $\varphi = \dfrac{360^\circ \cdot R}{l}$.</p>
+  <p><b>Усечённый конус</b> — часть конуса между основанием и параллельной ему плоскостью. Радиусы оснований $R$ и $r$, осевое сечение — равнобедренная трапеция, $l^2 = H^2 + (R - r)^2$.</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 240 240" width="240" role="img">
+    <g fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M40 190 L120 30 L200 190"/>
+      <path d="M40 190 A80 22 0 0 0 200 190"/>
+      <path d="M40 190 A80 22 0 0 1 200 190" stroke-dasharray="5 4"/>
+      <path d="M120 30 V190" stroke-dasharray="5 4" stroke="var(--muted)"/>
+      <path d="M120 190 H200" style="stroke:var(--accent)" stroke-width="2.4"/>
+      <path d="M120 180 h10 v10" stroke-width="1.2"/>
+    </g>
+    <circle cx="120" cy="190" r="3" fill="currentColor"/>
+    <text x="156" y="184" font-size="15" style="fill:var(--accent)">R</text>
+    <text x="104" y="120" font-size="15" fill="currentColor">H</text>
+    <text x="168" y="104" font-size="15" fill="currentColor">l</text>
+  </svg>
+  <figcaption><span class="kz">Конус: $R$ — табан радиусы, $H$ — биіктігі, $l$ — жасаушысы</span><span class="ru">Конус: $R$ — радиус основания, $H$ — высота, $l$ — образующая</span></figcaption>
+</figure>
+
+<div class="card formulas">
+  <ul>
+    <li>$l^2 = R^2 + H^2$</li>
+    <li><span class="kz">Бүйір беті:</span><span class="ru">Боковая поверхность:</span> $S_{\text{б}} = \pi R l$</li>
+    <li><span class="kz">Толық беті:</span><span class="ru">Полная поверхность:</span> $S_{\text{т}} = \pi R l + \pi R^2 = \pi R(R + l)$</li>
+    <li><span class="kz">Осьтік қимасы:</span><span class="ru">Осевое сечение:</span> $S = \dfrac12 \cdot 2R \cdot H = RH$</li>
+    <li><span class="kz">Қиық конустың бүйір беті:</span><span class="ru">Боковая поверхность усечённого конуса:</span> $S_{\text{б}} = \pi(R + r)l$</li>
+    <li><span class="kz">Қиық конустың толық беті:</span><span class="ru">Полная поверхность усечённого конуса:</span> $S_{\text{т}} = \pi(R + r)l + \pi R^2 + \pi r^2$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $R = 3$, $H = 4$</div>
+  <p class="kz">Конустың бүйір және толық бетін тап.</p>
+  <p class="ru">Найдите боковую и полную поверхность конуса.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен жасаушыны $l$ табамыз. Конустың ішінде тікбұрышты үшбұрыш бар: катеттері $R$ және $H$, гипотенузасы $l$.</span><span class="ru">Сначала находим образующую $l$. Внутри конуса прямоугольный треугольник: катеты $R$ и $H$, гипотенуза $l$.</span></p><div class="f">$$l = \sqrt{R^2 + H^2} = \sqrt{9 + 16} = 5$$</div></li><li><p><span class="kz">Бүйір беті — жазылған «қалпақ» (сектор): $\pi R l$.</span><span class="ru">Боковая поверхность — развёрнутый «колпак» (сектор): $\pi R l$.</span></p><div class="f">$$S_{\text{б}} = \pi \cdot 3 \cdot 5 = 15\pi$$</div></li><li><p><span class="kz">Толық бет = бүйір + <b>бір</b> табан ($\pi R^2 = 9\pi$).</span><span class="ru">Полная = боковая + <b>одно</b> основание ($\pi R^2 = 9\pi$).</span></p><div class="f">$$S_{\text{т}} = 15\pi + 9\pi = 24\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $15\pi;\ 24\pi$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span></div>
+  <p class="kz">Конустың осьтік қимасы — қабырғасы 10 см теңқабырғалы үшбұрыш. Толық бетінің ауданын тап.</p>
+  <p class="ru">Осевое сечение конуса — равносторонний треугольник со стороной 10 см. Найдите площадь полной поверхности.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — үшбұрыш: бүйір қабырғалары — жасаушылар $l$, табаны — диаметр $2R$. Теңқабырғалы болса, бәрі 10-ға тең.</span><span class="ru">Осевое сечение — треугольник: боковые стороны — образующие $l$, основание — диаметр $2R$. Если он равносторонний, все стороны равны 10.</span></p><div class="f">$$l = 10, \quad 2R = 10 \;\Rightarrow\; R = 5$$</div></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$S_{\text{т}} = \pi R(R + l) = \pi \cdot 5 \cdot 15 = 75\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $75\pi\ \text{см}^2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (қиық конус).</span><span class="ru">Пример 3 (усечённый конус).</span> $R = 6$, $r = 2$, $H = 3$</div>
+  <p class="kz">Қиық конустың бүйір бетін тап.</p>
+  <p class="ru">Найдите боковую поверхность усечённого конуса.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жасаушыны табу үшін осьтік қиманы (трапецияны) саламыз. Жасаушы — тікбұрышты үшбұрыштың гипотенузасы: бір катеті — биіктік $H$, екіншісі — радиустардың айырмасы $R - r$.</span><span class="ru">Чтобы найти образующую, рисуем осевое сечение (трапецию). Образующая — гипотенуза прямоугольного треугольника: один катет — высота $H$, другой — разность радиусов $R - r$.</span></p><div class="f">$$l = \sqrt{H^2 + (R - r)^2} = \sqrt{9 + 16} = 5$$</div></li><li><p><span class="kz">Бүйір бет формуласы.</span><span class="ru">Формула боковой поверхности.</span></p><div class="f">$$S_{\text{б}} = \pi(R + r)l = \pi \cdot 8 \cdot 5 = 40\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $40\pi$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (жазба).</span><span class="ru">Пример 4 (развёртка).</span> $R = 3$, $l = 9$</div>
+  <p class="kz">Бүйір бетінің жазбасы болатын сектордың бұрышын тап.</p>
+  <p class="ru">Найдите угол сектора — развёртки боковой поверхности.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сектор — радиусы $l$ шеңбердің бір бөлігі. Толық шеңбердің ұзындығы $2\pi l$, ал сектордың доғасы — конус табанының шеңбері $2\pi R$.</span><span class="ru">Сектор — часть круга радиуса $l$. Длина полной окружности $2\pi l$, а дуга сектора — окружность основания $2\pi R$.</span></p></li><li><p><span class="kz">Сектор толық шеңбердің қандай бөлігі? $\dfrac{2\pi R}{2\pi l} = \dfrac{R}{l} = \dfrac39 = \dfrac13$.</span><span class="ru">Какая доля полного круга — сектор? $\dfrac{2\pi R}{2\pi l} = \dfrac{R}{l} = \dfrac39 = \dfrac13$.</span></p></li><li><p><span class="kz">Бұрыш — $360^\circ$-тың сол бөлігі.</span><span class="ru">Угол — та же доля от $360^\circ$.</span></p><div class="f">$$\varphi = 360^\circ \cdot \dfrac13 = 120^\circ$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $120^\circ$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Бүйір бетте $l$ орнына $H$ қолдану: $S_{\text{б}} = \pi R l$, ал $\pi R H$ емес.</li>
+    <li>Қиық конуста $l^2 = H^2 + (R + r)^2$ деп жазу. Радиустардың <b>айырмасы</b> алынады.</li>
+  </ul>
+  <ul class="ru">
+    <li>В боковой поверхности берут $H$ вместо $l$: $S_{\text{б}} = \pi R l$, а не $\pi R H$.</li>
+    <li>Для усечённого конуса пишут $l^2 = H^2 + (R + r)^2$. Берётся <b>разность</b> радиусов.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$R = 5$, $H = 12$, $\ l = ?$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Пифагор: жасаушы — гипотенуза.</span><span class="ru">Пифагор: образующая — гипотенуза.</span></p><div class="f">$$l = \sqrt{25 + 144} = \sqrt{169} = 13$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $13$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$l = 10$, $R = 6$, $\ H = ?$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Пифагор: биіктік — катет, сондықтан гипотенуза квадратынан азайтамыз.</span><span class="ru">Пифагор: высота — катет, поэтому вычитаем из квадрата гипотенузы.</span></p><div class="f">$$H = \sqrt{100 - 36} = \sqrt{64} = 8$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $8$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">$R = 3$, $l = 5$: бүйір және толық беті</span><span class="ru">$R = 3$, $l = 5$: боковая и полная поверхность</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бүйір бет.</span><span class="ru">Боковая поверхность.</span></p><div class="f">$$\pi \cdot 3 \cdot 5 = 15\pi$$</div></li><li><p><span class="kz">Толық = бүйір + табан ($\pi \cdot 9$).</span><span class="ru">Полная = боковая + основание ($\pi \cdot 9$).</span></p><div class="f">$$15\pi + 9\pi = 24\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $15\pi;\ 24\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">$R = 4$, $H = 3$: осьтік қиманың ауданы</span><span class="ru">$R = 4$, $H = 3$: площадь осевого сечения</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — үшбұрыш: табаны $2R = 8$, биіктігі $H = 3$. Үшбұрыштың ауданы — табан × биіктік : 2.</span><span class="ru">Осевое сечение — треугольник: основание $2R = 8$, высота $H = 3$. Площадь треугольника — основание × высота : 2.</span></p><div class="f">$$\dfrac{8 \cdot 3}{2} = 12$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">Бүйір беті $20\pi$, $R = 4$. Биіктігі?</span><span class="ru">Боковая поверхность $20\pi$, $R = 4$. Высота?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бүйір беттен жасаушыны табамыз.</span><span class="ru">Из боковой поверхности находим образующую.</span></p><div class="f">$$\pi \cdot 4 \cdot l = 20\pi \;\Rightarrow\; l = 5$$</div></li><li><p><span class="kz">Пифагор бойынша биіктік.</span><span class="ru">Высота по Пифагору.</span></p><div class="f">$$H = \sqrt{25 - 16} = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">Қиық конус: $R = 5$, $r = 2$, $l = 5$. Бүйір беті мен биіктігі?</span><span class="ru">Усечённый конус: $R = 5$, $r = 2$, $l = 5$. Боковая поверхность и высота?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бүйір бет.</span><span class="ru">Боковая поверхность.</span></p><div class="f">$$\pi(5 + 2) \cdot 5 = 35\pi$$</div></li><li><p><span class="kz">Биіктік: трапециядағы тікбұрышты үшбұрыш, катеті $R - r = 3$.</span><span class="ru">Высота: прямоугольный треугольник в трапеции, катет $R - r = 3$.</span></p><div class="f">$$H = \sqrt{25 - 9} = 4$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $35\pi;\ H = 4$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың табан радиусы 6, биіктігі 8. Жасаушысы:</span><span class="ru">Радиус основания конуса 6, высота 8. Образующая:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$14$</li><li>$10$</li><li>$2\sqrt7$</li><li>$100$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Пифагор.</span><span class="ru">Пифагор.</span></p><div class="f">$$l = \sqrt{36 + 64} = 10$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$R = 4$, $l = 7$ конустың бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности конуса с $R = 4$, $l = 7$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$28\pi$</li><li>$56\pi$</li><li>$44\pi$</li><li>$16\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$S_{\text{б}} = \pi R l$.</span><span class="ru">$S_{\text{б}} = \pi R l$.</span></p><div class="f">$$\pi \cdot 4 \cdot 7 = 28\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$R = 5$, $l = 13$ конустың толық бетінің ауданы:</span><span class="ru">Площадь полной поверхности конуса с $R = 5$, $l = 13$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$65\pi$</li><li>$25\pi$</li><li>$90\pi$</li><li>$130\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$S_{\text{т}} = \pi R(R + l)$.</span><span class="ru">$S_{\text{т}} = \pi R(R + l)$.</span></p><div class="f">$$\pi \cdot 5 \cdot 18 = 90\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың осьтік қимасы — қабырғасы 6 теңқабырғалы үшбұрыш. Толық бетінің ауданы:</span><span class="ru">Осевое сечение конуса — равносторонний треугольник со стороной 6. Площадь полной поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$18\pi$</li><li>$27\pi$</li><li>$36\pi$</li><li>$9\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Теңқабырғалы үшбұрыш: $l = 6$, $2R = 6$, $R = 3$.</span><span class="ru">Равносторонний треугольник: $l = 6$, $2R = 6$, $R = 3$.</span></p><div class="f">$$\pi \cdot 3 \cdot (3 + 6) = 27\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Қиық конустың табандарының радиустары 7 және 3, биіктігі 3. Бүйір бетінің ауданы:</span><span class="ru">Радиусы оснований усечённого конуса 7 и 3, высота 3. Площадь боковой поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$25\pi$</li><li>$100\pi$</li><li>$30\pi$</li><li>$50\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жасаушы.</span><span class="ru">Образующая.</span></p><div class="f">$$l = \sqrt{3^2 + (7 - 3)^2} = 5$$</div></li><li><p><span class="kz">Бүйір бет.</span><span class="ru">Боковая поверхность.</span></p><div class="f">$$\pi(7 + 3) \cdot 5 = 50\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$R = 2$, $l = 6$ конустың бүйір бетінің жазбасы болатын сектордың бұрышы:</span><span class="ru">Угол сектора — развёртки боковой поверхности конуса с $R = 2$, $l = 6$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$60^\circ$</li><li>$90^\circ$</li><li>$120^\circ$</li><li>$180^\circ$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сектордың бөлігі $\dfrac{R}{l} = \dfrac26 = \dfrac13$.</span><span class="ru">Доля сектора $\dfrac{R}{l} = \dfrac26 = \dfrac13$.</span></p><div class="f">$$360^\circ \cdot \dfrac13 = 120^\circ$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $8$, биіктігі $15$. Жасаушысы:</span><span class="ru">Радиус основания конуса $8$, высота $15$. Образующая:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$289$</li><li>$17$</li><li>$23$</li><li>$\sqrt{161}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конустың ішінде тікбұрышты үшбұрыш: катеттері $R$ және $H$, гипотенузасы — жасаушы $l$.</span><span class="ru">Внутри конуса прямоугольный треугольник: катеты $R$ и $H$, гипотенуза — образующая $l$.</span></p><div class="f">$$l = \sqrt{8^2 + 15^2} = \sqrt{289} = 17$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Конустың жасаушысы $5$, табан радиусы $3$. Биіктігі:</span><span class="ru">Образующая конуса $5$, радиус основания $3$. Высота:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4$</li><li>$2$</li><li>$\sqrt{34}$</li><li>$8$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Биіктік — катет, сондықтан гипотенуза квадратынан азайтамыз.</span><span class="ru">Высота — катет, поэтому вычитаем из квадрата гипотенузы.</span></p><div class="f">$$H = \sqrt{5^2 - 3^2} = \sqrt{16} = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$R = 6$, $l = 13$ конустың бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности конуса с $R = 6$, $l = 13$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$114\pi$</li><li>$78\pi$</li><li>$156\pi$</li><li>$468\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — жазылған «қалпақ» (сектор): $\pi R l$.</span><span class="ru">Боковая поверхность — развёрнутый «колпак» (сектор): $\pi R l$.</span></p><div class="f">$$\pi \cdot 6 \cdot 13 = 78\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $8$, биіктігі $6$. Жасаушысы:</span><span class="ru">Радиус основания конуса $8$, высота $6$. Образующая:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$2\sqrt{7}$</li><li>$100$</li><li>$14$</li><li>$10$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конустың ішінде тікбұрышты үшбұрыш: катеттері $R$ және $H$, гипотенузасы — жасаушы $l$.</span><span class="ru">Внутри конуса прямоугольный треугольник: катеты $R$ и $H$, гипотенуза — образующая $l$.</span></p><div class="f">$$l = \sqrt{8^2 + 6^2} = \sqrt{100} = 10$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 5$, $l = 13$ конустың бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности конуса с $R = 5$, $l = 13$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$325\pi$</li><li>$130\pi$</li><li>$90\pi$</li><li>$65\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — жазылған «қалпақ» (сектор): $\pi R l$.</span><span class="ru">Боковая поверхность — развёрнутый «колпак» (сектор): $\pi R l$.</span></p><div class="f">$$\pi \cdot 5 \cdot 13 = 65\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $4$, биіктігі $3$. Жасаушысы:</span><span class="ru">Радиус основания конуса $4$, высота $3$. Образующая:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\sqrt{7}$</li><li>$7$</li><li>$5$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Конустың ішінде тікбұрышты үшбұрыш: катеттері $R$ және $H$, гипотенузасы — жасаушы $l$.</span><span class="ru">Внутри конуса прямоугольный треугольник: катеты $R$ и $H$, гипотенуза — образующая $l$.</span></p><div class="f">$$l = \sqrt{4^2 + 3^2} = \sqrt{25} = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Конустың жасаушысы $10$, табан радиусы $6$. Биіктігі:</span><span class="ru">Образующая конуса $10$, радиус основания $6$. Высота:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$16$</li><li>$4$</li><li>$8$</li><li>$2\sqrt{34}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Биіктік — катет, сондықтан гипотенуза квадратынан азайтамыз.</span><span class="ru">Высота — катет, поэтому вычитаем из квадрата гипотенузы.</span></p><div class="f">$$H = \sqrt{10^2 - 6^2} = \sqrt{64} = 8$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 6$, $l = 10$ конустың бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности конуса с $R = 6$, $l = 10$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$120\pi$</li><li>$96\pi$</li><li>$360\pi$</li><li>$60\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — жазылған «қалпақ» (сектор): $\pi R l$.</span><span class="ru">Боковая поверхность — развёрнутый «колпак» (сектор): $\pi R l$.</span></p><div class="f">$$\pi \cdot 6 \cdot 10 = 60\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $6$, жасаушысы $10$. Толық бетінің ауданы:</span><span class="ru">Радиус основания конуса $6$, образующая $10$. Площадь полной поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$192\pi$</li><li>$84\pi$</li><li>$96\pi$</li><li>$60\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Толық бет = бүйір + <b>бір</b> табан.</span><span class="ru">Полная = боковая + <b>одно</b> основание.</span></p><div class="f">$$S = \pi Rl + \pi R^2 = \pi R(R + l)$$</div></li><li><p><span class="kz">Қоямыз.</span><span class="ru">Подставляем.</span></p><div class="f">$$\pi \cdot 6 \cdot (6 + 10) = 96\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың осьтік қимасы — қабырғасы $6$ теңқабырғалы үшбұрыш. Толық бетінің ауданы:</span><span class="ru">Осевое сечение конуса — равносторонний треугольник со стороной $6$. Площадь полной поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$54\pi$</li><li>$27\pi$</li><li>$18\pi$</li><li>$72\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима: бүйір қабырғалары — жасаушылар, табаны — диаметр. Бәрі тең.</span><span class="ru">Осевое сечение: боковые стороны — образующие, основание — диаметр. Все равны.</span></p><div class="f">$$l = 6,\quad 2R = 6 \;\Rightarrow\; R = 3$$</div></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$\pi \cdot 3 \cdot (3 + 6) = 27\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $12$, биіктігі $5$. Осьтік қимасының ауданы:</span><span class="ru">Радиус основания конуса $12$, высота $5$. Площадь осевого сечения:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$156$</li><li>$60\pi$</li><li>$120$</li><li>$60$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — үшбұрыш: табаны $2R$, биіктігі $H$.</span><span class="ru">Осевое сечение — треугольник: основание $2R$, высота $H$.</span></p><div class="f">$$S = \dfrac12 \cdot 24 \cdot 5 = 60$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $8$, жасаушысы $10$. Толық бетінің ауданы:</span><span class="ru">Радиус основания конуса $8$, образующая $10$. Площадь полной поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$288\pi$</li><li>$112\pi$</li><li>$80\pi$</li><li>$144\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Толық бет = бүйір + <b>бір</b> табан.</span><span class="ru">Полная = боковая + <b>одно</b> основание.</span></p><div class="f">$$S = \pi Rl + \pi R^2 = \pi R(R + l)$$</div></li><li><p><span class="kz">Қоямыз.</span><span class="ru">Подставляем.</span></p><div class="f">$$\pi \cdot 8 \cdot (8 + 10) = 144\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың осьтік қимасы — қабырғасы $10$ теңқабырғалы үшбұрыш. Толық бетінің ауданы:</span><span class="ru">Осевое сечение конуса — равносторонний треугольник со стороной $10$. Площадь полной поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$200\pi$</li><li>$75\pi$</li><li>$150\pi$</li><li>$50\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима: бүйір қабырғалары — жасаушылар, табаны — диаметр. Бәрі тең.</span><span class="ru">Осевое сечение: боковые стороны — образующие, основание — диаметр. Все равны.</span></p><div class="f">$$l = 10,\quad 2R = 10 \;\Rightarrow\; R = 5$$</div></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$\pi \cdot 5 \cdot (5 + 10) = 75\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Конустың табан радиусы $12$, жасаушысы $13$. Толық бетінің ауданы:</span><span class="ru">Радиус основания конуса $12$, образующая $13$. Площадь полной поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$156\pi$</li><li>$600\pi$</li><li>$204\pi$</li><li>$300\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Толық бет = бүйір + <b>бір</b> табан.</span><span class="ru">Полная = боковая + <b>одно</b> основание.</span></p><div class="f">$$S = \pi Rl + \pi R^2 = \pi R(R + l)$$</div></li><li><p><span class="kz">Қоямыз.</span><span class="ru">Подставляем.</span></p><div class="f">$$\pi \cdot 12 \cdot (12 + 13) = 300\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Қиық конустың табандарының радиустары $9$ және $1$, биіктігі $6$. Бүйір бетінің ауданы:</span><span class="ru">Радиусы оснований усечённого конуса $9$ и $1$, высота $6$. Площадь боковой поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$80\pi$</li><li>$100\pi$</li><li>$90\pi$</li><li>$60\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жасаушы — тікбұрышты үшбұрыштың гипотенузасы: катеттері $H$ және $R - r$.</span><span class="ru">Образующая — гипотенуза прямоугольного треугольника: катеты $H$ и $R - r$.</span></p><div class="f">$$l = \sqrt{6^2 + 8^2} = 10$$</div></li><li><p><span class="kz">Бүйір бет.</span><span class="ru">Боковая поверхность.</span></p><div class="f">$$\pi(R + r)l = \pi \cdot 10 \cdot 10 = 100\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$R = 3$, $l = 6$ конустың бүйір бетінің жазбасы болатын сектордың бұрышы:</span><span class="ru">Угол сектора — развёртки боковой поверхности конуса с $R = 3$, $l = 6$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$60^\circ$</li><li>$120^\circ$</li><li>$180^\circ$</li><li>$90^\circ$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сектор толық дөңгелектің $\dfrac{R}{l}$ бөлігі (доғасы $2\pi R$, ал толық шеңбер $2\pi l$).</span><span class="ru">Сектор — доля $\dfrac{R}{l}$ полного круга (дуга $2\pi R$, полная окружность $2\pi l$).</span></p><div class="f">$$\dfrac{3}{6} = \dfrac{1}{2}$$</div></li><li><p><span class="kz">Бұрышы — $360^\circ$-тың сол бөлігі.</span><span class="ru">Угол — та же доля от $360^\circ$.</span></p><div class="f">$$360^\circ \cdot \dfrac{1}{2} = 180^\circ$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Конустың бүйір беті $135\pi$, табан радиусы $9$. Биіктігі:</span><span class="ru">Боковая поверхность конуса $135\pi$, радиус основания $9$. Высота:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$14$</li><li>$12$</li><li>$6$</li><li>$15$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беттен жасаушыны табамыз.</span><span class="ru">Из боковой поверхности находим образующую.</span></p><div class="f">$$\pi \cdot 9 \cdot l = 135\pi \;\Rightarrow\; l = 15$$</div></li><li><p><span class="kz">Пифагор бойынша биіктік.</span><span class="ru">Высота по Пифагору.</span></p><div class="f">$$H = \sqrt{15^2 - 9^2} = 12$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$R = 1$, $l = 2$ конустың бүйір бетінің жазбасы болатын сектордың бұрышы:</span><span class="ru">Угол сектора — развёртки боковой поверхности конуса с $R = 1$, $l = 2$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$180^\circ$</li><li>$60^\circ$</li><li>$120^\circ$</li><li>$90^\circ$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сектор толық дөңгелектің $\dfrac{R}{l}$ бөлігі (доғасы $2\pi R$, ал толық шеңбер $2\pi l$).</span><span class="ru">Сектор — доля $\dfrac{R}{l}$ полного круга (дуга $2\pi R$, полная окружность $2\pi l$).</span></p><div class="f">$$\dfrac{1}{2} = \dfrac{1}{2}$$</div></li><li><p><span class="kz">Бұрышы — $360^\circ$-тың сол бөлігі.</span><span class="ru">Угол — та же доля от $360^\circ$.</span></p><div class="f">$$360^\circ \cdot \dfrac{1}{2} = 180^\circ$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 сынып ЖМБ — §13 «Конус және оның элементтері», §14 «Қиық конус және оның элементтері».</span>
+  <span class="ru">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 класс ЕМН — §13 «Конус и его элементы», §14 «Усечённый конус и его элементы».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

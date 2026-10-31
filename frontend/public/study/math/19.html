@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="19">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> аудандар формулалары және Пифагор теоремасы (<a href="00.html">00-тақырып</a>, 9-бөлім).</p>
+  <p class="ru"><b>Сначала вспомни:</b> формулы площадей и теорему Пифагора (<a href="00.html">тема 00</a>, раздел 9).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: қорапқа текшелер салу</span><span class="ru">Пример из жизни: кубики в коробке</span></div>
+  <p class="kz"><b>Көлем</b> — денеге $1 \times 1 \times 1$ өлшемді кішкентай текшелердің нешеуі сыятыны. Өлшемі $2 \times 3 \times 4$ қорапты алайық. Түбіне $2 \cdot 3 = 6$ текше сияды (бұл — табан ауданы). Мұндай қабаттың 4-еуі сыяды (бұл — биіктік). Барлығы $6 \cdot 4 = 24$. Демек <b>көлем = табан ауданы × биіктік</b> — кез келген призма үшін.</p>
+  <p class="ru"><b>Объём</b> — сколько маленьких кубиков $1 \times 1 \times 1$ помещается в тело. Возьмём коробку $2 \times 3 \times 4$. На дно помещается $2 \cdot 3 = 6$ кубиков (это площадь основания). Таких слоёв помещается 4 (это высота). Всего $6 \cdot 4 = 24$. Значит, <b>объём = площадь основания × высота</b> — для любой призмы.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Пирамида — призманың үштен бірі.</b> Табаны мен биіктігі бірдей пирамида мен призманы алып, пирамидаға су толтырып призмаға құйсаң, призманы толтыру үшін дәл <b>3 рет</b> құю керек. Сондықтан $V = \dfrac13 SH$.</li>
+  <li><b>Есептің жартысы — табан ауданын табу.</b> Шаршы: $a^2$. Тікбұрышты үшбұрыш: катеттер көбейтіндісінің жартысы. Теңқабырғалы үшбұрыш: $\dfrac{a^2\sqrt3}{4}$.</li>
+  <li><b>Биіктік берілмесе</b> — оны Пифагормен табамыз. Дұрыс пирамидада биіктік, бүйір қыры және табанның центрінен төбесіне дейінгі кесінді тікбұрышты үшбұрыш құрайды.</li>
+  <li><b>Қиық пирамида</b> — ұшы кесілген пирамида. Формуласы ұзын, бірақ тек сандарды қою керек: $V = \dfrac13 H\left(S_1 + S_2 + \sqrt{S_1S_2}\right)$.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Пирамида — треть призмы.</b> Если взять пирамиду и призму с одинаковыми основанием и высотой, налить в пирамиду воду и переливать в призму, придётся налить ровно <b>3 раза</b>. Поэтому $V = \dfrac13 SH$.</li>
+  <li><b>Половина задачи — найти площадь основания.</b> Квадрат: $a^2$. Прямоугольный треугольник: половина произведения катетов. Равносторонний треугольник: $\dfrac{a^2\sqrt3}{4}$.</li>
+  <li><b>Если высота не дана</b> — находим её по Пифагору. В правильной пирамиде высота, боковое ребро и отрезок от центра основания до вершины основания образуют прямоугольный треугольник.</li>
+  <li><b>Усечённая пирамида</b> — пирамида со срезанной верхушкой. Формула длинная, но нужно только подставить числа: $V = \dfrac13 H\left(S_1 + S_2 + \sqrt{S_1S_2}\right)$.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> <span class="kz">қыры 3 текшенің көлемі?</span><span class="ru">объём куба с ребром 3?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$3^3 = 27$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Призманың көлемі — табан ауданы мен биіктігінің көбейтіндісі. Пирамиданың көлемі табаны мен биіктігі бірдей призманың көлемінен <b>үш есе кіші</b>.</p>
+  <p>Есептердің көбінде алдымен <b>табан ауданын</b> немесе <b>биіктікті</b> табу керек. Дұрыс пирамидада биіктіктің табаны — табанға сырттай сызылған шеңбердің центрі, сондықтан $H^2 = b^2 - R^2$ ($b$ — бүйір қыры, $R$ — сырттай сызылған шеңбер радиусы).</p>
+</div>
+<div class="ru">
+  <p>Объём призмы — произведение площади основания на высоту. Объём пирамиды <b>в три раза меньше</b> объёма призмы с тем же основанием и высотой.</p>
+  <p>В большинстве задач сначала нужно найти <b>площадь основания</b> или <b>высоту</b>. В правильной пирамиде основание высоты — центр описанной около основания окружности, поэтому $H^2 = b^2 - R^2$ ($b$ — боковое ребро, $R$ — радиус описанной окружности).</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Призма:</span><span class="ru">Призма:</span> $V = S \cdot H$; <span class="kz">тікбұрышты параллелепипед</span><span class="ru">прямоугольный параллелепипед</span> $V = abc$; <span class="kz">куб</span><span class="ru">куб</span> $V = a^3$</li>
+    <li><span class="kz">Пирамида:</span><span class="ru">Пирамида:</span> $V = \dfrac13 S \cdot H$</li>
+    <li><span class="kz">Қиық пирамида:</span><span class="ru">Усечённая пирамида:</span> $V = \dfrac13 H\left(S_1 + S_2 + \sqrt{S_1S_2}\right)$</li>
+    <li><span class="kz">Табан аудандары ($a$ — қабырғасы):</span><span class="ru">Площади оснований ($a$ — сторона):</span> <span class="kz">шаршы</span><span class="ru">квадрат</span> $a^2$; <span class="kz">дұрыс үшбұрыш</span><span class="ru">правильный треугольник</span> $\dfrac{a^2\sqrt3}{4}$; <span class="kz">дұрыс алтыбұрыш</span><span class="ru">правильный шестиугольник</span> $\dfrac{3\sqrt3}{2}a^2$</li>
+    <li><span class="kz">Сырттай сызылған шеңбер радиусы:</span><span class="ru">Радиус описанной окружности:</span> <span class="kz">шаршы</span><span class="ru">квадрат</span> $\dfrac{a\sqrt2}{2}$; <span class="kz">дұрыс үшбұрыш</span><span class="ru">правильный треугольник</span> $\dfrac{a\sqrt3}{3}$</li>
+    <li><span class="kz">Кубтың диагоналі:</span><span class="ru">Диагональ куба:</span> $d = a\sqrt3$; <span class="kz">параллелепипедтің:</span><span class="ru">параллелепипеда:</span> $d^2 = a^2 + b^2 + c^2$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span></div>
+  <p class="kz">Тік призманың табаны — катеттері 3 және 4 болатын тікбұрышты үшбұрыш, биіктігі 10. Көлемін тап.</p>
+  <p class="ru">Основание прямой призмы — прямоугольный треугольник с катетами 3 и 4, высота 10. Найдите объём.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен табан ауданы. Тікбұрышты үшбұрыштың ауданы — катеттер көбейтіндісінің жартысы.</span><span class="ru">Сначала площадь основания. Площадь прямоугольного треугольника — половина произведения катетов.</span></p><div class="f">$$S = \dfrac12 \cdot 3 \cdot 4 = 6$$</div></li><li><p><span class="kz">Призманың көлемі = табан ауданы × биіктік (табанды «қабат-қабат» биіктікке дейін толтырамыз).</span><span class="ru">Объём призмы = площадь основания × высота (заполняем основание «слоями» до высоты).</span></p><div class="f">$$V = 6 \cdot 10 = 60$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $60$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span></div>
+  <p class="kz">Табан қабырғасы 6 см, бүйір қыры 5 см дұрыс төртбұрышты пирамиданың көлемін тап.</p>
+  <p class="ru">Найдите объём правильной четырёхугольной пирамиды со стороной основания 6 см и боковым ребром 5 см.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Табан — шаршы. Ауданы:</span><span class="ru">Основание — квадрат. Площадь:</span></p><div class="f">$$S = 6^2 = 36$$</div></li><li><p><span class="kz">Биіктік берілмеген. Биіктік табанның центріне түседі. Центрден төбеге дейін — диагональдың жартысы. Шаршының диагоналі $a\sqrt2$.</span><span class="ru">Высота не дана. Высота падает в центр основания. От центра до вершины основания — половина диагонали. Диагональ квадрата $a\sqrt2$.</span></p><div class="f">$$\dfrac{6\sqrt2}{2} = 3\sqrt2$$</div></li><li><p><span class="kz">Тікбұрышты үшбұрыш: гипотенузасы — бүйір қыры 5, катеттері — биіктік $H$ және $3\sqrt2$.</span><span class="ru">Прямоугольный треугольник: гипотенуза — боковое ребро 5, катеты — высота $H$ и $3\sqrt2$.</span></p><div class="f">$$H = \sqrt{5^2 - (3\sqrt2)^2} = \sqrt{25 - 18} = \sqrt7$$</div></li><li><p><span class="kz">Пирамиданың көлемі — призманың үштен бірі.</span><span class="ru">Объём пирамиды — треть призмы.</span></p><div class="f">$$V = \dfrac13 \cdot 36 \cdot \sqrt7 = 12\sqrt7$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12\sqrt7\ \text{см}^3$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (қиық пирамида).</span><span class="ru">Пример 3 (усечённая пирамида).</span> $S_1 = 16$, $S_2 = 4$, $H = 3$</div>
+  <p class="kz">Қиық пирамиданың көлемін тап.</p>
+  <p class="ru">Найдите объём усечённой пирамиды.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Формула — тек сандарды қою керек. Алдымен түбірді есептейміз.</span><span class="ru">Формула — нужно просто подставить числа. Сначала посчитаем корень.</span></p><div class="f">$$\sqrt{S_1S_2} = \sqrt{16 \cdot 4} = \sqrt{64} = 8$$</div></li><li><p><span class="kz">Формулаға қоямыз: $\dfrac13 \cdot 3 = 1$.</span><span class="ru">Подставляем в формулу: $\dfrac13 \cdot 3 = 1$.</span></p><div class="f">$$V = \dfrac13 \cdot 3 \cdot (16 + 4 + 8) = 28$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $28$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Пирамиданың көлемінде $\dfrac13$ көбейткішін ұмыту.</li>
+    <li>Бүйір қырын биіктік деп алу. Биіктікті Пифагор теоремасымен табу керек.</li>
+    <li>Шаршы табанда диагональдың жартысының орнына қабырғаның жартысын алу.</li>
+  </ul>
+  <ul class="ru">
+    <li>Забывают множитель $\dfrac13$ в объёме пирамиды.</li>
+    <li>Принимают боковое ребро за высоту. Высоту нужно найти по теореме Пифагора.</li>
+    <li>Для квадратного основания берут половину стороны вместо половины диагонали.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">Өлшемдері $3 \times 4 \times 5$ қорап</span><span class="ru">Коробка $3 \times 4 \times 5$</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Қорап — тікбұрышты параллелепипед: үш өлшемін көбейтеміз.</span><span class="ru">Коробка — прямоугольный параллелепипед: перемножаем три измерения.</span></p><div class="f">$$3 \cdot 4 \cdot 5 = 60$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $60$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">Табан ауданы 7, биіктігі 6 призма</span><span class="ru">Призма: площадь основания 7, высота 6</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы × биіктік.</span><span class="ru">Площадь основания × высота.</span></p><div class="f">$$7 \cdot 6 = 42$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $42$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">Табаны — қабырғасы 3 шаршы, биіктігі 4 пирамида</span><span class="ru">Пирамида: основание — квадрат со стороной 3, высота 4</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы $3^2 = 9$. Пирамида — үштен бірі.</span><span class="ru">Площадь основания $3^2 = 9$. Пирамида — треть.</span></p><div class="f">$$V = \dfrac13 \cdot 9 \cdot 4 = 12$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $12$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">Табан қабырғасы 2, биіктігі 5 дұрыс үшбұрышты призма</span><span class="ru">Правильная треугольная призма: сторона основания 2, высота 5</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Дұрыс (теңқабырғалы) үшбұрыштың ауданы.</span><span class="ru">Площадь правильного (равностороннего) треугольника.</span></p><div class="f">$$S = \dfrac{a^2\sqrt3}{4} = \dfrac{4\sqrt3}{4} = \sqrt3$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \sqrt3 \cdot 5 = 5\sqrt3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5\sqrt3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">Қиық пирамида: $S_1 = 25$, $S_2 = 4$, $H = 3$</span><span class="ru">Усечённая пирамида: $S_1 = 25$, $S_2 = 4$, $H = 3$</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбір.</span><span class="ru">Корень.</span></p><div class="f">$$\sqrt{25 \cdot 4} = 10$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$V = \dfrac13 \cdot 3 \cdot (25 + 4 + 10) = 39$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $39$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">Дұрыс төртбұрышты пирамида: табан қабырғасы 4, бүйір қыры 6</span><span class="ru">Правильная четырёхугольная пирамида: сторона основания 4, боковое ребро 6</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы: $4^2 = 16$. Центрден төбеге дейін — диагональдың жартысы.</span><span class="ru">Площадь основания: $4^2 = 16$. От центра до вершины — половина диагонали.</span></p><div class="f">$$\dfrac{4\sqrt2}{2} = 2\sqrt2$$</div></li><li><p><span class="kz">Биіктік — Пифагор бойынша.</span><span class="ru">Высота — по Пифагору.</span></p><div class="f">$$H = \sqrt{36 - 8} = \sqrt{28} = 2\sqrt7$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \cdot 16 \cdot 2\sqrt7 = \dfrac{32\sqrt7}{3}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{32\sqrt7}{3}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Тікбұрышты параллелепипедтің өлшемдері 2, 3 және диагоналі 7. Көлемі?</span><span class="ru">Измерения прямоугольного параллелепипеда 2, 3, диагональ 7. Объём?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Параллелепипедтің диагоналі: $d^2 = a^2 + b^2 + c^2$ (кеңістіктегі Пифагор).</span><span class="ru">Диагональ параллелепипеда: $d^2 = a^2 + b^2 + c^2$ (Пифагор в пространстве).</span></p><div class="f">$$49 = 4 + 9 + c^2 \;\Rightarrow\; c^2 = 36 \;\Rightarrow\; c = 6$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = 2 \cdot 3 \cdot 6 = 36$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $36$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Өлшемдері 2, 3, 5 болатын тікбұрышты параллелепипедтің көлемі:</span><span class="ru">Объём прямоугольного параллелепипеда с измерениями 2, 3, 5:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$10$</li><li>$30$</li><li>$15$</li><li>$60$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Үш өлшемін көбейтеміз.</span><span class="ru">Перемножаем три измерения.</span></p><div class="f">$$2 \cdot 3 \cdot 5 = 30$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Табан ауданы 12, биіктігі 5 пирамиданың көлемі:</span><span class="ru">Объём пирамиды с площадью основания 12 и высотой 5:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$20$</li><li>$60$</li><li>$30$</li><li>$17$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$V = \dfrac13 SH$.</span><span class="ru">$V = \dfrac13 SH$.</span></p><div class="f">$$\dfrac13 \cdot 12 \cdot 5 = 20$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Табан қабырғасы 6, биіктігі $\sqrt3$ дұрыс үшбұрышты призманың көлемі:</span><span class="ru">Объём правильной треугольной призмы со стороной основания 6 и высотой $\sqrt3$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$9$</li><li>$18\sqrt3$</li><li>$27$</li><li>$54$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы.</span><span class="ru">Площадь основания.</span></p><div class="f">$$S = \dfrac{36\sqrt3}{4} = 9\sqrt3$$</div></li><li><p><span class="kz">Көлем: $\sqrt3 \cdot \sqrt3 = 3$.</span><span class="ru">Объём: $\sqrt3 \cdot \sqrt3 = 3$.</span></p><div class="f">$$9\sqrt3 \cdot \sqrt3 = 27$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Табан қабырғасы 4, биіктігі 6 дұрыс төртбұрышты пирамиданың көлемі:</span><span class="ru">Объём правильной четырёхугольной пирамиды со стороной основания 4 и высотой 6:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$96$</li><li>$32$</li><li>$48$</li><li>$16$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы $16$.</span><span class="ru">Площадь основания $16$.</span></p><div class="f">$$\dfrac13 \cdot 16 \cdot 6 = 32$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Қиық пирамиданың табандарының аудандары 9 және 1, биіктігі 6. Көлемі:</span><span class="ru">Площади оснований усечённой пирамиды 9 и 1, высота 6. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$20$</li><li>$30$</li><li>$60$</li><li>$26$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\sqrt{9 \cdot 1} = 3$.</span><span class="ru">$\sqrt{9 \cdot 1} = 3$.</span></p><div class="f">$$\dfrac13 \cdot 6 \cdot (9 + 1 + 3) = 2 \cdot 13 = 26$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Дұрыс төртбұрышты пирамиданың табан қабырғасы $2\sqrt2$, бүйір қыры 3. Көлемі:</span><span class="ru">Сторона основания правильной четырёхугольной пирамиды $2\sqrt2$, боковое ребро 3. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{8\sqrt5}{3}$</li><li>$8\sqrt5$</li><li>$\dfrac{8\sqrt7}{3}$</li><li>$\dfrac{4\sqrt5}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Центрден төбеге: $\dfrac{2\sqrt2 \cdot \sqrt2}{2} = 2$; биіктік — Пифагор.</span><span class="ru">От центра до вершины: $\dfrac{2\sqrt2 \cdot \sqrt2}{2} = 2$; высота — Пифагор.</span></p><div class="f">$$H = \sqrt{9 - 4} = \sqrt5$$</div></li><li><p><span class="kz">Табан ауданы $(2\sqrt2)^2 = 8$.</span><span class="ru">Площадь основания $(2\sqrt2)^2 = 8$.</span></p><div class="f">$$V = \dfrac13 \cdot 8 \cdot \sqrt5 = \dfrac{8\sqrt5}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Кубтың диагоналі $3\sqrt3$. Көлемі:</span><span class="ru">Диагональ куба $3\sqrt3$. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$81$</li><li>$9\sqrt3$</li><li>$27$</li><li>$27\sqrt3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кубтың диагоналі $a\sqrt3$.</span><span class="ru">Диагональ куба $a\sqrt3$.</span></p><div class="f">$$a\sqrt3 = 3\sqrt3 \;\Rightarrow\; a = 3$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = 3^3 = 27$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Өлшемдері $3$, $6$, $2$ тікбұрышты параллелепипедтің көлемі:</span><span class="ru">Объём прямоугольного параллелепипеда с измерениями $3$, $6$, $2$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$18$</li><li>$11$</li><li>$36$</li><li>$72$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы × биіктік = үш өлшемнің көбейтіндісі.</span><span class="ru">Площадь основания × высота = произведение трёх измерений.</span></p><div class="f">$$V = 3 \cdot 6 \cdot 2 = 36$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Табан ауданы $20$, биіктігі $4$ пирамиданың көлемі:</span><span class="ru">Объём пирамиды с площадью основания $20$ и высотой $4$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$40$</li><li>$24$</li><li>$80$</li><li>$\dfrac{80}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Пирамида — табаны мен биіктігі бірдей призманың үштен бірі.</span><span class="ru">Пирамида — треть призмы с тем же основанием и высотой.</span></p><div class="f">$$V = \dfrac13 \cdot 20 \cdot 4 = \dfrac{80}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Өлшемдері $6$, $3$, $8$ тікбұрышты параллелепипедтің көлемі:</span><span class="ru">Объём прямоугольного параллелепипеда с измерениями $6$, $3$, $8$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$18$</li><li>$180$</li><li>$17$</li><li>$144$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан ауданы × биіктік = үш өлшемнің көбейтіндісі.</span><span class="ru">Площадь основания × высота = произведение трёх измерений.</span></p><div class="f">$$V = 6 \cdot 3 \cdot 8 = 144$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Табан ауданы $12$, биіктігі $4$ пирамиданың көлемі:</span><span class="ru">Объём пирамиды с площадью основания $12$ и высотой $4$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$48$</li><li>$32$</li><li>$16$</li><li>$24$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Пирамида — табаны мен биіктігі бірдей призманың үштен бірі.</span><span class="ru">Пирамида — треть призмы с тем же основанием и высотой.</span></p><div class="f">$$V = \dfrac13 \cdot 12 \cdot 4 = 16$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Кубтың толық бетінің ауданы $24$. Көлемі:</span><span class="ru">Площадь полной поверхности куба $24$. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$8$</li><li>$4$</li><li>$12$</li><li>$48$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кубта 6 бірдей шаршы жақ бар.</span><span class="ru">У куба 6 одинаковых квадратных граней.</span></p><div class="f">$$6a^2 = 24 \;\Rightarrow\; a^2 = 4 \;\Rightarrow\; a = 2$$</div></li><li><p><span class="kz">Көлемі.</span><span class="ru">Объём.</span></p><div class="f">$$V = 2^3 = 8$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Қиық пирамиданың табандарының аудандары $16$ және $4$, биіктігі $9$. Көлемі:</span><span class="ru">Площади оснований усечённой пирамиды $16$ и $4$, высота $9$. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$90$</li><li>$60$</li><li>$252$</li><li>$84$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен түбір.</span><span class="ru">Сначала корень.</span></p><div class="f">$$\sqrt{16 \cdot 4} = 8$$</div></li><li><p><span class="kz">Формулаға қоямыз.</span><span class="ru">Подставляем в формулу.</span></p><div class="f">$$V = \dfrac13 \cdot 9 \cdot (16 + 4 + 8) = 84$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Табан қабырғасы $4$, биіктігі $5$ дұрыс үшбұрышты призманың көлемі:</span><span class="ru">Объём правильной треугольной призмы со стороной основания $4$ и высотой $5$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{20\sqrt{3}}{3}$</li><li>$20\sqrt{3}$</li><li>$80$</li><li>$40\sqrt{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан — теңқабырғалы үшбұрыш.</span><span class="ru">Основание — равносторонний треугольник.</span></p><div class="f">$$S = \dfrac{a^2\sqrt3}{4} = 4\sqrt{3}$$</div></li><li><p><span class="kz">Призманың көлемі = табан × биіктік.</span><span class="ru">Объём призмы = основание × высота.</span></p><div class="f">$$V = 4\sqrt{3} \cdot 5 = 20\sqrt{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Пирамиданың көлемі $6$, табан ауданы $9$. Биіктігі:</span><span class="ru">Объём пирамиды $6$, площадь основания $9$. Высота:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$18$</li><li>$6$</li><li>$2$</li><li>$\dfrac{2}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көлем формуласына белгілілерді қоямыз.</span><span class="ru">Подставляем известное в формулу объёма.</span></p><div class="f">$$6 = \dfrac13 \cdot 9 \cdot H$$</div></li><li><p><span class="kz">$H$-ты табамыз.</span><span class="ru">Находим $H$.</span></p><div class="f">$$H = \dfrac{3 \cdot 6}{9} = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Кубтың диагоналі $5\sqrt3$. Көлемі:</span><span class="ru">Диагональ куба $5\sqrt3$. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$125$</li><li>$15$</li><li>$125\sqrt{3}$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кубтың диагоналі $a\sqrt3$.</span><span class="ru">Диагональ куба $a\sqrt3$.</span></p><div class="f">$$a\sqrt3 = 5\sqrt3 \;\Rightarrow\; a = 5$$</div></li><li><p><span class="kz">Көлемі.</span><span class="ru">Объём.</span></p><div class="f">$$V = 5^3 = 125$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Қиық пирамиданың табандарының аудандары $49$ және $16$, биіктігі $2$. Көлемі:</span><span class="ru">Площади оснований усечённой пирамиды $49$ и $16$, высота $2$. Объём:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$62$</li><li>$186$</li><li>$\dfrac{130}{3}$</li><li>$65$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен түбір.</span><span class="ru">Сначала корень.</span></p><div class="f">$$\sqrt{49 \cdot 16} = 28$$</div></li><li><p><span class="kz">Формулаға қоямыз.</span><span class="ru">Подставляем в формулу.</span></p><div class="f">$$V = \dfrac13 \cdot 2 \cdot (49 + 16 + 28) = 62$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Табан қабырғасы $6$, биіктігі $2$ дұрыс үшбұрышты призманың көлемі:</span><span class="ru">Объём правильной треугольной призмы со стороной основания $6$ и высотой $2$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$36\sqrt{3}$</li><li>$6\sqrt{3}$</li><li>$18\sqrt{3}$</li><li>$72$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан — теңқабырғалы үшбұрыш.</span><span class="ru">Основание — равносторонний треугольник.</span></p><div class="f">$$S = \dfrac{a^2\sqrt3}{4} = 9\sqrt{3}$$</div></li><li><p><span class="kz">Призманың көлемі = табан × биіктік.</span><span class="ru">Объём призмы = основание × высота.</span></p><div class="f">$$V = 9\sqrt{3} \cdot 2 = 18\sqrt{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Пирамиданың көлемі $10$, табан ауданы $6$. Биіктігі:</span><span class="ru">Объём пирамиды $10$, площадь основания $6$. Высота:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$5$</li><li>$15$</li><li>$\dfrac{5}{3}$</li><li>$30$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көлем формуласына белгілілерді қоямыз.</span><span class="ru">Подставляем известное в формулу объёма.</span></p><div class="f">$$10 = \dfrac13 \cdot 6 \cdot H$$</div></li><li><p><span class="kz">$H$-ты табамыз.</span><span class="ru">Находим $H$.</span></p><div class="f">$$H = \dfrac{3 \cdot 10}{6} = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Дұрыс төртбұрышты пирамиданың табан қабырғасы $6$, бүйір қыры $5$. Көлемі:</span><span class="ru">Сторона основания правильной четырёхугольной пирамиды $6$, боковое ребро $5$. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$12\sqrt{7}$</li><li>$24\sqrt{7}$</li><li>$60$</li><li>$36\sqrt{7}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан — шаршы. Биіктік табанның центріне түседі; центрден төбеге дейін — диагональдың жартысы.</span><span class="ru">Основание — квадрат. Высота падает в центр; от центра до вершины — половина диагонали.</span></p><div class="f">$$\dfrac{6\sqrt2}{2},\quad \left(\dfrac{6\sqrt2}{2}\right)^2 = 18$$</div></li><li><p><span class="kz">Биіктік — Пифагор (гипотенуза — бүйір қыры).</span><span class="ru">Высота — Пифагор (гипотенуза — боковое ребро).</span></p><div class="f">$$H = \sqrt{5^2 - 18} = \sqrt{7} = \sqrt{7}$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \cdot 36 \cdot \sqrt{7} = 12\sqrt{7}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Тікбұрышты параллелепипедтің екі өлшемі $2$ және $10$, диагоналі $15$. Көлемі:</span><span class="ru">Два измерения прямоугольного параллелепипеда $2$ и $10$, диагональ $15$. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$220$</li><li>$60$</li><li>$300$</li><li>$440$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кеңістіктегі Пифагор: $d^2 = a^2 + b^2 + c^2$.</span><span class="ru">Пифагор в пространстве: $d^2 = a^2 + b^2 + c^2$.</span></p><div class="f">$$c^2 = 225 - 4 - 100 = 121 \;\Rightarrow\; c = 11$$</div></li><li><p><span class="kz">Көлемі.</span><span class="ru">Объём.</span></p><div class="f">$$V = 2 \cdot 10 \cdot 11 = 220$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Дұрыс төртбұрышты пирамиданың табан қабырғасы $6$, бүйір қыры $9$. Көлемі:</span><span class="ru">Сторона основания правильной четырёхугольной пирамиды $6$, боковое ребро $9$. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$108$</li><li>$36\sqrt{7}$</li><li>$108\sqrt{7}$</li><li>$72\sqrt{7}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан — шаршы. Биіктік табанның центріне түседі; центрден төбеге дейін — диагональдың жартысы.</span><span class="ru">Основание — квадрат. Высота падает в центр; от центра до вершины — половина диагонали.</span></p><div class="f">$$\dfrac{6\sqrt2}{2},\quad \left(\dfrac{6\sqrt2}{2}\right)^2 = 18$$</div></li><li><p><span class="kz">Биіктік — Пифагор (гипотенуза — бүйір қыры).</span><span class="ru">Высота — Пифагор (гипотенуза — боковое ребро).</span></p><div class="f">$$H = \sqrt{9^2 - 18} = \sqrt{63} = 3\sqrt{7}$$</div></li><li><p><span class="kz">Көлем.</span><span class="ru">Объём.</span></p><div class="f">$$V = \dfrac13 \cdot 36 \cdot 3\sqrt{7} = 36\sqrt{7}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Тікбұрышты параллелепипедтің екі өлшемі $1$ және $2$, диагоналі $3$. Көлемі:</span><span class="ru">Два измерения прямоугольного параллелепипеда $1$ и $2$, диагональ $3$. Объём:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$8$</li><li>$6$</li><li>$2$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кеңістіктегі Пифагор: $d^2 = a^2 + b^2 + c^2$.</span><span class="ru">Пифагор в пространстве: $d^2 = a^2 + b^2 + c^2$.</span></p><div class="f">$$c^2 = 9 - 1 - 4 = 4 \;\Rightarrow\; c = 2$$</div></li><li><p><span class="kz">Көлемі.</span><span class="ru">Объём.</span></p><div class="f">$$V = 1 \cdot 2 \cdot 2 = 4$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 сынып ЖМБ — §24 «Призма көлемі», §26 «Пирамида және қиық пирамида көлемдері».</span>
+  <span class="ru">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 класс ЕМН — §24 «Объём призмы», §26 «Объёмы пирамиды и усечённой пирамиды».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

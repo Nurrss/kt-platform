@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="11">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> туынды (<a href="10.html">10-тақырып</a>) және түзудің теңдеуі $y = kx + b$.</p>
+  <p class="ru"><b>Сначала вспомни:</b> производную (<a href="10.html">тема 10</a>) и уравнение прямой $y = kx + b$.</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: таудағы шаңғы</span><span class="ru">Пример из жизни: лыжа на горе</span></div>
+  <p class="kz">Иілген тау беткейінде тұрған шаңғыны елестет. Шаңғы — түзу тақтай, ол тауға <b>бір ғана нүктеде</b> тиіп тұр және сол жердегі беткейдің еңісін дәл көрсетеді. Бұл — <b>жанама</b>. Ал оның еңістігі (тіктігі) — сол нүктедегі туынды.</p>
+  <p class="ru">Представь лыжу на изогнутом склоне. Лыжа — прямая доска, она касается склона <b>только в одной точке</b> и точно показывает наклон склона в этом месте. Это <b>касательная</b>. А её наклон (крутизна) — производная в этой точке.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Түзу туралы еске түсір:</b> $y = kx + b$ түзуінде $k$ — еңістігі. $k > 0$ — түзу оңға қарай көтеріледі, $k < 0$ — түседі, $k = 0$ — көлденең. Мысалы, $y = 3x - 5$ үшін $k = 3$.</li>
+  <li><b>Жанаманың еңістігі</b> — туынды: $k = f'(x_0)$.</li>
+  <li><b>Жанама қай нүкте арқылы өтеді?</b> Графиктегі $(x_0;\ f(x_0))$ нүктесі арқылы.</li>
+  <li>Еңістігі мен бір нүктесі белгілі түзу: $y = f(x_0) + f'(x_0)(x - x_0)$. Бұл — бүкіл тақырыптың формуласы.</li>
+  <li><b>Мысал:</b> $y = x^2$, $x_0 = 2$. $f(2) = 4$; $f'(x) = 2x$, $f'(2) = 4$. Жанама: $y = 4 + 4(x - 2) = 4x - 4$.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Вспомним прямую:</b> в прямой $y = kx + b$ число $k$ — наклон. $k > 0$ — прямая поднимается вправо, $k < 0$ — опускается, $k = 0$ — горизонтальна. Например, у $y = 3x - 5$ наклон $k = 3$.</li>
+  <li><b>Наклон касательной</b> — производная: $k = f'(x_0)$.</li>
+  <li><b>Через какую точку проходит касательная?</b> Через точку графика $(x_0;\ f(x_0))$.</li>
+  <li>Прямая с известным наклоном и одной точкой: $y = f(x_0) + f'(x_0)(x - x_0)$. Это формула всей темы.</li>
+  <li><b>Пример:</b> $y = x^2$, $x_0 = 2$. $f(2) = 4$; $f'(x) = 2x$, $f'(2) = 4$. Касательная: $y = 4 + 4(x - 2) = 4x - 4$.</li>
+</ol>
+<p class="kz"><b>Есте сақта:</b> «параллель» = еңістіктері тең; «$Ox$ осіне параллель» = еңістігі 0, яғни $f'(x_0) = 0$; бұрыш: $\operatorname{tg}\alpha = k$, $k = 1 \to 45^\circ$, $k = \sqrt3 \to 60^\circ$, $k = -1 \to 135^\circ$.</p>
+<p class="ru"><b>Запомни:</b> «параллельна» = наклоны равны; «параллельна оси $Ox$» = наклон 0, то есть $f'(x_0) = 0$; угол: $\operatorname{tg}\alpha = k$, $k = 1 \to 45^\circ$, $k = \sqrt3 \to 60^\circ$, $k = -1 \to 135^\circ$.</p>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> <span class="kz">$y = -2x + 7$ түзуінің еңістігі?</span><span class="ru">наклон прямой $y = -2x + 7$?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$k = -2$ <span class="kz">(түзу түседі).</span><span class="ru">(прямая опускается).</span></div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p><b>Жанама</b> — графикке бір нүктеде «жанасып» өтетін түзу. Оның бұрыштық коэффициенті туындыға тең:</p>
+  $$k = f'(x_0) = \operatorname{tg}\alpha,$$
+  <p>мұндағы $\alpha$ — жанама мен $Ox$ осінің оң бағыты арасындағы бұрыш. Бұл — туындының <b>геометриялық мағынасы</b>.</p>
+</div>
+<div class="ru">
+  <p><b>Касательная</b> — прямая, которая «касается» графика в одной точке. Её угловой коэффициент равен производной:</p>
+  $$k = f'(x_0) = \operatorname{tg}\alpha,$$
+  <p>где $\alpha$ — угол между касательной и положительным направлением оси $Ox$. Это <b>геометрический смысл</b> производной.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Жанаманың теңдеуі:</span><span class="ru">Уравнение касательной:</span> $\ y = f(x_0) + f'(x_0)(x - x_0)$</li>
+    <li><span class="kz">Параллель түзулердің бұрыштық коэффициенттері тең:</span><span class="ru">У параллельных прямых угловые коэффициенты равны:</span> $k_1 = k_2$</li>
+    <li><span class="kz">Жанама $Ox$ осіне параллель</span><span class="ru">Касательная параллельна оси $Ox$</span> $\iff f'(x_0) = 0$</li>
+  </ul>
+</div>
+
+<h3><span class="kz">Алгоритм</span><span class="ru">Алгоритм</span></h3>
+<ol class="kz"><li>$f(x_0)$ мәнін тап.</li><li>$f'(x)$ туындысын тап.</li><li>$f'(x_0)$ мәнін есепте.</li><li>Табылған сандарды $y = f(x_0) + f'(x_0)(x - x_0)$ формуласына қойып, ықшамда.</li></ol>
+<ol class="ru"><li>Найди $f(x_0)$.</li><li>Найди производную $f'(x)$.</li><li>Вычисли $f'(x_0)$.</li><li>Подставь числа в формулу $y = f(x_0) + f'(x_0)(x - x_0)$ и упрости.</li></ol>
+
+<figure data-plot='{"box":[-2,3,-2,5],"fns":["x*x","2*x-1"],"points":[[1,1]],"ticks":[["x",1,"1"],["y",1,"1"]],"labels":[[-1.9,4.4,"y = x²",0],[1.7,3.6,"y = 2x − 1",1]]}'>
+  <figcaption><span class="kz">$y = x^2$ параболасына $x_0 = 1$ нүктесінде жүргізілген жанама: $y = 2x - 1$</span><span class="ru">Касательная к параболе $y = x^2$ в точке $x_0 = 1$: $y = 2x - 1$</span></figcaption>
+</figure>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $y = x^2$, $x_0 = 1$</div>
+  <p class="kz">Жанаманың теңдеуін жаз.</p>
+  <p class="ru">Запишите уравнение касательной.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Үш санды табамыз. Біріншісі — нүктенің биіктігі $f(x_0)$.</span><span class="ru">Находим три числа. Первое — высота точки $f(x_0)$.</span></p><div class="f">$$x_0 = 1, \quad f(1) = 1^2 = 1$$</div></li><li><p><span class="kz">Екіншісі — еңістік. Туынды аламыз да, $x_0$-ді қоямыз.</span><span class="ru">Второе — наклон. Берём производную и подставляем $x_0$.</span></p><div class="f">$$f'(x) = 2x, \quad f'(1) = 2$$</div></li><li><p><span class="kz">Формулаға қоямыз.</span><span class="ru">Подставляем в формулу.</span></p><div class="f">$$y = f(x_0) + f'(x_0)(x - x_0) = 1 + 2(x - 1)$$</div></li><li><p><span class="kz">Жақшаны ашып, ықшамдаймыз.</span><span class="ru">Раскрываем скобку и упрощаем.</span></p><div class="f">$$y = 1 + 2x - 2 = 2x - 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = 2x - 1$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $y = \sqrt x + 1$, $x_0 = 4$</div>
+  <p class="kz">Жанаманың теңдеуін жаз.</p>
+  <p class="ru">Запишите уравнение касательной.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі: $x = 4$ қоямыз.</span><span class="ru">Высота точки: подставляем $x = 4$.</span></p><div class="f">$$f(4) = \sqrt4 + 1 = 3$$</div></li><li><p><span class="kz">Туынды: $(\sqrt x)' = \dfrac{1}{2\sqrt x}$, ал $(1)' = 0$.</span><span class="ru">Производная: $(\sqrt x)' = \dfrac{1}{2\sqrt x}$, а $(1)' = 0$.</span></p><div class="f">$$f'(x) = \dfrac{1}{2\sqrt x}, \quad f'(4) = \dfrac{1}{2 \cdot 2} = \dfrac14$$</div></li><li><p><span class="kz">Формулаға қоямыз.</span><span class="ru">Подставляем в формулу.</span></p><div class="f">$$y = 3 + \dfrac14(x - 4) = 3 + \dfrac x4 - 1 = \dfrac x4 + 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = \dfrac{x}{4} + 2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (C деңгейі).</span><span class="ru">Пример 3 (уровень C).</span></div>
+  <p class="kz">$y = x^2 - 4x + 1$ графигіне жүргізілген жанама $y = 2x - 3$ түзуіне параллель болатын нүктені тап.</p>
+  <p class="ru">Найдите точку, в которой касательная к графику $y = x^2 - 4x + 1$ параллельна прямой $y = 2x - 3$.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">«Параллель» — еңістіктері тең. $y = 2x - 3$ түзуінің еңістігі $k = 2$. Демек жанаманың еңістігі де 2.</span><span class="ru">«Параллельна» — наклоны равны. У прямой $y = 2x - 3$ наклон $k = 2$. Значит, наклон касательной тоже 2.</span></p><div class="f">$$f'(x_0) = 2$$</div></li><li><p><span class="kz">Туындыны тауып, 2-ге теңестіреміз.</span><span class="ru">Находим производную и приравниваем к 2.</span></p><div class="f">$$f'(x) = 2x - 4 \;\Rightarrow\; 2x_0 - 4 = 2 \;\Rightarrow\; x_0 = 3$$</div></li><li><p><span class="kz">Нүктенің екінші координатасы: $x = 3$-ті функцияға қоямыз.</span><span class="ru">Вторая координата точки: подставляем $x = 3$ в функцию.</span></p><div class="f">$$f(3) = 9 - 12 + 1 = -2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(3; -2)$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Формулаға $f'(x_0)$ сан мәнінің орнына $f'(x)$ өрнегін қою.</li>
+    <li>$f(x_0)$ орнына $x_0$-ді жазу.</li>
+    <li>Бұрышты тапқанда $\operatorname{tg}\alpha = k$ екенін ұмыту: $k = 1 \Rightarrow \alpha = 45^\circ$, $k = -1 \Rightarrow \alpha = 135^\circ$.</li>
+  </ul>
+  <ul class="ru">
+    <li>Подставляют в формулу выражение $f'(x)$ вместо числа $f'(x_0)$.</li>
+    <li>Пишут $x_0$ вместо $f(x_0)$.</li>
+    <li>При поиске угла забывают, что $\operatorname{tg}\alpha = k$: $k = 1 \Rightarrow \alpha = 45^\circ$, $k = -1 \Rightarrow \alpha = 135^\circ$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Әр тапсырмада үш санды тап: $x_0$, $f(x_0)$, $f'(x_0)$ — сосын формулаға қой.</p>
+<p class="ru">В каждом задании найди три числа: $x_0$, $f(x_0)$, $f'(x_0)$ — потом подставь в формулу.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">$y = x^2$ графигіне $x_0 = 3$ нүктесінде жүргізілген жанаманың еңістігі</span><span class="ru">Наклон касательной к $y = x^2$ в точке $x_0 = 3$</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Еңістік — туындының мәні.</span><span class="ru">Наклон — значение производной.</span></p><div class="f">$$f'(x) = 2x, \quad f'(3) = 6$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $6$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">$y = x^3$, $x_0 = 1$: жанама теңдеуі</span><span class="ru">$y = x^3$, $x_0 = 1$: уравнение касательной</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Нүкте: $f(1) = 1^3 = 1$.</span><span class="ru">Точка: $f(1) = 1^3 = 1$.</span></p><div class="f">$$f(1) = 1$$</div></li><li><p><span class="kz">Еңістік: $f'(x) = 3x^2$, $f'(1) = 3$.</span><span class="ru">Наклон: $f'(x) = 3x^2$, $f'(1) = 3$.</span></p><div class="f">$$f'(1) = 3$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = 1 + 3(x - 1) = 3x - 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = 3x - 2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">$y = x^2 - 2x$, $x_0 = 0$: жанама теңдеуі</span><span class="ru">$y = x^2 - 2x$, $x_0 = 0$: уравнение касательной</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Нүкте: $f(0) = 0 - 0 = 0$.</span><span class="ru">Точка: $f(0) = 0 - 0 = 0$.</span></p><div class="f">$$f(0) = 0$$</div></li><li><p><span class="kz">Еңістік: $f'(x) = 2x - 2$, $f'(0) = -2$.</span><span class="ru">Наклон: $f'(x) = 2x - 2$, $f'(0) = -2$.</span></p><div class="f">$$f'(0) = -2$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = 0 + (-2)(x - 0) = -2x$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = -2x$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">$y = \dfrac{x^3}{3}$ графигіне $x_0 = 1$ нүктесінде жүргізілген жанама $Ox$ осімен қандай бұрыш жасайды?</span><span class="ru">Какой угол с осью $Ox$ образует касательная к $y = \dfrac{x^3}{3}$ в точке $x_0 = 1$?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Еңістікті табамыз: $\left(\dfrac{x^3}{3}\right)' = \dfrac{3x^2}{3} = x^2$.</span><span class="ru">Находим наклон: $\left(\dfrac{x^3}{3}\right)' = \dfrac{3x^2}{3} = x^2$.</span></p><div class="f">$$f'(1) = 1$$</div></li><li><p><span class="kz">Еңістік — бұрыштың тангенсі. Тангенсі 1 болатын бұрыш — $45^\circ$.</span><span class="ru">Наклон — тангенс угла. Угол с тангенсом 1 — $45^\circ$.</span></p><div class="f">$$\operatorname{tg}\alpha = 1 \;\Rightarrow\; \alpha = 45^\circ$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $45^\circ$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">$y = \sqrt x$, $x_0 = 1$: жанама теңдеуі</span><span class="ru">$y = \sqrt x$, $x_0 = 1$: уравнение касательной</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Нүкте: $f(1) = \sqrt1 = 1$.</span><span class="ru">Точка: $f(1) = \sqrt1 = 1$.</span></p><div class="f">$$f(1) = 1$$</div></li><li><p><span class="kz">Еңістік: $f'(x) = \dfrac{1}{2\sqrt x}$, $f'(1) = \dfrac12$.</span><span class="ru">Наклон: $f'(x) = \dfrac{1}{2\sqrt x}$, $f'(1) = \dfrac12$.</span></p><div class="f">$$f'(1) = \dfrac12$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = 1 + \dfrac12(x - 1) = \dfrac x2 + \dfrac12$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = \dfrac x2 + \dfrac12$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">$y = x^2 + 4x$ графигіне жүргізілген жанама көлденең болатын $x_0$</span><span class="ru">При каком $x_0$ касательная к $y = x^2 + 4x$ горизонтальна?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жанама көлденең — еңістігі 0, яғни туынды нөлге тең.</span><span class="ru">Касательная горизонтальна — наклон 0, то есть производная равна нулю.</span></p><div class="f">$$f'(x) = 2x + 4 = 0$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$x_0 = -2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x_0 = -2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">$y = 2x^2 - 3$ графигіне $y = 4x + 1$ түзуіне параллель жүргізілген жанаманың теңдеуі</span><span class="ru">Уравнение касательной к $y = 2x^2 - 3$, параллельной прямой $y = 4x + 1$</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Параллель — еңістіктері тең: $k = 4$.</span><span class="ru">Параллельна — наклоны равны: $k = 4$.</span></p><div class="f">$$f'(x) = 4x = 4 \;\Rightarrow\; x_0 = 1$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(1) = 2 - 3 = -1$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = -1 + 4(x - 1) = 4x - 5$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = 4x - 5$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = x^3$ графигіне $x_0 = 2$ нүктесінде жүргізілген жанаманың бұрыштық коэффициенті:</span><span class="ru">Угловой коэффициент касательной к графику $y = x^3$ в точке $x_0 = 2$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$8$</li><li>$12$</li><li>$6$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұрыштық коэффициент (еңістік) — туындының мәні.</span><span class="ru">Угловой коэффициент (наклон) — значение производной.</span></p><div class="f">$$f'(x) = 3x^2, \quad f'(2) = 3 \cdot 4 = 12$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = x^2 + 1$ графигіне $x_0 = 1$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к графику $y = x^2 + 1$ в точке $x_0 = 1$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y = 2x$</li><li>$y = 2x + 1$</li><li>$y = x + 1$</li><li>$y = 2x - 2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүкте мен еңістік.</span><span class="ru">Точка и наклон.</span></p><div class="f">$$f(1) = 2, \quad f'(x) = 2x, \quad f'(1) = 2$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = 2 + 2(x - 1) = 2x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = x^2$ графигіне $x_0 = \dfrac12$ нүктесінде жүргізілген жанама $Ox$ осімен қандай бұрыш жасайды?</span><span class="ru">Какой угол с осью $Ox$ образует касательная к графику $y = x^2$ в точке $x_0 = \dfrac12$?</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$30^\circ$</li><li>$60^\circ$</li><li>$45^\circ$</li><li>$135^\circ$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Еңістік.</span><span class="ru">Наклон.</span></p><div class="f">$$f'(x) = 2x, \quad f'\left(\tfrac12\right) = 1$$</div></li><li><p><span class="kz">$\operatorname{tg}\alpha = 1 \Rightarrow \alpha = 45^\circ$.</span><span class="ru">$\operatorname{tg}\alpha = 1 \Rightarrow \alpha = 45^\circ$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = e^x$ графигіне $x_0 = 0$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к графику $y = e^x$ в точке $x_0 = 0$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y = x$</li><li>$y = ex$</li><li>$y = 1$</li><li>$y = x + 1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$e^0 = 1$ және $(e^x)' = e^x$.</span><span class="ru">$e^0 = 1$ и $(e^x)' = e^x$.</span></p><div class="f">$$f(0) = 1, \quad f'(0) = 1$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = 1 + 1 \cdot (x - 0) = x + 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = x^2 - 6x + 2$ графигіне жүргізілген жанама $Ox$ осіне параллель болатын нүкте:</span><span class="ru">Точка, в которой касательная к графику $y = x^2 - 6x + 2$ параллельна оси $Ox$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(-3; 29)$</li><li>$(3; -7)$</li><li>$(0; 2)$</li><li>$(3; -9)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осіне параллель — еңістігі 0.</span><span class="ru">Параллельна оси $Ox$ — наклон 0.</span></p><div class="f">$$f'(x) = 2x - 6 = 0 \;\Rightarrow\; x = 3$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(3) = 9 - 18 + 2 = -7$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \dfrac1x$ графигіне $x_0 = 1$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к графику $y = \dfrac1x$ в точке $x_0 = 1$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = x$</li><li>$y = -x$</li><li>$y = -x + 2$</li><li>$y = -x + 1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүкте мен еңістік: $\left(\dfrac1x\right)' = -\dfrac{1}{x^2}$.</span><span class="ru">Точка и наклон: $\left(\dfrac1x\right)' = -\dfrac{1}{x^2}$.</span></p><div class="f">$$f(1) = 1, \quad f'(1) = -1$$</div></li><li><p><span class="kz">Формула.</span><span class="ru">Формула.</span></p><div class="f">$$y = 1 - (x - 1) = -x + 2$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = -x^{4}$ графигіне $x_0 = -1$ нүктесінде жүргізілген жанаманың бұрыштық коэффициенті:</span><span class="ru">Угловой коэффициент касательной к графику $y = -x^{4}$ в точке $x_0 = -1$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$5$</li><li>$-1$</li><li>$4$</li><li>$-4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұрыштық коэффициент — туындының $x_0$ нүктесіндегі мәні.</span><span class="ru">Угловой коэффициент — значение производной в точке $x_0$.</span></p><div class="f">$$y' = -4x^{3}$$</div></li><li><p><span class="kz">$x_0 = -1$ қоямыз.</span><span class="ru">Подставляем $x_0 = -1$.</span></p><div class="f">$$k = y'(-1) = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = 3x^{2}$ графигіне $x_0 = -2$ нүктесінде жүргізілген жанаманың бұрыштық коэффициенті:</span><span class="ru">Угловой коэффициент касательной к графику $y = 3x^{2}$ в точке $x_0 = -2$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-11$</li><li>$12$</li><li>$-12$</li><li>$24$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұрыштық коэффициент — туындының $x_0$ нүктесіндегі мәні.</span><span class="ru">Угловой коэффициент — значение производной в точке $x_0$.</span></p><div class="f">$$y' = 6x$$</div></li><li><p><span class="kz">$x_0 = -2$ қоямыз.</span><span class="ru">Подставляем $x_0 = -2$.</span></p><div class="f">$$k = y'(-2) = -12$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = -x^{3}$ графигіне $x_0 = 1$ нүктесінде жүргізілген жанаманың бұрыштық коэффициенті:</span><span class="ru">Угловой коэффициент касательной к графику $y = -x^{3}$ в точке $x_0 = 1$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-1$</li><li>$-2$</li><li>$3$</li><li>$-3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұрыштық коэффициент — туындының $x_0$ нүктесіндегі мәні.</span><span class="ru">Угловой коэффициент — значение производной в точке $x_0$.</span></p><div class="f">$$y' = -3x^{2}$$</div></li><li><p><span class="kz">$x_0 = 1$ қоямыз.</span><span class="ru">Подставляем $x_0 = 1$.</span></p><div class="f">$$k = y'(1) = -3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = -x^2 + 2$ графигіне $x_0 = 0$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к графику $y = -x^2 + 2$ в точке $x_0 = 0$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y = x + 2$</li><li>$y = -2$</li><li>$y = 2x$</li><li>$y = 2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі $f(x_0)$.</span><span class="ru">Высота точки $f(x_0)$.</span></p><div class="f">$$f(0) = 2$$</div></li><li><p><span class="kz">Еңістік — туындының мәні.</span><span class="ru">Наклон — значение производной.</span></p><div class="f">$$f'(x) = -2x,\quad f'(0) = 0$$</div></li><li><p><span class="kz">Формулаға қойып, ықшамдаймыз.</span><span class="ru">Подставляем в формулу и упрощаем.</span></p><div class="f">$$y = 2 + 0(x - 0) = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = x^2$ графигіне $x_0 = -\dfrac12$ нүктесінде жүргізілген жанама $Ox$ осімен қандай бұрыш жасайды?</span><span class="ru">Какой угол с осью $Ox$ образует касательная к $y = x^2$ в точке $x_0 = -\dfrac12$?</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$30^\circ$</li><li>$45^\circ$</li><li>$60^\circ$</li><li>$135^\circ$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Еңістік — туындының мәні.</span><span class="ru">Наклон — значение производной.</span></p><div class="f">$$k = y'(-\dfrac12) = -1$$</div></li><li><p><span class="kz">Еңістік — бұрыштың тангенсі. Кестеден бұрышты табамыз (теріс болса — доғал бұрыш).</span><span class="ru">Наклон — тангенс угла. Находим угол по таблице (отрицательный — тупой угол).</span></p><div class="f">$$\operatorname{tg}\alpha = -1 \;\Rightarrow\; \alpha = 135^\circ$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = -x^2 + 6x - 5$ графигіне жүргізілген жанама $Ox$ осіне параллель болатын нүкте:</span><span class="ru">Точка, в которой касательная к графику $y = -x^2 + 6x - 5$ параллельна оси $Ox$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(0; -5)$</li><li>$(-3; -32)$</li><li>$(3; 4)$</li><li>$(3; -5)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осіне параллель — еңістігі 0, яғни туынды нөлге тең.</span><span class="ru">Параллельна оси $Ox$ — наклон 0, то есть производная равна нулю.</span></p><div class="f">$$f'(x) = -2x + 6 = 0 \;\Rightarrow\; x = 3$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(3) = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = -x^2 - 4x + 2$ графигіне $x_0 = 2$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к графику $y = -x^2 - 4x + 2$ в точке $x_0 = 2$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y = -8x - 6$</li><li>$y = -8x - 10$</li><li>$y = -8x + 6$</li><li>$y = -10x - 8$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі $f(x_0)$.</span><span class="ru">Высота точки $f(x_0)$.</span></p><div class="f">$$f(2) = -10$$</div></li><li><p><span class="kz">Еңістік — туындының мәні.</span><span class="ru">Наклон — значение производной.</span></p><div class="f">$$f'(x) = -2x - 4,\quad f'(2) = -8$$</div></li><li><p><span class="kz">Формулаға қойып, ықшамдаймыз.</span><span class="ru">Подставляем в формулу и упрощаем.</span></p><div class="f">$$y = -10 + \left(-8\right)(x - 2) = -8x + 6$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = x^2$ графигіне $x_0 = \dfrac12$ нүктесінде жүргізілген жанама $Ox$ осімен қандай бұрыш жасайды?</span><span class="ru">Какой угол с осью $Ox$ образует касательная к $y = x^2$ в точке $x_0 = \dfrac12$?</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$135^\circ$</li><li>$60^\circ$</li><li>$45^\circ$</li><li>$30^\circ$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Еңістік — туындының мәні.</span><span class="ru">Наклон — значение производной.</span></p><div class="f">$$k = y'(\dfrac12) = 1$$</div></li><li><p><span class="kz">Еңістік — бұрыштың тангенсі. Кестеден бұрышты табамыз (теріс болса — доғал бұрыш).</span><span class="ru">Наклон — тангенс угла. Находим угол по таблице (отрицательный — тупой угол).</span></p><div class="f">$$\operatorname{tg}\alpha = 1 \;\Rightarrow\; \alpha = 45^\circ$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = -x^2 - 2x - 1$ графигіне жүргізілген жанама $Ox$ осіне параллель болатын нүкте:</span><span class="ru">Точка, в которой касательная к графику $y = -x^2 - 2x - 1$ параллельна оси $Ox$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(-1; -1)$</li><li>$(-1; 0)$</li><li>$(1; -4)$</li><li>$(0; -1)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осіне параллель — еңістігі 0, яғни туынды нөлге тең.</span><span class="ru">Параллельна оси $Ox$ — наклон 0, то есть производная равна нулю.</span></p><div class="f">$$f'(x) = -2x - 2 = 0 \;\Rightarrow\; x = -1$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(-1) = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = 2x^2 - 4x$ графигіне $x_0 = 2$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к графику $y = 2x^2 - 4x$ в точке $x_0 = 2$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y = 4x$</li><li>$y = 4$</li><li>$y = 4x + 8$</li><li>$y = 4x - 8$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі $f(x_0)$.</span><span class="ru">Высота точки $f(x_0)$.</span></p><div class="f">$$f(2) = 0$$</div></li><li><p><span class="kz">Еңістік — туындының мәні.</span><span class="ru">Наклон — значение производной.</span></p><div class="f">$$f'(x) = 4x - 4,\quad f'(2) = 4$$</div></li><li><p><span class="kz">Формулаға қойып, ықшамдаймыз.</span><span class="ru">Подставляем в формулу и упрощаем.</span></p><div class="f">$$y = 0 + 4(x - 2) = 4x - 8$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = 2x^2 - 12x + 3$ графигіне жүргізілген жанама $Ox$ осіне параллель болатын нүкте:</span><span class="ru">Точка, в которой касательная к графику $y = 2x^2 - 12x + 3$ параллельна оси $Ox$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(3; 3)$</li><li>$(-3; 57)$</li><li>$(3; -15)$</li><li>$(0; 3)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$Ox$ осіне параллель — еңістігі 0, яғни туынды нөлге тең.</span><span class="ru">Параллельна оси $Ox$ — наклон 0, то есть производная равна нулю.</span></p><div class="f">$$f'(x) = 4x - 12 = 0 \;\Rightarrow\; x = 3$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(3) = -15$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = x^2 - x$ графигіне $y = 3x + 1$ түзуіне параллель жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к $y = x^2 - x$, параллельной прямой $y = 3x + 1$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = 3x - 4$</li><li>$y = -3x - 4$</li><li>$y = 3x + 2$</li><li>$y = 3x + 1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Параллель — еңістіктері тең: $k = 3$.</span><span class="ru">Параллельна — наклоны равны: $k = 3$.</span></p><div class="f">$$f'(x) = 2x - 1 = 3 \;\Rightarrow\; x_0 = 2$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(2) = 2$$</div></li><li><p><span class="kz">Жанама.</span><span class="ru">Касательная.</span></p><div class="f">$$y = 2 + 3(x - 2) = 3x - 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = \dfracx$ графигіне $x_0 = 1$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к $y = \dfracx$ в точке $x_0 = 1$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = -x + 1$</li><li>$y = -x$</li><li>$y = x$</li><li>$y = -x + 2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі мен еңістігін табамыз.</span><span class="ru">Находим высоту точки и наклон.</span></p><div class="f">$$f(1) = 1,\quad f'(1) = -1$$</div></li><li><p><span class="kz">$y = f(x_0) + f'(x_0)(x - x_0)$ формуласына қоямыз.</span><span class="ru">Подставляем в формулу $y = f(x_0) + f'(x_0)(x - x_0)$.</span></p><div class="f">$$y = -x + 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = x^2 - x - 2$ графигіне $y = 3x + 4$ түзуіне параллель жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к $y = x^2 - x - 2$, параллельной прямой $y = 3x + 4$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = -3x - 6$</li><li>$y = 3x - 6$</li><li>$y = 3x + 4$</li><li>$y = 3x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Параллель — еңістіктері тең: $k = 3$.</span><span class="ru">Параллельна — наклоны равны: $k = 3$.</span></p><div class="f">$$f'(x) = 2x - 1 = 3 \;\Rightarrow\; x_0 = 2$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(2) = 0$$</div></li><li><p><span class="kz">Жанама.</span><span class="ru">Касательная.</span></p><div class="f">$$y = 0 + 3(x - 2) = 3x - 6$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = \dfracx$ графигіне $x_0 = -1$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к $y = \dfracx$ в точке $x_0 = -1$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = -x - 2$</li><li>$y = x$</li><li>$y = -x$</li><li>$y = -x + 2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі мен еңістігін табамыз.</span><span class="ru">Находим высоту точки и наклон.</span></p><div class="f">$$f(-1) = -1,\quad f'(-1) = -1$$</div></li><li><p><span class="kz">$y = f(x_0) + f'(x_0)(x - x_0)$ формуласына қоямыз.</span><span class="ru">Подставляем в формулу $y = f(x_0) + f'(x_0)(x - x_0)$.</span></p><div class="f">$$y = -x - 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = 2x^2 - 2$ графигіне $y = -4x + 1$ түзуіне параллель жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к $y = 2x^2 - 2$, параллельной прямой $y = -4x + 1$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = -4x$</li><li>$y = -4x - 4$</li><li>$y = -4x + 1$</li><li>$y = 4x - 4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Параллель — еңістіктері тең: $k = -4$.</span><span class="ru">Параллельна — наклоны равны: $k = -4$.</span></p><div class="f">$$f'(x) = 4x = -4 \;\Rightarrow\; x_0 = -1$$</div></li><li><p><span class="kz">Нүктенің биіктігі.</span><span class="ru">Высота точки.</span></p><div class="f">$$f(-1) = 0$$</div></li><li><p><span class="kz">Жанама.</span><span class="ru">Касательная.</span></p><div class="f">$$y = 0 + \left(-4\right)(x - \left(-1\right)) = -4x - 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = e^x$ графигіне $x_0 = 0$ нүктесінде жүргізілген жанаманың теңдеуі:</span><span class="ru">Уравнение касательной к $y = e^x$ в точке $x_0 = 0$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y = x$</li><li>$y = 1$</li><li>$y = x + 1$</li><li>$y = ex$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нүктенің биіктігі мен еңістігін табамыз.</span><span class="ru">Находим высоту точки и наклон.</span></p><div class="f">$$f(0) = 1,\quad f'(0) = e^0 = 1$$</div></li><li><p><span class="kz">$y = f(x_0) + f'(x_0)(x - x_0)$ формуласына қоямыз.</span><span class="ru">Подставляем в формулу $y = f(x_0) + f'(x_0)(x - x_0)$.</span></p><div class="f">$$y = x + 1$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ — «Туындының геометриялық мағынасы. Жанаманың теңдеуі».</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН — «Геометрический смысл производной. Уравнение касательной».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

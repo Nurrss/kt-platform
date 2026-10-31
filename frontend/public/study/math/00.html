@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="00">
+<main>
+
+<div class="card simple">
+  <p class="kz"><b>Бұл тарау кімге арналған?</b> Математиканы ұмытып қалған немесе мектепте жақсы түсінбеген әр адамға. Мұнда кейінгі 20 тақырыпта қажет болатын ең негізгі нәрселер бар. Асықпа: әр бөлімді оқы, мысалды өзің қайтала, кішкене сұраққа жауап бер. Бұл тарауды жақсы білсең, қалғаны әлдеқайда жеңіл болады.</p>
+  <p class="ru"><b>Для кого эта глава?</b> Для всех, кто забыл математику или плохо понял её в школе. Здесь самое необходимое для следующих 20 тем. Не торопись: прочитай каждый раздел, повтори пример сам, ответь на маленький вопрос. Если хорошо знаешь эту главу, остальное будет намного легче.</p>
+</div>
+
+<h2 data-icon="flag"><span class="kz">1. Бөлшектер</span><span class="ru">1. Дроби</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Пиццаны 4 тең бөлікке кестің. Сен 3 бөлігін жедің. Сен пиццаның $\dfrac34$ бөлігін жедің: <b>астындағы сан (бөлім)</b> — пицца неше бөлікке бөлінді, <b>үстіндегі сан (алым)</b> — неше бөлік алдың.</p>
+  <p class="ru">Разрезали пиццу на 4 равных куска. Ты съел 3 куска. Ты съел $\dfrac34$ пиццы: <b>нижнее число (знаменатель)</b> — на сколько частей разрезали, <b>верхнее (числитель)</b> — сколько частей взял.</p>
+</div>
+<ul class="steps kz">
+  <li><b>Қысқарту:</b> алым мен бөлімді бір санға бөлуге болады: $\dfrac{6}{8} = \dfrac{6:2}{8:2} = \dfrac34$.</li>
+  <li><b>Қосу/азайту:</b> бөлімдер бірдей болуы керек. $\dfrac12 + \dfrac13$: ортақ бөлім 6. $\dfrac12 = \dfrac36$, $\dfrac13 = \dfrac26$, сонда $\dfrac36 + \dfrac26 = \dfrac56$.</li>
+  <li><b>Көбейту:</b> алымды алымға, бөлімді бөлімге: $\dfrac23 \cdot \dfrac45 = \dfrac{8}{15}$.</li>
+  <li><b>Бөлу:</b> екінші бөлшекті «төңкеріп» көбейтеміз: $\dfrac23 : \dfrac45 = \dfrac23 \cdot \dfrac54 = \dfrac{10}{12} = \dfrac56$.</li>
+  <li><b>Нөлге бөлуге болмайды!</b> $\dfrac{5}{0}$ — мағынасы жоқ. Сондықтан кейін бөлім нөлге тең болатын $x$-терді әрқашан алып тастаймыз.</li>
+</ul>
+<ul class="steps ru">
+  <li><b>Сокращение:</b> числитель и знаменатель можно делить на одно число: $\dfrac{6}{8} = \dfrac{6:2}{8:2} = \dfrac34$.</li>
+  <li><b>Сложение/вычитание:</b> знаменатели должны быть одинаковыми. $\dfrac12 + \dfrac13$: общий знаменатель 6. $\dfrac12 = \dfrac36$, $\dfrac13 = \dfrac26$, тогда $\dfrac36 + \dfrac26 = \dfrac56$.</li>
+  <li><b>Умножение:</b> числитель на числитель, знаменатель на знаменатель: $\dfrac23 \cdot \dfrac45 = \dfrac{8}{15}$.</li>
+  <li><b>Деление:</b> вторую дробь «переворачиваем» и умножаем: $\dfrac23 : \dfrac45 = \dfrac23 \cdot \dfrac54 = \dfrac{10}{12} = \dfrac56$.</li>
+  <li><b>На ноль делить нельзя!</b> $\dfrac{5}{0}$ — не имеет смысла. Поэтому дальше мы всегда исключаем $x$, при которых знаменатель равен нулю.</li>
+</ul>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\dfrac14 + \dfrac12 = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$\dfrac14 + \dfrac24 = \dfrac34$</div></details></div>
+
+<h2 data-icon="flag"><span class="kz">2. Теріс сандар және таңбалар</span><span class="ru">2. Отрицательные числа и знаки</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Термометр: $+5^\circ$ — жылы, $-5^\circ$ — суық. Нөлден төмен сандар — теріс сандар. $-3$ саны $-1$-ден кіші, себебі ол нөлден алысырақ төменде.</p>
+  <p class="ru">Термометр: $+5^\circ$ — тепло, $-5^\circ$ — холодно. Числа ниже нуля — отрицательные. Число $-3$ меньше, чем $-1$, потому что оно ниже нуля дальше.</p>
+</div>
+<div class="table-wrap"><table>
+  <tr><th><span class="kz">Көбейту / бөлу</span><span class="ru">Умножение / деление</span></th><th><span class="kz">Нәтиже</span><span class="ru">Результат</span></th><th><span class="kz">Мысал</span><span class="ru">Пример</span></th></tr>
+  <tr><td>$(+) \cdot (+)$</td><td>$+$</td><td>$3 \cdot 4 = 12$</td></tr>
+  <tr><td>$(-) \cdot (-)$</td><td>$+$</td><td>$(-3) \cdot (-4) = 12$</td></tr>
+  <tr><td>$(+) \cdot (-)$</td><td>$-$</td><td>$3 \cdot (-4) = -12$</td></tr>
+</table></div>
+<p class="kz">Жақша алдында минус тұрса, жақшаны ашқанда ішіндегі <b>барлық</b> таңбалар ауысады: $-(2x - 5) = -2x + 5$.</p>
+<p class="ru">Если перед скобкой минус, при раскрытии меняются <b>все</b> знаки внутри: $-(2x - 5) = -2x + 5$.</p>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $(-2) \cdot (-3) - 10 = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$6 - 10 = -4$</div></details></div>
+
+<h2 data-icon="flag"><span class="kz">3. Дәреже</span><span class="ru">3. Степень</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Бір бактерия әр сағат сайын екіге бөлінеді. 1 сағаттан кейін — 2, 2 сағаттан кейін — $2 \cdot 2 = 4$, 3 сағаттан кейін — $2 \cdot 2 \cdot 2 = 8$. Бір санды өзіне бірнеше рет көбейтуді қысқаша <b>дәреже</b> деп жазамыз: $2 \cdot 2 \cdot 2 = 2^3$. Мұндағы 2 — <b>негіз</b>, 3 — <b>көрсеткіш</b> (неше рет көбейттік).</p>
+  <p class="ru">Одна бактерия каждый час делится на две. Через 1 час — 2, через 2 часа — $2 \cdot 2 = 4$, через 3 часа — $2 \cdot 2 \cdot 2 = 8$. Умножение числа на себя несколько раз коротко записывают как <b>степень</b>: $2 \cdot 2 \cdot 2 = 2^3$. Здесь 2 — <b>основание</b>, 3 — <b>показатель</b> (сколько раз умножили).</p>
+</div>
+<div class="card formulas">
+  <ul>
+    <li>$a^1 = a$, $\quad a^0 = 1$ <span class="kz">(кез келген $a \ne 0$)</span><span class="ru">(любое $a \ne 0$)</span></li>
+    <li>$a^{-n} = \dfrac{1}{a^n}$: $\ 2^{-3} = \dfrac18$ <span class="kz">— минус «бөлшекке айналдырады», санды теріс етпейді!</span><span class="ru">— минус «переворачивает в дробь», а не делает число отрицательным!</span></li>
+    <li>$a^m \cdot a^n = a^{m+n}$: $\ 2^3 \cdot 2^2 = 2^5 = 32$</li>
+    <li>$\dfrac{a^m}{a^n} = a^{m-n}$: $\ \dfrac{3^5}{3^3} = 3^2 = 9$</li>
+    <li>$(a^m)^n = a^{mn}$: $\ (2^3)^2 = 2^6 = 64$</li>
+    <li>$(ab)^n = a^nb^n$, $\quad \left(\dfrac ab\right)^n = \dfrac{a^n}{b^n}$</li>
+  </ul>
+</div>
+<p class="kz">Жатқа білуге пайдалы: $2^{1..6} = 2, 4, 8, 16, 32, 64$; $\ 3^{1..4} = 3, 9, 27, 81$; $\ 5^{1..3} = 5, 25, 125$.</p>
+<p class="ru">Полезно знать наизусть: $2^{1..6} = 2, 4, 8, 16, 32, 64$; $\ 3^{1..4} = 3, 9, 27, 81$; $\ 5^{1..3} = 5, 25, 125$.</p>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $5^{-2} = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$\dfrac{1}{5^2} = \dfrac{1}{25}$</div></details></div>
+
+<h2 data-icon="flag"><span class="kz">4. Квадрат түбір</span><span class="ru">4. Квадратный корень</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Шаршы бөлменің ауданы 25 м². Қабырғасы қанша? Өзіне көбейткенде 25 беретін сан — 5. Бұл сұрақты $\sqrt{25} = 5$ деп жазамыз. Түбір — дәрежеге «кері» амал: $5^2 = 25 \iff \sqrt{25} = 5$.</p>
+  <p class="ru">Площадь квадратной комнаты 25 м². Какая сторона? Число, которое при умножении на себя даёт 25, — это 5. Записываем: $\sqrt{25} = 5$. Корень — действие, «обратное» степени: $5^2 = 25 \iff \sqrt{25} = 5$.</p>
+</div>
+<ul class="kz">
+  <li>$\sqrt{a}$ тек $a \ge 0$ болғанда бар және өзі де $\ge 0$: $\sqrt{-4}$ — нақты сандарда жоқ.</li>
+  <li>$\sqrt{ab} = \sqrt a \cdot \sqrt b$: $\ \sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$.</li>
+  <li>$\left(\sqrt a\right)^2 = a$, бірақ $\sqrt{a^2} = |a|$ (модуль — санның «минуссыз» мәні: $|-3| = 3$).</li>
+</ul>
+<ul class="ru">
+  <li>$\sqrt{a}$ существует только при $a \ge 0$ и сам $\ge 0$: $\sqrt{-4}$ — в действительных числах нет.</li>
+  <li>$\sqrt{ab} = \sqrt a \cdot \sqrt b$: $\ \sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$.</li>
+  <li>$\left(\sqrt a\right)^2 = a$, но $\sqrt{a^2} = |a|$ (модуль — значение числа «без минуса»: $|-3| = 3$).</li>
+</ul>
+<p class="kz">Жатқа: $\sqrt{1}, \sqrt{4}, \sqrt{9}, \dots, \sqrt{144} = 1, 2, 3, \dots, 12$. $\ \sqrt2 \approx 1{,}41$, $\sqrt3 \approx 1{,}73$.</p>
+<p class="ru">Наизусть: $\sqrt{1}, \sqrt{4}, \sqrt{9}, \dots, \sqrt{144} = 1, 2, 3, \dots, 12$. $\ \sqrt2 \approx 1{,}41$, $\sqrt3 \approx 1{,}73$.</p>
+
+<h2 data-icon="flag"><span class="kz">5. Теңдеулер</span><span class="ru">5. Уравнения</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Теңдеу — тепе-теңдіктегі таразы. Сол жақта $2x + 3$, оң жақта 11. Таразы теңгерілген күйде қалу үшін екі жаққа <b>бірдей</b> амал жасаймыз: екі жақтан 3 алсақ — $2x = 8$, екі жақты 2-ге бөлсек — $x = 4$. Тексеру: $2 \cdot 4 + 3 = 11$ ✓.</p>
+  <p class="ru">Уравнение — весы в равновесии. Слева $2x + 3$, справа 11. Чтобы весы остались в равновесии, делаем с обеих сторон <b>одно и то же</b>: убираем 3 с обеих сторон — $2x = 8$, делим обе стороны на 2 — $x = 4$. Проверка: $2 \cdot 4 + 3 = 11$ ✓.</p>
+</div>
+<h3><span class="kz">Квадрат теңдеу $ax^2 + bx + c = 0$</span><span class="ru">Квадратное уравнение $ax^2 + bx + c = 0$</span></h3>
+<ol class="steps kz">
+  <li>$a$, $b$, $c$ сандарын жаз. $x^2 - 5x + 6 = 0$ үшін: $a = 1$, $b = -5$, $c = 6$.</li>
+  <li>Дискриминантты есепте: $D = b^2 - 4ac = 25 - 24 = 1$.</li>
+  <li>$D > 0$ — екі түбір, $D = 0$ — бір түбір, $D < 0$ — нақты түбір жоқ.</li>
+  <li>$x = \dfrac{-b \pm \sqrt D}{2a} = \dfrac{5 \pm 1}{2}$: $x_1 = 3$, $x_2 = 2$.</li>
+  <li>Виет теоремасы ($a = 1$): $x_1 + x_2 = -b$, $x_1 x_2 = c$. Тексеру: $3 + 2 = 5$, $3 \cdot 2 = 6$ ✓.</li>
+</ol>
+<ol class="steps ru">
+  <li>Выпиши $a$, $b$, $c$. Для $x^2 - 5x + 6 = 0$: $a = 1$, $b = -5$, $c = 6$.</li>
+  <li>Посчитай дискриминант: $D = b^2 - 4ac = 25 - 24 = 1$.</li>
+  <li>$D > 0$ — два корня, $D = 0$ — один корень, $D < 0$ — действительных корней нет.</li>
+  <li>$x = \dfrac{-b \pm \sqrt D}{2a} = \dfrac{5 \pm 1}{2}$: $x_1 = 3$, $x_2 = 2$.</li>
+  <li>Теорема Виета ($a = 1$): $x_1 + x_2 = -b$, $x_1 x_2 = c$. Проверка: $3 + 2 = 5$, $3 \cdot 2 = 6$ ✓.</li>
+</ol>
+<div class="card formulas">
+  <ul>
+    <li>$(a + b)^2 = a^2 + 2ab + b^2$, $\quad (a - b)^2 = a^2 - 2ab + b^2$</li>
+    <li>$a^2 - b^2 = (a - b)(a + b)$</li>
+  </ul>
+</div>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $x^2 - 9 = 0$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$x^2 = 9 \Rightarrow x = \pm 3$</div></details></div>
+
+<h2 data-icon="flag"><span class="kz">6. Аралықтар және белгілер</span><span class="ru">6. Промежутки и обозначения</span></h2>
+<div class="table-wrap"><table>
+  <tr><th><span class="kz">Жазу</span><span class="ru">Запись</span></th><th><span class="kz">Мағынасы</span><span class="ru">Смысл</span></th></tr>
+  <tr><td>$(2; 5)$</td><td><span class="kz">$2 < x < 5$, шеттері кірмейді (дөңгелек жақша)</span><span class="ru">$2 < x < 5$, концы не входят (круглая скобка)</span></td></tr>
+  <tr><td>$[2; 5]$</td><td><span class="kz">$2 \le x \le 5$, шеттері кіреді (квадрат жақша)</span><span class="ru">$2 \le x \le 5$, концы входят (квадратная скобка)</span></td></tr>
+  <tr><td>$(3; +\infty)$</td><td><span class="kz">$x > 3$; шексіздік әрқашан дөңгелек жақшамен</span><span class="ru">$x > 3$; бесконечность всегда с круглой скобкой</span></td></tr>
+  <tr><td>$(-\infty; 1) \cup (1; +\infty)$</td><td><span class="kz">$1$-ден басқа барлық сандар; $\cup$ — «біріктіру»</span><span class="ru">все числа, кроме $1$; $\cup$ — «объединение»</span></td></tr>
+  <tr><td>$n \in Z$</td><td><span class="kz">$n$ — кез келген бүтін сан: $\dots, -2, -1, 0, 1, 2, \dots$</span><span class="ru">$n$ — любое целое число: $\dots, -2, -1, 0, 1, 2, \dots$</span></td></tr>
+</table></div>
+
+<h2 data-icon="flag"><span class="kz">7. Функция деген не?</span><span class="ru">7. Что такое функция?</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Шырын жасайтын аппарат: ішіне алма салсаң — алма шырыны шығады. Функция да осындай «машина»: ішіне $x$ санын саласың, ол белгілі ереже бойынша $y$ санын береді. $y = 2x + 1$: $x = 3$ салсақ, $y = 7$ шығады. Әр $x$-ке тек <b>бір</b> $y$ сәйкес келеді.</p>
+  <p class="ru">Соковыжималка: кладёшь яблоко — получаешь яблочный сок. Функция — такая же «машина»: даёшь ей число $x$, по правилу она выдаёт число $y$. $y = 2x + 1$: даём $x = 3$, получаем $y = 7$. Каждому $x$ соответствует только <b>один</b> $y$.</p>
+</div>
+<ul class="kz">
+  <li><b>Анықталу облысы</b> $D(y)$ — машинаға салуға <b>болатын</b> $x$-тер. $y = \dfrac1x$ үшін $x = 0$ салуға болмайды.</li>
+  <li><b>Мәндер облысы</b> $E(y)$ — машинадан шыға алатын $y$-тер. $y = x^2$ ешқашан теріс бермейді: $E = [0; +\infty)$.</li>
+  <li><b>Графигі</b> — барлық $(x; y)$ нүктелерінің суреті.</li>
+  <li><b>Өспелі</b> — $x$ үлкейсе, $y$ та үлкейеді (график оңға қарай жоғары көтеріледі). <b>Кемімелі</b> — керісінше.</li>
+  <li><b>Жұп функция:</b> $f(-x) = f(x)$, график $Oy$ осіне қатысты симметриялы ($x^2$, $\cos x$). <b>Тақ функция:</b> $f(-x) = -f(x)$, график координаталар басына қатысты симметриялы ($x^3$, $\sin x$).</li>
+</ul>
+<ul class="ru">
+  <li><b>Область определения</b> $D(y)$ — $x$, которые <b>можно</b> подавать в машину. Для $y = \dfrac1x$ нельзя подать $x = 0$.</li>
+  <li><b>Множество значений</b> $E(y)$ — $y$, которые машина может выдать. $y = x^2$ никогда не даёт отрицательных: $E = [0; +\infty)$.</li>
+  <li><b>График</b> — картинка из всех точек $(x; y)$.</li>
+  <li><b>Возрастающая</b> — с ростом $x$ растёт и $y$ (график идёт вверх вправо). <b>Убывающая</b> — наоборот.</li>
+  <li><b>Чётная функция:</b> $f(-x) = f(x)$, график симметричен относительно оси $Oy$ ($x^2$, $\cos x$). <b>Нечётная:</b> $f(-x) = -f(x)$, график симметричен относительно начала координат ($x^3$, $\sin x$).</li>
+</ul>
+
+<h2 data-icon="flag"><span class="kz">8. Бұрыштар: градус және радиан, бірлік шеңбер</span><span class="ru">8. Углы: градусы и радианы, единичная окружность</span></h2>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал</span><span class="ru">Пример из жизни</span></div>
+  <p class="kz">Бұрышты градуспен де, радианмен де өлшеуге болады — ұзындықты метрмен де, сантиметрмен де өлшегендей. Тек бір ережені есте сақта: $\pi = 180^\circ$. Сонда $\dfrac{\pi}{2} = 90^\circ$, $\dfrac{\pi}{3} = 60^\circ$, $\dfrac{\pi}{4} = 45^\circ$, $\dfrac{\pi}{6} = 30^\circ$, $2\pi = 360^\circ$ (толық айналым).</p>
+  <p class="ru">Угол можно измерять и в градусах, и в радианах — как длину в метрах и сантиметрах. Запомни одно правило: $\pi = 180^\circ$. Тогда $\dfrac{\pi}{2} = 90^\circ$, $\dfrac{\pi}{3} = 60^\circ$, $\dfrac{\pi}{4} = 45^\circ$, $\dfrac{\pi}{6} = 30^\circ$, $2\pi = 360^\circ$ (полный оборот).</p>
+</div>
+<figure>
+  <svg viewBox="-150 -150 300 300" width="300" role="img">
+    <g fill="none" stroke="currentColor">
+      <line x1="-140" y1="0" x2="140" y2="0" stroke-width="1.3"/>
+      <line x1="0" y1="140" x2="0" y2="-140" stroke-width="1.3"/>
+      <circle cx="0" cy="0" r="110" stroke-width="2" style="stroke:var(--accent)"/>
+      <line x1="0" y1="0" x2="95.3" y2="-55" stroke-width="1.6"/>
+      <line x1="95.3" y1="-55" x2="95.3" y2="0" stroke-dasharray="4 3" style="stroke:var(--bad)" stroke-width="2"/>
+      <line x1="0" y1="-55" x2="95.3" y2="-55" stroke-dasharray="4 3" style="stroke:var(--ok)" stroke-width="2"/>
+      <path d="M30 0 A30 30 0 0 0 26 -15" stroke-width="1.3"/>
+    </g>
+    <circle cx="95.3" cy="-55" r="4" fill="currentColor"/>
+    <text x="100" y="-60" font-size="13" fill="currentColor">M</text>
+    <text x="36" y="-6" font-size="12" fill="currentColor">α</text>
+    <text x="100" y="-24" font-size="12" style="fill:var(--bad)">sin α</text>
+    <text x="34" y="-62" font-size="12" style="fill:var(--ok)">cos α</text>
+    <text x="114" y="16" font-size="12" fill="currentColor">1</text>
+    <text x="-128" y="16" font-size="12" fill="currentColor">−1</text>
+    <text x="6" y="-114" font-size="12" fill="currentColor">1</text>
+    <text x="6" y="126" font-size="12" fill="currentColor">−1</text>
+  </svg>
+  <figcaption><span class="kz">Бірлік шеңбер: $M$ нүктесінің $x$ координатасы — $\cos\alpha$, $y$ координатасы — $\sin\alpha$</span><span class="ru">Единичная окружность: координата $x$ точки $M$ — $\cos\alpha$, координата $y$ — $\sin\alpha$</span></figcaption>
+</figure>
+<p class="kz"><b>Бірлік шеңбер</b> — радиусы 1 шеңбер. Бұрыш $Ox$ осінен сағат тіліне <b>қарсы</b> өлшенеді. Шеңбердегі нүктенің <b>көлденең</b> координатасы — косинус, <b>тік</b> координатасы — синус. Сондықтан синус та, косинус та әрқашан $-1$ мен $1$ арасында. $\operatorname{tg}\alpha = \dfrac{\sin\alpha}{\cos\alpha}$.</p>
+<p class="ru"><b>Единичная окружность</b> — окружность радиуса 1. Угол откладывают от оси $Ox$ <b>против</b> часовой стрелки. <b>Горизонтальная</b> координата точки на окружности — косинус, <b>вертикальная</b> — синус. Поэтому и синус, и косинус всегда между $-1$ и $1$. $\operatorname{tg}\alpha = \dfrac{\sin\alpha}{\cos\alpha}$.</p>
+<div class="table-wrap"><table>
+  <tr><th>$\alpha$</th><th>$0$</th><th>$\frac{\pi}{6}=30^\circ$</th><th>$\frac{\pi}{4}=45^\circ$</th><th>$\frac{\pi}{3}=60^\circ$</th><th>$\frac{\pi}{2}=90^\circ$</th><th>$\pi$</th></tr>
+  <tr><td>$\sin\alpha$</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>$1$</td><td>$0$</td></tr>
+  <tr><td>$\cos\alpha$</td><td>$1$</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>$0$</td><td>$-1$</td></tr>
+</table></div>
+<p class="kz">Кестені есте сақтау әдісі: синус жолында $\dfrac{\sqrt0}{2}, \dfrac{\sqrt1}{2}, \dfrac{\sqrt2}{2}, \dfrac{\sqrt3}{2}, \dfrac{\sqrt4}{2}$, ал косинус — сол сандар кері ретпен.</p>
+<p class="ru">Как запомнить таблицу: в строке синуса $\dfrac{\sqrt0}{2}, \dfrac{\sqrt1}{2}, \dfrac{\sqrt2}{2}, \dfrac{\sqrt3}{2}, \dfrac{\sqrt4}{2}$, а у косинуса — те же числа в обратном порядке.</p>
+
+<h2 data-icon="flag"><span class="kz">9. Геометрия: Пифагор, шеңбер, аудандар</span><span class="ru">9. Геометрия: Пифагор, окружность, площади</span></h2>
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Пифагор теоремасы (тікбұрышты үшбұрыш, $c$ — гипотенуза):</span><span class="ru">Теорема Пифагора (прямоугольный треугольник, $c$ — гипотенуза):</span> $c^2 = a^2 + b^2$. <span class="kz">Мысалы, 3, 4, 5:</span><span class="ru">Например, 3, 4, 5:</span> $9 + 16 = 25$</li>
+    <li><span class="kz">Шеңбер ұзындығы:</span><span class="ru">Длина окружности:</span> $C = 2\pi R$; <span class="kz">дөңгелек ауданы:</span><span class="ru">площадь круга:</span> $S = \pi R^2$ <span class="kz">(диаметр $d = 2R$)</span><span class="ru">(диаметр $d = 2R$)</span></li>
+    <li><span class="kz">Тіктөртбұрыш:</span><span class="ru">Прямоугольник:</span> $S = ab$; <span class="kz">шаршы:</span><span class="ru">квадрат:</span> $S = a^2$, <span class="kz">диагоналі</span><span class="ru">диагональ</span> $d = a\sqrt2$</li>
+    <li><span class="kz">Үшбұрыш:</span><span class="ru">Треугольник:</span> $S = \dfrac12 ah$; <span class="kz">тікбұрышты:</span><span class="ru">прямоугольный:</span> $S = \dfrac12 ab$; <span class="kz">теңқабырғалы:</span><span class="ru">равносторонний:</span> $S = \dfrac{a^2\sqrt3}{4}$</li>
+    <li><span class="kz">Трапеция:</span><span class="ru">Трапеция:</span> $S = \dfrac{a + b}{2} \cdot h$</li>
+  </ul>
+</div>
+
+<h2 data-icon="target"><span class="kz">Өзің шығар (жаттығу)</span><span class="ru">Реши сам (тренажёр)</span></h2>
+<p class="kz">Алдымен дәптерде өзің шығар, сосын шешуін аш.</p>
+<p class="ru">Сначала реши в тетради сам, потом открой решение.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\dfrac23 + \dfrac14$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлшектерді қосу үшін олардың бөлімдері (астындағы сандар) бірдей болуы керек. Қазір бөлімдер әртүрлі: 3 және 4.</span><span class="ru">Чтобы сложить дроби, их знаменатели (нижние числа) должны быть одинаковыми. Сейчас знаменатели разные: 3 и 4.</span></p></li><li><p><span class="kz">3-ке де, 4-ке де бөлінетін ең кіші санды табамыз — бұл 12. Ол ортақ бөлім болады.</span><span class="ru">Находим самое маленькое число, которое делится и на 3, и на 4, — это 12. Это будет общий знаменатель.</span></p><div class="f">$$3 \cdot 4 = 12$$</div></li><li><p><span class="kz">Әр бөлшекті 12-ге келтіреміз: алым мен бөлімді бірдей санға көбейтеміз (бұл бөлшектің мәнін өзгертпейді).</span><span class="ru">Приводим каждую дробь к 12: умножаем числитель и знаменатель на одно число (значение дроби не меняется).</span></p><div class="f">$$\dfrac23 = \dfrac{2 \cdot 4}{3 \cdot 4} = \dfrac{8}{12}, \qquad \dfrac14 = \dfrac{1 \cdot 3}{4 \cdot 3} = \dfrac{3}{12}$$</div></li><li><p><span class="kz">Енді бөлімдер бірдей — тек алымдарды қосамыз, бөлім өзгермейді.</span><span class="ru">Теперь знаменатели одинаковые — складываем только числители, знаменатель не меняется.</span></p><div class="f">$$\dfrac{8}{12} + \dfrac{3}{12} = \dfrac{8 + 3}{12} = \dfrac{11}{12}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{11}{12}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$2^3 \cdot 2^{-1}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Негіздері бірдей (екеуі де 2) дәрежелерді көбейткенде көрсеткіштерді қосамыз.</span><span class="ru">При умножении степеней с одинаковым основанием (оба 2) показатели складываем.</span></p><div class="f">$$a^m \cdot a^n = a^{m+n}$$</div></li><li><p><span class="kz">Көрсеткіштерді қосамыз: 3 және $-1$.</span><span class="ru">Складываем показатели: 3 и $-1$.</span></p><div class="f">$$3 + (-1) = 2$$</div></li><li><p><span class="kz">$2^2$ дегеніміз — 2-ні өзіне бір рет көбейту.</span><span class="ru">$2^2$ — это 2, умноженное на себя.</span></p><div class="f">$$2^3 \cdot 2^{-1} = 2^2 = 2 \cdot 2 = 4$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\sqrt{72}$ <span class="kz">өрнегін ықшамда</span><span class="ru">упростите</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбір астындағы 72 санын «толық квадрат × басқа сан» түрінде жазуға тырысамыз. Толық квадраттар: 4, 9, 16, 25, 36, 49...</span><span class="ru">Пытаемся записать 72 как «полный квадрат × другое число». Полные квадраты: 4, 9, 16, 25, 36, 49...</span></p></li><li><p><span class="kz">72-ні бөлетін ең үлкен толық квадрат — 36.</span><span class="ru">Самый большой полный квадрат, на который делится 72, — это 36.</span></p><div class="f">$$72 = 36 \cdot 2$$</div></li><li><p><span class="kz">Көбейтіндінің түбірі = түбірлердің көбейтіндісі. $\sqrt{36} = 6$, ол түбірден «шығады».</span><span class="ru">Корень произведения = произведение корней. $\sqrt{36} = 6$, он «выходит» из-под корня.</span></p><div class="f">$$\sqrt{72} = \sqrt{36} \cdot \sqrt2 = 6\sqrt2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $6\sqrt2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $3x - 7 = 8$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Мақсат — $x$-ті жалғыз қалдыру. Алдымен $-7$-ден құтыламыз: екі жаққа да 7 қосамыз (таразыны теңгерімде ұстау үшін).</span><span class="ru">Цель — оставить $x$ одного. Сначала избавляемся от $-7$: прибавляем 7 к обеим частям (чтобы весы остались в равновесии).</span></p><div class="f">$$3x - 7 + 7 = 8 + 7 \;\Rightarrow\; 3x = 15$$</div></li><li><p><span class="kz">Енді $x$-тің алдында 3 тұр, яғни $x$ 3-ке көбейтілген. Екі жақты да 3-ке бөлеміз.</span><span class="ru">Теперь перед $x$ стоит 3, то есть $x$ умножен на 3. Делим обе части на 3.</span></p><div class="f">$$x = \dfrac{15}{3} = 5$$</div></li><li><p><span class="kz">Тексереміз: $x = 5$ қойсақ, теңдік дұрыс шығуы керек.</span><span class="ru">Проверяем: подставим $x = 5$, равенство должно выполниться.</span></p><div class="f">$$3 \cdot 5 - 7 = 15 - 7 = 8 \;\checkmark$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 5$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $x^2 + 2x - 8 = 0$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бұл квадрат теңдеу $ax^2 + bx + c = 0$. Сандарды жазып аламыз.</span><span class="ru">Это квадратное уравнение $ax^2 + bx + c = 0$. Выписываем числа.</span></p><div class="f">$$a = 1, \quad b = 2, \quad c = -8$$</div></li><li><p><span class="kz">Дискриминантты есептейміз. Ол түбірлер саны туралы айтады.</span><span class="ru">Считаем дискриминант. Он говорит, сколько будет корней.</span></p><div class="f">$$D = b^2 - 4ac = 2^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36$$</div></li><li><p><span class="kz">$D = 36 > 0$, демек екі түбір бар. $\sqrt{36} = 6$.</span><span class="ru">$D = 36 > 0$, значит корней два. $\sqrt{36} = 6$.</span></p><div class="f">$$x = \dfrac{-b \pm \sqrt D}{2a} = \dfrac{-2 \pm 6}{2}$$</div></li><li><p><span class="kz">Екі түбірді бөлек есептейміз: бірінде «$+$», екіншісінде «$-$».</span><span class="ru">Считаем два корня отдельно: в одном «$+$», в другом «$-$».</span></p><div class="f">$$x_1 = \dfrac{-2 + 6}{2} = 2, \qquad x_2 = \dfrac{-2 - 6}{2} = -4$$</div></li><li><p><span class="kz">Виет теоремасымен тексереміз: қосындысы $-b = -2$, көбейтіндісі $c = -8$.</span><span class="ru">Проверяем теоремой Виета: сумма $-b = -2$, произведение $c = -8$.</span></p><div class="f">$$2 + (-4) = -2 \;\checkmark, \quad 2 \cdot (-4) = -8 \;\checkmark$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x_1 = 2,\ x_2 = -4$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">$120^\circ$ радианмен:</span><span class="ru">$120^\circ$ в радианах:</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Есте сақта: $180^\circ = \pi$. Демек $1^\circ = \dfrac{\pi}{180}$.</span><span class="ru">Запомни: $180^\circ = \pi$. Значит, $1^\circ = \dfrac{\pi}{180}$.</span></p></li><li><p><span class="kz">120-ны $\dfrac{\pi}{180}$-ге көбейтеміз.</span><span class="ru">Умножаем 120 на $\dfrac{\pi}{180}$.</span></p><div class="f">$$120^\circ = \dfrac{120\pi}{180}$$</div></li><li><p><span class="kz">Бөлшекті қысқартамыз: 120 мен 180-ді 60-қа бөлеміз.</span><span class="ru">Сокращаем дробь: делим 120 и 180 на 60.</span></p><div class="f">$$\dfrac{120\pi}{180} = \dfrac{2\pi}{3}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{2\pi}{3}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Тікбұрышты үшбұрыштың катеттері 6 және 8. Гипотенузасы?</span><span class="ru">Катеты прямоугольного треугольника 6 и 8. Гипотенуза?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Тікбұрышты үшбұрышта ең ұзын қабырға — гипотенуза. Пифагор теоремасы бойынша оның квадраты катеттер квадраттарының қосындысына тең.</span><span class="ru">В прямоугольном треугольнике самая длинная сторона — гипотенуза. По теореме Пифагора её квадрат равен сумме квадратов катетов.</span></p><div class="f">$$c^2 = a^2 + b^2$$</div></li><li><p><span class="kz">Катеттерді қоямыз.</span><span class="ru">Подставляем катеты.</span></p><div class="f">$$c^2 = 6^2 + 8^2 = 36 + 64 = 100$$</div></li><li><p><span class="kz">$c$-ны табу үшін 100-ден түбір аламыз.</span><span class="ru">Чтобы найти $c$, извлекаем корень из 100.</span></p><div class="f">$$c = \sqrt{100} = 10$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $10$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div><span class="kz">$y = \dfrac{1}{x - 2}$ функциясының анықталу облысы?</span><span class="ru">Область определения функции $y = \dfrac{1}{x - 2}$?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Анықталу облысы — функцияға қоюға болатын барлық $x$. Бөлшекте бөлім нөлге тең бола алмайды (нөлге бөлуге болмайды).</span><span class="ru">Область определения — все $x$, которые можно подставить. В дроби знаменатель не может быть нулём (на ноль делить нельзя).</span></p></li><li><p><span class="kz">Бөлімді нөлге теңестіріп, «тыйым салынған» $x$-ті табамыз.</span><span class="ru">Приравниваем знаменатель к нулю и находим «запрещённый» $x$.</span></p><div class="f">$$x - 2 = 0 \;\Rightarrow\; x = 2$$</div></li><li><p><span class="kz">Демек $x = 2$-ден басқа барлық сандарды қоюға болады. Аралық түрінде жазамыз.</span><span class="ru">Значит, можно подставлять все числа, кроме $x = 2$. Записываем промежутками.</span></p><div class="f">$$D(y) = (-\infty; 2) \cup (2; +\infty)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $D(y) = (-\infty; 2) \cup (2; +\infty)$</div></div></div>
+
+<h2 data-icon="check"><span class="kz">ҰБТ форматындағы тест</span><span class="ru">Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\dfrac34 : \dfrac38$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{9}{32}$</li><li>$\dfrac12$</li><li>$2$</li><li>$\dfrac38$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшекке бөлу — екінші бөлшекті «төңкеріп» көбейту.</span><span class="ru">Деление на дробь — умножение на «перевёрнутую» вторую дробь.</span></p><div class="f">$$\dfrac34 : \dfrac38 = \dfrac34 \cdot \dfrac83$$</div></li><li><p><span class="kz">Алымды алымға, бөлімді бөлімге көбейтеміз.</span><span class="ru">Числитель на числитель, знаменатель на знаменатель.</span></p><div class="f">$$\dfrac{3 \cdot 8}{4 \cdot 3} = \dfrac{24}{12} = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $3^{-2}$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$-9$</li><li>$\dfrac19$</li><li>$-6$</li><li>$-\dfrac19$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Теріс дәреже — санды теріс етпейді, оны бөлшектің астына жібереді.</span><span class="ru">Отрицательная степень не делает число отрицательным, она отправляет его в знаменатель.</span></p><div class="f">$$a^{-n} = \dfrac{1}{a^n}$$</div></li><li><p><span class="kz">Сонда:</span><span class="ru">Тогда:</span></p><div class="f">$$3^{-2} = \dfrac{1}{3^2} = \dfrac19$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеудің түбірлері:</span><span class="ru">Корни уравнения:</span> $x^2 - 7x + 10 = 0$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$2;\ 5$</li><li>$-2;\ -5$</li><li>$1;\ 10$</li><li>$-2;\ 5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Виет теоремасы: қосындысы $7$, көбейтіндісі $10$ болатын екі санды іздейміз.</span><span class="ru">Теорема Виета: ищем два числа с суммой $7$ и произведением $10$.</span></p><div class="f">$$x_1 + x_2 = 7, \quad x_1 x_2 = 10$$</div></li><li><p><span class="kz">Бұл 2 және 5: $2 + 5 = 7$, $2 \cdot 5 = 10$. Дискриминантпен де тексеруге болады.</span><span class="ru">Это 2 и 5: $2 + 5 = 7$, $2 \cdot 5 = 10$. Можно проверить и через дискриминант.</span></p><div class="f">$$D = 49 - 40 = 9, \quad x = \dfrac{7 \pm 3}{2} = 5;\ 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text">$\cos 60^\circ = ?$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt3}{2}$</li><li>$\dfrac{\sqrt2}{2}$</li><li>$1$</li><li>$\dfrac12$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$60^\circ$ — бұл $\dfrac{\pi}{3}$. Кестеден косинус жолын қараймыз.</span><span class="ru">$60^\circ$ — это $\dfrac{\pi}{3}$. Смотрим строку косинуса в таблице.</span></p><div class="f">$$\cos 60^\circ = \dfrac12$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Жұп функцияны тап:</span><span class="ru">Укажите чётную функцию:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y = x^3$</li><li>$y = x^2 + 1$</li><li>$y = x + 1$</li><li>$y = \sin x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жұп функция: $x$ орнына $-x$ қойсақ, ештеңе өзгермейді. Әр нұсқаны тексереміз.</span><span class="ru">Чётная функция: если подставить $-x$ вместо $x$, ничего не меняется. Проверяем каждый вариант.</span></p><div class="f">$$f(-x) = f(x)$$</div></li><li><p><span class="kz">$y = x^2 + 1$: минус квадратта жоғалады.</span><span class="ru">$y = x^2 + 1$: минус в квадрате исчезает.</span></p><div class="f">$$(-x)^2 + 1 = x^2 + 1 \;\checkmark$$</div></li><li><p><span class="kz">Қалғандары жұп емес: мысалы $(-x)^3 = -x^3$, $\sin(-x) = -\sin x$.</span><span class="ru">Остальные не чётные: например, $(-x)^3 = -x^3$, $\sin(-x) = -\sin x$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Радиусы 5 дөңгелектің ауданы:</span><span class="ru">Площадь круга радиуса 5:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$10\pi$</li><li>$5\pi$</li><li>$25\pi$</li><li>$100\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дөңгелектің ауданы формуласы.</span><span class="ru">Формула площади круга.</span></p><div class="f">$$S = \pi R^2$$</div></li><li><p><span class="kz">$R = 5$ қоямыз.</span><span class="ru">Подставляем $R = 5$.</span></p><div class="f">$$S = \pi \cdot 5^2 = 25\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Ықшамда:</span><span class="ru">Упростите:</span> $(a + 3)^2 - a^2$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$6a + 9$</li><li>$9$</li><li>$6a$</li><li>$a^2 + 6a + 9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$(a + 3)^2$ жақшасын қосындының квадраты формуласымен ашамыз.</span><span class="ru">Раскрываем $(a + 3)^2$ по формуле квадрата суммы.</span></p><div class="f">$$(a + 3)^2 = a^2 + 2 \cdot a \cdot 3 + 3^2 = a^2 + 6a + 9$$</div></li><li><p><span class="kz">$a^2$-ты азайтамыз — ол жойылады.</span><span class="ru">Вычитаем $a^2$ — он сокращается.</span></p><div class="f">$$a^2 + 6a + 9 - a^2 = 6a + 9$$</div></li></ol></div>
+</div>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

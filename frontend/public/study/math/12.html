@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="12">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> туынды және туындылар кестесі (<a href="10.html">10-тақырып</a>). Бұл тақырып — туындыны «кері қарай» алу.</p>
+  <p class="ru"><b>Сначала вспомни:</b> производную и таблицу производных (<a href="10.html">тема 10</a>). Эта тема — производная «наоборот».</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: жылдамдықтан жолды табу</span><span class="ru">Пример из жизни: найти путь по скорости</span></div>
+  <p class="kz">Туынды: жолды білсек, жылдамдықты табамыз. <b>Алғашқы функция</b> — керісінше: жылдамдықты білсек, жолды табамыз. Сұрақ былай: «қандай функцияның туындысы осыған тең?»</p>
+  <p class="ru">Производная: знаем путь — находим скорость. <b>Первообразная</b> — наоборот: знаем скорость — находим путь. Вопрос звучит так: «производная какой функции равна этому?»</p>
+</div>
+<ol class="steps kz">
+  <li>Туындысы $2x$ болатын функция қандай? Біз білеміз: $(x^2)' = 2x$. Демек $x^2$ — жауап.</li>
+  <li>Бірақ $(x^2 + 5)' = 2x$ және $(x^2 - 3)' = 2x$ — тұрақты сан туындыда жоғалады! Сондықтан жауапқа әрқашан $+C$ жазамыз: $\int 2x\,dx = x^2 + C$. $C$ — кез келген сан.</li>
+  <li><b>Дәреженің ережесі</b> — туындының кері ережесі: «дәрежеге 1 қос, жаңа дәрежеге бөл»: $x^3 \to \dfrac{x^4}{4}$. Тексеру: $\left(\dfrac{x^4}{4}\right)' = \dfrac{4x^3}{4} = x^3$ ✓.</li>
+  <li><b>Сан көбейткіш</b> сыртқа шығады, <b>қосынды</b> мүшелеп интегралданады: $\int(6x^2 + 4)\,dx = 6 \cdot \dfrac{x^3}{3} + 4x + C = 2x^3 + 4x + C$.</li>
+  <li><b>Әрқашан тексер:</b> жауаптың туындысын ал — интеграл астындағы функция шығуы керек.</li>
+</ol>
+<ol class="steps ru">
+  <li>Какая функция имеет производную $2x$? Мы знаем: $(x^2)' = 2x$. Значит, $x^2$ — ответ.</li>
+  <li>Но и $(x^2 + 5)' = 2x$, и $(x^2 - 3)' = 2x$ — постоянное число при дифференцировании исчезает! Поэтому к ответу всегда пишем $+C$: $\int 2x\,dx = x^2 + C$. $C$ — любое число.</li>
+  <li><b>Правило для степени</b> — обратное правилу производной: «прибавь к степени 1, раздели на новую степень»: $x^3 \to \dfrac{x^4}{4}$. Проверка: $\left(\dfrac{x^4}{4}\right)' = \dfrac{4x^3}{4} = x^3$ ✓.</li>
+  <li><b>Числовой множитель</b> выносится, <b>сумма</b> интегрируется почленно: $\int(6x^2 + 4)\,dx = 6 \cdot \dfrac{x^3}{3} + 4x + C = 2x^3 + 4x + C$.</li>
+  <li><b>Всегда проверяй:</b> возьми производную ответа — должна получиться функция под интегралом.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\int 3x^2\,dx = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$x^3 + C$, <span class="kz">себебі</span><span class="ru">потому что</span> $(x^3)' = 3x^2$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Егер $F'(x) = f(x)$ болса, $F(x)$ функциясы $f(x)$ функциясының <b>алғашқы функциясы</b> деп аталады. Яғни интегралдау — туынды алуға кері амал.</p>
+  <p>Бір функцияның алғашқы функциялары шексіз көп және олар тұрақты санмен ғана ерекшеленеді. Олардың барлығының жиынын <b>анықталмаған интеграл</b> дейді:</p>
+  $$\int f(x)\,dx = F(x) + C.$$
+  <p><b>Тексеру тәсілі:</b> жауаптың туындысын алсаң, интеграл астындағы функция шығуы керек.</p>
+</div>
+<div class="ru">
+  <p>Функцию $F(x)$ называют <b>первообразной</b> для $f(x)$, если $F'(x) = f(x)$. То есть интегрирование — действие, обратное дифференцированию.</p>
+  <p>Первообразных у функции бесконечно много, и они отличаются только на константу. Множество всех первообразных называют <b>неопределённым интегралом</b>:</p>
+  $$\int f(x)\,dx = F(x) + C.$$
+  <p><b>Способ проверки:</b> возьми производную ответа — должна получиться подынтегральная функция.</p>
+</div>
+
+<h3><span class="kz">Интегралдар кестесі</span><span class="ru">Таблица интегралов</span></h3>
+<div class="table-wrap"><table>
+  <tr><th>$f(x)$</th><th>$\int f(x)\,dx$</th><th>$f(x)$</th><th>$\int f(x)\,dx$</th></tr>
+  <tr><td>$0$</td><td>$C$</td><td>$\sin x$</td><td>$-\cos x + C$</td></tr>
+  <tr><td>$k$</td><td>$kx + C$</td><td>$\cos x$</td><td>$\sin x + C$</td></tr>
+  <tr><td>$x^n,\ n \ne -1$</td><td>$\dfrac{x^{n+1}}{n+1} + C$</td><td>$\dfrac{1}{\cos^2 x}$</td><td>$\operatorname{tg} x + C$</td></tr>
+  <tr><td>$\dfrac1x$</td><td>$\ln|x| + C$</td><td>$e^x$</td><td>$e^x + C$</td></tr>
+</table></div>
+
+<div class="card formulas">
+  <ul>
+    <li>$\int (f \pm g)\,dx = \int f\,dx \pm \int g\,dx$</li>
+    <li>$\int k f(x)\,dx = k \int f(x)\,dx$</li>
+    <li>$\int f(kx + b)\,dx = \dfrac1k F(kx + b) + C$ <span class="kz">— сызықтық аргумент үшін</span><span class="ru">— для линейного аргумента</span></li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\int (3x^2 - 4x + 2)\,dx$</div>
+  <p class="kz">Интегралды тап.</p>
+  <p class="ru">Найдите интеграл.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Қосындыны мүшелеп интегралдаймыз, сан көбейткіштерді сыртқа шығарамыз.</span><span class="ru">Интегрируем сумму почленно, числовые множители выносим.</span></p><div class="f">$$3\int x^2dx - 4\int x\,dx + \int 2\,dx$$</div></li><li><p><span class="kz">Дәреже ережесі: дәрежеге 1 қосып, жаңа дәрежеге бөлеміз. $x^2 \to \dfrac{x^3}{3}$, $x \to \dfrac{x^2}{2}$, ал санның интегралы $2x$.</span><span class="ru">Правило степени: прибавляем к степени 1 и делим на новую степень. $x^2 \to \dfrac{x^3}{3}$, $x \to \dfrac{x^2}{2}$, а интеграл числа — $2x$.</span></p><div class="f">$$3 \cdot \dfrac{x^3}{3} - 4 \cdot \dfrac{x^2}{2} + 2x$$</div></li><li><p><span class="kz">Қысқартамыз және соңында $+C$ жазамыз.</span><span class="ru">Сокращаем и в конце пишем $+C$.</span></p><div class="f">$$x^3 - 2x^2 + 2x + C$$</div></li><li><p><span class="kz">Тексеру: $(x^3 - 2x^2 + 2x)' = 3x^2 - 4x + 2$ ✓.</span><span class="ru">Проверка: $(x^3 - 2x^2 + 2x)' = 3x^2 - 4x + 2$ ✓.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x^3 - 2x^2 + 2x + C$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $\int 6x^2\sqrt x\,dx$</div>
+  <p class="kz">Интегралды тап.</p>
+  <p class="ru">Найдите интеграл.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже етіп жазып, бір дәрежеге біріктіреміз: $\sqrt x = x^{\frac12}$, $x^2 \cdot x^{\frac12} = x^{2 + \frac12} = x^{\frac52}$.</span><span class="ru">Записываем корень как степень и объединяем: $\sqrt x = x^{\frac12}$, $x^2 \cdot x^{\frac12} = x^{2 + \frac12} = x^{\frac52}$.</span></p><div class="f">$$6x^2\sqrt x = 6x^{\frac52}$$</div></li><li><p><span class="kz">Дәреже ережесі: $\frac52 + 1 = \frac72$, сосын $\frac72$-ге бөлеміз (бөлшекке бөлу = төңкеріп көбейту).</span><span class="ru">Правило степени: $\frac52 + 1 = \frac72$, затем делим на $\frac72$ (деление на дробь = умножение на перевёрнутую).</span></p><div class="f">$$6 \cdot \dfrac{x^{\frac72}}{\frac72} = 6 \cdot \dfrac27 x^{\frac72} = \dfrac{12}{7}x^{\frac72}$$</div></li><li><p><span class="kz">Қайтадан түбірмен жазамыз: $x^{\frac72} = x^3 \cdot x^{\frac12} = x^3\sqrt x$.</span><span class="ru">Переписываем через корень: $x^{\frac72} = x^3 \cdot x^{\frac12} = x^3\sqrt x$.</span></p><div class="f">$$\dfrac{12}{7}x^3\sqrt x + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{12}{7}x^3\sqrt x + C$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал.</span><span class="ru">Пример 3.</span> $\int \cos 2x\,dx$</div>
+  <p class="kz">Интегралды тап.</p>
+  <p class="ru">Найдите интеграл.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Кестеден: $\int \cos x\,dx = \sin x$. Бірақ мұнда $2x$ тұр.</span><span class="ru">По таблице: $\int \cos x\,dx = \sin x$. Но здесь стоит $2x$.</span></p></li><li><p><span class="kz">Ереже: аргумент $kx$ болса, жауапты $k$-ға бөлеміз (туындыда $k$-ға көбейтілетін еді).</span><span class="ru">Правило: если аргумент $kx$, ответ делим на $k$ (в производной на $k$ умножали бы).</span></p><div class="f">$$\int \cos 2x\,dx = \dfrac12\sin 2x + C$$</div></li><li><p><span class="kz">Тексеру: $\left(\dfrac12\sin 2x\right)' = \dfrac12 \cdot \cos 2x \cdot 2 = \cos 2x$ ✓.</span><span class="ru">Проверка: $\left(\dfrac12\sin 2x\right)' = \dfrac12 \cdot \cos 2x \cdot 2 = \cos 2x$ ✓.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac12\sin 2x + C$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (берілген нүкте арқылы өтетін алғашқы функция).</span><span class="ru">Пример 4 (первообразная через данную точку).</span></div>
+  <p class="kz">$f(x) = 2x + 3$ функциясының $F(1) = 5$ шартын қанағаттандыратын алғашқы функциясын тап.</p>
+  <p class="ru">Найдите первообразную функции $f(x) = 2x + 3$, удовлетворяющую условию $F(1) = 5$.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен барлық алғашқы функцияларды табамыз.</span><span class="ru">Сначала находим все первообразные.</span></p><div class="f">$$F(x) = \int (2x + 3)\,dx = x^2 + 3x + C$$</div></li><li><p><span class="kz">$C$ — белгісіз сан. Оны шарттан табамыз: $x = 1$ қойсақ, 5 шығуы керек.</span><span class="ru">$C$ — неизвестное число. Находим его из условия: при $x = 1$ должно получиться 5.</span></p><div class="f">$$F(1) = 1 + 3 + C = 5 \;\Rightarrow\; C = 1$$</div></li><li><p><span class="kz">$C$-ны орнына қоямыз.</span><span class="ru">Подставляем $C$.</span></p><div class="f">$$F(x) = x^2 + 3x + 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $F(x) = x^2 + 3x + 1$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>$+C$ жазуды ұмыту.</li>
+    <li>$\int \sin x\,dx = \cos x$ деп жазу. Дұрысы: $-\cos x + C$.</li>
+    <li>Дәрежені бір бірлікке арттырып, бірақ жаңа дәрежеге бөлуді ұмыту.</li>
+    <li>Көбейтіндіні мүшелеп интегралдау: $\int x \cdot x^2\,dx \ne \int x\,dx \cdot \int x^2\,dx$. Алдымен көбейтіп ал.</li>
+  </ul>
+  <ul class="ru">
+    <li>Забывают написать $+C$.</li>
+    <li>Пишут $\int \sin x\,dx = \cos x$. Правильно: $-\cos x + C$.</li>
+    <li>Увеличивают степень на единицу, но забывают поделить на новую степень.</li>
+    <li>Интегрируют произведение по частям множителей: $\int x \cdot x^2\,dx \ne \int x\,dx \cdot \int x^2\,dx$. Сначала перемножь.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Әр жауапты туынды алып тексер.</p>
+<p class="ru">Каждый ответ проверяй производной.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\int x\,dx$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$x = x^1$. Дәрежеге 1 қосамыз ($1 + 1 = 2$) және 2-ге бөлеміз.</span><span class="ru">$x = x^1$. Прибавляем к степени 1 ($1 + 1 = 2$) и делим на 2.</span></p><div class="f">$$\int x\,dx = \dfrac{x^2}{2} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{x^2}{2} + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\int 3\,dx$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Туындысы 3 болатын функция — $3x$.</span><span class="ru">Функция с производной 3 — это $3x$.</span></p><div class="f">$$\int 3\,dx = 3x + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $3x + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\int (4x^3 + 2x)\,dx$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Мүшелеп: $4x^3 \to 4 \cdot \dfrac{x^4}{4} = x^4$; $\ 2x \to 2 \cdot \dfrac{x^2}{2} = x^2$.</span><span class="ru">Почленно: $4x^3 \to 4 \cdot \dfrac{x^4}{4} = x^4$; $\ 2x \to 2 \cdot \dfrac{x^2}{2} = x^2$.</span></p><div class="f">$$x^4 + x^2 + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x^4 + x^2 + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\int \cos x\,dx$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: қай функцияның туындысы $\cos x$? $(\sin x)' = \cos x$.</span><span class="ru">Вопрос: у какой функции производная $\cos x$? $(\sin x)' = \cos x$.</span></p><div class="f">$$\int \cos x\,dx = \sin x + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sin x + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\int \dfrac{dx}{x^2}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлшекті дәреже етіп жазамыз.</span><span class="ru">Записываем дробь как степень.</span></p><div class="f">$$\dfrac{1}{x^2} = x^{-2}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $-2 + 1 = -1$, және $-1$-ге бөлеміз.</span><span class="ru">Прибавляем к степени 1: $-2 + 1 = -1$, и делим на $-1$.</span></p><div class="f">$$\dfrac{x^{-1}}{-1} + C = -\dfrac1x + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-\dfrac1x + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$\int (x + 1)^2\,dx$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақшаның квадратын ашамыз — сонда қарапайым мүшелер шығады.</span><span class="ru">Раскрываем квадрат скобки — получаются простые члены.</span></p><div class="f">$$(x + 1)^2 = x^2 + 2x + 1$$</div></li><li><p><span class="kz">Мүшелеп интегралдаймыз.</span><span class="ru">Интегрируем почленно.</span></p><div class="f">$$\dfrac{x^3}{3} + 2 \cdot \dfrac{x^2}{2} + x + C = \dfrac{x^3}{3} + x^2 + x + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{x^3}{3} + x^2 + x + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">$f(x) = 6x^2$ функциясының $F(1) = 3$ болатын алғашқы функциясы</span><span class="ru">Первообразная $f(x) = 6x^2$ с условием $F(1) = 3$</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Барлық алғашқы функциялар.</span><span class="ru">Все первообразные.</span></p><div class="f">$$F(x) = 6 \cdot \dfrac{x^3}{3} + C = 2x^3 + C$$</div></li><li><p><span class="kz">Шарт: $F(1) = 3$.</span><span class="ru">Условие: $F(1) = 3$.</span></p><div class="f">$$2 + C = 3 \;\Rightarrow\; C = 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $F(x) = 2x^3 + 1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$\int \sin 2x\,dx$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Кестеден $\int \sin x\,dx = -\cos x$. Аргумент $2x$ — жауапты 2-ге бөлеміз.</span><span class="ru">По таблице $\int \sin x\,dx = -\cos x$. Аргумент $2x$ — ответ делим на 2.</span></p><div class="f">$$\int \sin 2x\,dx = -\dfrac{\cos 2x}{2} + C$$</div></li><li><p><span class="kz">Тексеру: $\left(-\dfrac{\cos 2x}{2}\right)' = -\dfrac{-\sin 2x \cdot 2}{2} = \sin 2x$ ✓.</span><span class="ru">Проверка: $\left(-\dfrac{\cos 2x}{2}\right)' = -\dfrac{-\sin 2x \cdot 2}{2} = \sin 2x$ ✓.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-\dfrac{\cos 2x}{2} + C$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$f(x) = 4x^3$ функциясының алғашқы функциясы:</span><span class="ru">Первообразная функции $f(x) = 4x^3$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$12x^2$</li><li>$x^4$</li><li>$4x^4$</li><li>$\dfrac{x^4}{4}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дәрежеге 1 қосып ($3 + 1 = 4$), 4-ке бөлеміз; алдындағы 4 қысқарады.</span><span class="ru">Прибавляем к степени 1 ($3 + 1 = 4$), делим на 4; четвёрка впереди сокращается.</span></p><div class="f">$$4 \cdot \dfrac{x^4}{4} = x^4$$</div></li><li><p><span class="kz">Тексеру: $(x^4)' = 4x^3$ ✓.</span><span class="ru">Проверка: $(x^4)' = 4x^3$ ✓.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int 5\,dx$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$5x + C$</li><li>$5 + C$</li><li>$0$</li><li>$x^5 + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Санның интегралы — сол сан × $x$.</span><span class="ru">Интеграл числа — это число × $x$.</span></p><div class="f">$$\int 5\,dx = 5x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int \left(x^2 + \dfrac{1}{x^2}\right)dx$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{x^3}{3} + \dfrac1x + C$</li><li>$2x - \dfrac{2}{x^3} + C$</li><li>$\dfrac{x^3}{3} - \dfrac1x + C$</li><li>$\dfrac{x^3}{3} - \dfrac{1}{x^3} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{1}{x^2} = x^{-2}$, оның интегралы $\dfrac{x^{-1}}{-1} = -\dfrac1x$.</span><span class="ru">$\dfrac{1}{x^2} = x^{-2}$, его интеграл $\dfrac{x^{-1}}{-1} = -\dfrac1x$.</span></p><div class="f">$$\dfrac{x^3}{3} - \dfrac1x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int \sin x\,dx$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\cos x + C$</li><li>$-\sin x + C$</li><li>$\operatorname{tg} x + C$</li><li>$-\cos x + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қай функцияның туындысы $\sin x$? $(\cos x)' = -\sin x$, демек $(-\cos x)' = \sin x$.</span><span class="ru">У какой функции производная $\sin x$? $(\cos x)' = -\sin x$, значит $(-\cos x)' = \sin x$.</span></p><div class="f">$$-\cos x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int (2x - 1)^3\,dx$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{(2x - 1)^4}{4} + C$</li><li>$\dfrac{(2x - 1)^4}{8} + C$</li><li>$6(2x - 1)^2 + C$</li><li>$\dfrac{(2x - 1)^4}{2} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаны бір әріп деп есептеп, дәреже ережесі: $\dfrac{(2x - 1)^4}{4}$.</span><span class="ru">Считаем скобку одной буквой, правило степени: $\dfrac{(2x - 1)^4}{4}$.</span></p></li><li><p><span class="kz">Ішінде $2x$ — тағы 2-ге бөлеміз.</span><span class="ru">Внутри $2x$ — ещё делим на 2.</span></p><div class="f">$$\dfrac{(2x - 1)^4}{4 \cdot 2} = \dfrac{(2x - 1)^4}{8} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$f(x) = 3x^2 - 2$ функциясының графигі $M(1; 4)$ нүктесі арқылы өтетін алғашқы функциясы:</span><span class="ru">Первообразная функции $f(x) = 3x^2 - 2$, график которой проходит через точку $M(1; 4)$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$x^3 - 2x + 5$</li><li>$x^3 - 2x + 4$</li><li>$x^3 - 2x + 3$</li><li>$6x + 4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функция.</span><span class="ru">Первообразная.</span></p><div class="f">$$F(x) = x^3 - 2x + C$$</div></li><li><p><span class="kz">$M(1; 4)$: $x = 1$ болғанда $F = 4$.</span><span class="ru">$M(1; 4)$: при $x = 1$ получается $F = 4$.</span></p><div class="f">$$1 - 2 + C = 4 \;\Rightarrow\; C = 5$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int 6x\,dx$</span><span class="ru">Найдите интеграл: $\int 6x\,dx$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$6 + C$</li><li>$3x^{2} + C$</li><li>$3x^{2}$</li><li>$6x^{2} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: дәрежеге 1 қосамыз да, жаңа дәрежеге бөлеміз. Соңында $+C$.</span><span class="ru">Правило: прибавляем к степени 1 и делим на новую степень. В конце $+C$.</span></p><div class="f">$$6 \cdot \dfrac{x^{2}}{2} = 3x^{2}$$</div></li><li><p><span class="kz">Тексеру: туындысын алсақ, интеграл астындағы функция шығады.</span><span class="ru">Проверка: производная ответа даёт подынтегральную функцию.</span></p><div class="f">$$(3x^{2})' = 6x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int e^x\,dx$</span><span class="ru">Найдите интеграл: $\int e^x\,dx$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$e^{x+1} + C$</li><li>$xe^{x-1} + C$</li><li>$e^x + C$</li><li>$\dfrac{e^{x+1}}{x+1} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестелік интеграл. Тексеру: жауаптың туындысы интеграл астындағы функцияға тең болуы керек.</span><span class="ru">Табличный интеграл. Проверка: производная ответа должна равняться подынтегральной функции.</span></p><div class="f">$$\int e^x\,dx = e^x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$f(x) = 4x$ функциясының алғашқы функциясын тап:</span><span class="ru">Найдите первообразную функции $f(x) = 4x$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4x^{2}$</li><li>$4$</li><li>$2x^{2} + 1$</li><li>$x^{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функция — туындысы $f(x)$-ке тең функция. Әр нұсқаның туындысын тексереміз.</span><span class="ru">Первообразная — функция, производная которой равна $f(x)$. Проверяем производную каждого варианта.</span></p><div class="f">$$(2x^{2} + 1)' = 4x$$</div></li><li><p><span class="kz">Тұрақты сан туындыда жоғалады, сондықтан оның болуы кедергі емес.</span><span class="ru">Константа при дифференцировании исчезает, поэтому она не мешает.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int 3x^{2}\,dx$</span><span class="ru">Найдите интеграл: $\int 3x^{2}\,dx$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$6x + C$</li><li>$x^{3} + C$</li><li>$3x^{3} + C$</li><li>$\dfrac{3}{2}x^{3} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: дәрежеге 1 қосамыз да, жаңа дәрежеге бөлеміз. Соңында $+C$.</span><span class="ru">Правило: прибавляем к степени 1 и делим на новую степень. В конце $+C$.</span></p><div class="f">$$3 \cdot \dfrac{x^{3}}{3} = x^{3}$$</div></li><li><p><span class="kz">Тексеру: туындысын алсақ, интеграл астындағы функция шығады.</span><span class="ru">Проверка: производная ответа даёт подынтегральную функцию.</span></p><div class="f">$$(x^{3})' = 3x^{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \dfracx\,dx$</span><span class="ru">Найдите интеграл: $\int \dfracx\,dx$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x + C$</li><li>$\ln|x| + C$</li><li>$\dfrac{1}{x^2} + C$</li><li>$-\dfrac{1}{x^2} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестелік интеграл. Тексеру: жауаптың туындысы интеграл астындағы функцияға тең болуы керек.</span><span class="ru">Табличный интеграл. Проверка: производная ответа должна равняться подынтегральной функции.</span></p><div class="f">$$\int \dfracx\,dx = \ln|x| + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$f(x) = 6x^{2}$ функциясының алғашқы функциясын тап:</span><span class="ru">Найдите первообразную функции $f(x) = 6x^{2}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{2}{3}x^{3}$</li><li>$2x^{3} + 5$</li><li>$12x$</li><li>$6x^{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функция — туындысы $f(x)$-ке тең функция. Әр нұсқаның туындысын тексереміз.</span><span class="ru">Первообразная — функция, производная которой равна $f(x)$. Проверяем производную каждого варианта.</span></p><div class="f">$$(2x^{3} + 5)' = 6x^{2}$$</div></li><li><p><span class="kz">Тұрақты сан туындыда жоғалады, сондықтан оның болуы кедергі емес.</span><span class="ru">Константа при дифференцировании исчезает, поэтому она не мешает.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int (6x^2 - 4x + 4)\,dx$</span><span class="ru">Найдите интеграл: $\int (6x^2 - 4x + 4)\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$2x^3 + 2x^2 + 4x + C$</li><li>$12x - 4 + C$</li><li>$2x^3 - 2x^2 + 4x + C$</li><li>$6x^3 - 4x^2 + 4x + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшені бөлек интегралдаймыз: $x^2 \to \dfrac{x^3}{3}$, $x \to \dfrac{x^2}{2}$, сан $\to$ сан $\cdot x$.</span><span class="ru">Интегрируем каждый член: $x^2 \to \dfrac{x^3}{3}$, $x \to \dfrac{x^2}{2}$, число $\to$ число $\cdot x$.</span></p><div class="f">$$6\cdot\dfrac{x^3}{3} - 4\cdot\dfrac{x^2}{2} + 4x$$</div></li><li><p><span class="kz">Қысқартамыз.</span><span class="ru">Сокращаем.</span></p><div class="f">$$2x^3 - 2x^2 + 4x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \dfrac{2}{x^{4}}\,dx$</span><span class="ru">Найдите интеграл: $\int \dfrac{2}{x^{4}}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-\dfrac{2}{3x^{3}} + C$</li><li>$\dfrac{2}{3x^{3}} + C$</li><li>$-\dfrac{8}{x^{5}} + C$</li><li>$\dfrac{2}{5x^{5}} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшекті теріс дәреже етіп жазамыз.</span><span class="ru">Записываем дробь как отрицательную степень.</span></p><div class="f">$$\dfrac{2}{x^{4}} = 2x^{-4}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $-4 + 1 = -3$, сол санға бөлеміз.</span><span class="ru">Прибавляем 1 к степени: $-4 + 1 = -3$, делим на это число.</span></p><div class="f">$$2\cdot\dfrac{x^{-3}}{-3} = -\dfrac{2}{3x^{3}} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int (-3x^2 - 2x + 2)\,dx$</span><span class="ru">Найдите интеграл: $\int (-3x^2 - 2x + 2)\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-x^3 + x^2 + 2x + C$</li><li>$-3x^3 - 2x^2 + 2x + C$</li><li>$-6x - 2 + C$</li><li>$-x^3 - x^2 + 2x + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшені бөлек интегралдаймыз: $x^2 \to \dfrac{x^3}{3}$, $x \to \dfrac{x^2}{2}$, сан $\to$ сан $\cdot x$.</span><span class="ru">Интегрируем каждый член: $x^2 \to \dfrac{x^3}{3}$, $x \to \dfrac{x^2}{2}$, число $\to$ число $\cdot x$.</span></p><div class="f">$$-3\cdot\dfrac{x^3}{3} - 2\cdot\dfrac{x^2}{2} + 2x$$</div></li><li><p><span class="kz">Қысқартамыз.</span><span class="ru">Сокращаем.</span></p><div class="f">$$-x^3 - x^2 + 2x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \dfrac{6}{x^{2}}\,dx$</span><span class="ru">Найдите интеграл: $\int \dfrac{6}{x^{2}}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-\dfrac{6}{x} + C$</li><li>$\dfrac{6}{x} + C$</li><li>$-\dfrac{12}{x^{3}} + C$</li><li>$\dfrac{6}{3x^{3}} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшекті теріс дәреже етіп жазамыз.</span><span class="ru">Записываем дробь как отрицательную степень.</span></p><div class="f">$$\dfrac{6}{x^{2}} = 6x^{-2}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $-2 + 1 = -1$, сол санға бөлеміз.</span><span class="ru">Прибавляем 1 к степени: $-2 + 1 = -1$, делим на это число.</span></p><div class="f">$$6\cdot\dfrac{x^{-1}}{-1} = -\dfrac{6}{x} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int (-2x - 3)^{4}\,dx$</span><span class="ru">Найдите интеграл: $\int (-2x - 3)^{4}\,dx$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{(-2x - 3)^{5}}{5} + C$</li><li>$-\dfrac{(-2x - 3)^{5}}{10} + C$</li><li>$\dfrac{-2(-2x - 3)^{5}}{5} + C$</li><li>$-8(-2x - 3)^{3} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаны бір әріп деп есептеп, дәреже ережесін қолданамыз.</span><span class="ru">Считаем скобку одной буквой и применяем правило степени.</span></p><div class="f">$$\dfrac{(-2x - 3)^{5}}{5}$$</div></li><li><p><span class="kz">Ішінде $-2x$ тұр — жауапты тағы $-2$-ге бөлеміз (туындыда $-2$-ге көбейтілетін еді).</span><span class="ru">Внутри $-2x$ — ответ ещё делим на $-2$ (в производной на $-2$ умножали бы).</span></p><div class="f">$$-\dfrac{(-2x - 3)^{5}}{10} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \cos 3x\,dx$</span><span class="ru">Найдите интеграл: $\int \cos 3x\,dx$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$3\sin 3x + C$</li><li>$\sin 3x + C$</li><li>$\dfrac{\sin 3x}{3} + C$</li><li>$-\dfrac{\sin 3x}{3} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестеден: $\int \sin x\,dx = -\cos x$, $\int \cos x\,dx = \sin x$.</span><span class="ru">По таблице: $\int \sin x\,dx = -\cos x$, $\int \cos x\,dx = \sin x$.</span></p></li><li><p><span class="kz">Аргумент $3x$ — жауапты $3$-ге бөлеміз.</span><span class="ru">Аргумент $3x$ — ответ делим на $3$.</span></p><div class="f">$$\dfrac{\sin 3x}{3} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$f(x) = 2x + 2$ функциясының графигі $(0; 1)$ нүктесі арқылы өтетін алғашқы функциясы:</span><span class="ru">Первообразная функции $f(x) = 2x + 2$, график которой проходит через $(0; 1)$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$x^2 + 2x - 1$</li><li>$2x^2 + 2x + 1$</li><li>$x^2 + 2x + 2$</li><li>$x^2 + 2x + 1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Барлық алғашқы функциялар.</span><span class="ru">Все первообразные.</span></p><div class="f">$$F(x) = x^2 + 2x + C$$</div></li><li><p><span class="kz">$x = 0$ болғанда $F = 1$.</span><span class="ru">При $x = 0$ должно быть $F = 1$.</span></p><div class="f">$$0 + C = 1 \;\Rightarrow\; C = 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int (4x + 5)^{2}\,dx$</span><span class="ru">Найдите интеграл: $\int (4x + 5)^{2}\,dx$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{(4x + 5)^{3}}{3} + C$</li><li>$\dfrac{4(4x + 5)^{3}}{3} + C$</li><li>$8(4x + 5) + C$</li><li>$\dfrac{(4x + 5)^{3}}{12} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаны бір әріп деп есептеп, дәреже ережесін қолданамыз.</span><span class="ru">Считаем скобку одной буквой и применяем правило степени.</span></p><div class="f">$$\dfrac{(4x + 5)^{3}}{3}$$</div></li><li><p><span class="kz">Ішінде $4x$ тұр — жауапты тағы $4$-ге бөлеміз (туындыда $4$-ге көбейтілетін еді).</span><span class="ru">Внутри $4x$ — ответ ещё делим на $4$ (в производной на $4$ умножали бы).</span></p><div class="f">$$\dfrac{(4x + 5)^{3}}{12} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \sin 3x\,dx$</span><span class="ru">Найдите интеграл: $\int \sin 3x\,dx$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{\cos 3x}{3} + C$</li><li>$-\cos 3x + C$</li><li>$-\dfrac{\cos 3x}{3} + C$</li><li>$-3\cos 3x + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кестеден: $\int \sin x\,dx = -\cos x$, $\int \cos x\,dx = \sin x$.</span><span class="ru">По таблице: $\int \sin x\,dx = -\cos x$, $\int \cos x\,dx = \sin x$.</span></p></li><li><p><span class="kz">Аргумент $3x$ — жауапты $3$-ге бөлеміз.</span><span class="ru">Аргумент $3x$ — ответ делим на $3$.</span></p><div class="f">$$-\dfrac{\cos 3x}{3} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$f(x) = -2x - 3$ функциясының графигі $(2; 4)$ нүктесі арқылы өтетін алғашқы функциясы:</span><span class="ru">Первообразная функции $f(x) = -2x - 3$, график которой проходит через $(2; 4)$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$-2x^2 - 3x + 14$</li><li>$-x^2 - 3x + 4$</li><li>$-x^2 - 3x + 15$</li><li>$-x^2 - 3x + 14$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Барлық алғашқы функциялар.</span><span class="ru">Все первообразные.</span></p><div class="f">$$F(x) = -x^2 - 3x + C$$</div></li><li><p><span class="kz">$x = 2$ болғанда $F = 4$.</span><span class="ru">При $x = 2$ должно быть $F = 4$.</span></p><div class="f">$$-10 + C = 4 \;\Rightarrow\; C = 14$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §1 «Алғашқы функция және анықталмаған интеграл», §2.</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §1 «Первообразная и неопределённый интеграл», §2.</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="13">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> алғашқы функция (<a href="12.html">12-тақырып</a>), бөлшек және теріс дәреже (<a href="07.html">07-тақырып</a>), көрсеткіштік функция (<a href="08.html">08-тақырып</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> первообразную (<a href="12.html">тема 12</a>), дробную и отрицательную степень (<a href="07.html">тема 07</a>), показательную функцию (<a href="08.html">тема 08</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Басты дағды: «аудару»</span><span class="ru">Главный навык: «перевод»</span></div>
+  <p class="kz">Дәрежелік функцияның ережесі ($x^\alpha \to \dfrac{x^{\alpha+1}}{\alpha+1}$) <b>кез келген</b> дәреже үшін жұмыс істейді: бөлшек, теріс, тіпті $\pi$ немесе $\sqrt3$. Бар қиындық — түбірлер мен бөлшектерді алдымен дәреже тіліне «аудару». Оны сөздік сияқты жатта:</p>
+  <p class="ru">Правило для степенной функции ($x^\alpha \to \dfrac{x^{\alpha+1}}{\alpha+1}$) работает для <b>любой</b> степени: дробной, отрицательной, даже $\pi$ или $\sqrt3$. Вся сложность — сначала «перевести» корни и дроби на язык степеней. Выучи это как словарь:</p>
+  <div class="table-wrap"><table>
+    <tr><td>$\sqrt x = x^{\frac12}$</td><td>$\sqrt[3]{x} = x^{\frac13}$</td><td>$\sqrt[3]{x^2} = x^{\frac23}$</td></tr>
+    <tr><td>$\dfrac1x$ — <span class="kz">ерекше:</span><span class="ru">особый:</span> $\ln|x|$</td><td>$\dfrac{1}{x^2} = x^{-2}$</td><td>$\dfrac{1}{\sqrt x} = x^{-\frac12}$</td></tr>
+  </table></div>
+</div>
+<ol class="steps kz">
+  <li>$\int \sqrt x\,dx$: аудар — $x^{\frac12}$. Дәрежеге 1 қос: $\dfrac12 + 1 = \dfrac32$. Бөл: $\dfrac{x^{\frac32}}{\frac32} = \dfrac23 x^{\frac32} = \dfrac23 x\sqrt x$.</li>
+  <li><b>$e^x$ — ерекше функция:</b> оның туындысы өзіне тең, сондықтан интегралы да өзі: $\int e^x dx = e^x + C$.</li>
+  <li><b>$a^x$:</b> туындыда $\ln a$-ға <b>көбейттік</b>, интегралда $\ln a$-ға <b>бөлеміз</b>: $\int 2^x dx = \dfrac{2^x}{\ln 2} + C$.</li>
+  <li><b>Анықталған интеграл — аудан.</b> $\displaystyle\int_0^1 x\,dx$ — $y = x$ түзуінің астындағы аудан: катеттері 1 және 1 үшбұрыш, ауданы $\dfrac12$. Формуламен: $\dfrac{x^2}{2}\Big|_0^1 = \dfrac12 - 0 = \dfrac12$ ✓.</li>
+</ol>
+<ol class="steps ru">
+  <li>$\int \sqrt x\,dx$: переводим — $x^{\frac12}$. К степени прибавляем 1: $\dfrac12 + 1 = \dfrac32$. Делим: $\dfrac{x^{\frac32}}{\frac32} = \dfrac23 x^{\frac32} = \dfrac23 x\sqrt x$.</li>
+  <li><b>$e^x$ — особая функция:</b> её производная равна ей самой, поэтому и интеграл — она сама: $\int e^x dx = e^x + C$.</li>
+  <li><b>$a^x$:</b> в производной мы <b>умножали</b> на $\ln a$, в интеграле <b>делим</b> на $\ln a$: $\int 2^x dx = \dfrac{2^x}{\ln 2} + C$.</li>
+  <li><b>Определённый интеграл — это площадь.</b> $\displaystyle\int_0^1 x\,dx$ — площадь под прямой $y = x$: треугольник с катетами 1 и 1, площадь $\dfrac12$. По формуле: $\dfrac{x^2}{2}\Big|_0^1 = \dfrac12 - 0 = \dfrac12$ ✓.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\dfrac{1}{x^3}$ <span class="kz">дәреже түрінде?</span><span class="ru">в виде степени?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$x^{-3}$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Дәрежелік функцияның интегралы кез келген <b>нақты</b> көрсеткіш үшін бірдей формуламен табылады (бүтін, бөлшек, иррационал), тек $\alpha = -1$ жағдайынан басқа. Түбірлерді алдымен дәреже түрінде жазып алу керек.</p>
+  <p>Көрсеткіштік функцияның интегралында негіздің натурал логарифміне <b>бөлеміз</b> (туындыда көбейтетін едік).</p>
+</div>
+<div class="ru">
+  <p>Интеграл степенной функции находится по одной формуле при любом <b>действительном</b> показателе (целом, дробном, иррациональном), кроме $\alpha = -1$. Корни сначала нужно записать как степени.</p>
+  <p>В интеграле показательной функции <b>делим</b> на натуральный логарифм основания (в производной умножали).</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$\int x^\alpha\,dx = \dfrac{x^{\alpha+1}}{\alpha + 1} + C$, $\ \alpha \ne -1$</li>
+    <li>$\int \sqrt x\,dx = \dfrac23 x\sqrt x + C$, $\quad \int \dfrac{dx}{\sqrt x} = 2\sqrt x + C$</li>
+    <li>$\int \dfrac{dx}{x} = \ln|x| + C$</li>
+    <li>$\int e^x\,dx = e^x + C$, $\quad \int e^{kx}\,dx = \dfrac{e^{kx}}{k} + C$</li>
+    <li>$\int a^x\,dx = \dfrac{a^x}{\ln a} + C$</li>
+    <li><span class="kz">Ньютон–Лейбниц формуласы:</span><span class="ru">Формула Ньютона–Лейбница:</span> $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\int \sqrt[3]{x}\,dx$</div>
+  <p class="kz">Интегралды тап.</p>
+  <p class="ru">Найдите интеграл.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже тіліне аударамыз: куб түбір — $\frac13$ дәреже.</span><span class="ru">Переводим корень на язык степеней: кубический корень — степень $\frac13$.</span></p><div class="f">$$\sqrt[3]{x} = x^{\frac13}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $\frac13 + 1 = \frac43$. Сосын $\frac43$-ке бөлеміз, яғни $\frac34$-ке көбейтеміз.</span><span class="ru">Прибавляем к степени 1: $\frac13 + 1 = \frac43$. Затем делим на $\frac43$, то есть умножаем на $\frac34$.</span></p><div class="f">$$\dfrac{x^{\frac43}}{\frac43} = \dfrac34 x^{\frac43}$$</div></li><li><p><span class="kz">Түбірмен жазамыз: $x^{\frac43} = x \cdot x^{\frac13} = x\sqrt[3]{x}$.</span><span class="ru">Записываем через корень: $x^{\frac43} = x \cdot x^{\frac13} = x\sqrt[3]{x}$.</span></p><div class="f">$$\dfrac34 x\sqrt[3]{x} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac34 x\sqrt[3]{x} + C$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал (иррационал көрсеткіш).</span><span class="ru">Пример 2 (иррациональный показатель).</span> $\int x^{\sqrt3 - 1}\,dx$</div>
+  <p class="kz">Интегралды тап.</p>
+  <p class="ru">Найдите интеграл.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіш иррационал болса да ереже сол: дәрежеге 1 қосып, жаңа дәрежеге бөлеміз.</span><span class="ru">Даже если показатель иррациональный, правило то же: прибавляем к степени 1 и делим на новую степень.</span></p><div class="f">$$(\sqrt3 - 1) + 1 = \sqrt3$$</div></li><li><p><span class="kz">Жауап.</span><span class="ru">Ответ.</span></p><div class="f">$$\dfrac{x^{\sqrt3}}{\sqrt3} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{x^{\sqrt3}}{\sqrt3} + C$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал.</span><span class="ru">Пример 3.</span> $\int 3^x\,dx$ <span class="kz">және</span><span class="ru">и</span> $\int e^{2x}\,dx$</div>
+  <p class="kz">Интегралдарды тап.</p>
+  <p class="ru">Найдите интегралы.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$a^x$ үшін: туындыда $\ln a$-ға көбейтетін едік, интегралда — $\ln a$-ға <b>бөлеміз</b>.</span><span class="ru">Для $a^x$: в производной умножали на $\ln a$, в интеграле — <b>делим</b> на $\ln a$.</span></p><div class="f">$$\int 3^x\,dx = \dfrac{3^x}{\ln 3} + C$$</div></li><li><p><span class="kz">$e^{2x}$: $e^x$-тің интегралы — өзі, ал аргумент $2x$ болғандықтан 2-ге бөлеміз.</span><span class="ru">$e^{2x}$: интеграл $e^x$ — она сама, а так как аргумент $2x$, делим на 2.</span></p><div class="f">$$\int e^{2x}\,dx = \dfrac{e^{2x}}{2} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{3^x}{\ln 3} + C;\ \dfrac{e^{2x}}{2} + C$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (анықталған интеграл).</span><span class="ru">Пример 4 (определённый интеграл).</span> $\displaystyle\int_0^1 e^x\,dx$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен алғашқы функцияны табамыз ($C$ керек емес).</span><span class="ru">Сначала находим первообразную ($C$ не нужно).</span></p><div class="f">$$F(x) = e^x$$</div></li><li><p><span class="kz">Ньютон–Лейбниц: жоғарғы шекарадағы мәннен төменгі шекарадағы мәнді азайтамыз.</span><span class="ru">Ньютон–Лейбниц: из значения на верхней границе вычитаем значение на нижней.</span></p><div class="f">$$F(1) - F(0) = e^1 - e^0$$</div></li><li><p><span class="kz">$e^0 = 1$.</span><span class="ru">$e^0 = 1$.</span></p><div class="f">$$e - 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $e - 1$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>$\int a^x dx = a^x \ln a$ деп жазу — бұл туынды. Интегралда $\ln a$-ға бөлеміз.</li>
+    <li>$\int e^x dx = \dfrac{e^{x+1}}{x+1}$ деп дәрежелік функцияның формуласын қолдану. Мұнда айнымалы көрсеткіште тұр!</li>
+    <li>Анықталған интегралда $F(a) - F(b)$ деп ретін шатастыру.</li>
+  </ul>
+  <ul class="ru">
+    <li>Пишут $\int a^x dx = a^x \ln a$ — это производная. В интеграле делим на $\ln a$.</li>
+    <li>Применяют формулу степенной функции: $\int e^x dx = \dfrac{e^{x+1}}{x+1}$. Здесь переменная в показателе!</li>
+    <li>В определённом интеграле путают порядок: $F(a) - F(b)$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\int x^{\frac12}\,dx$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Дәрежеге 1 қосамыз: $\frac12 + 1 = \frac32$.</span><span class="ru">Прибавляем к степени 1: $\frac12 + 1 = \frac32$.</span></p><div class="f">$$\dfrac{x^{\frac32}}{\frac32}$$</div></li><li><p><span class="kz">$\frac32$-ге бөлу — $\frac23$-ке көбейту.</span><span class="ru">Делить на $\frac32$ — умножать на $\frac23$.</span></p><div class="f">$$\dfrac23 x^{\frac32} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac23 x^{\frac32} + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\int x^{-3}\,dx$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Дәрежеге 1 қосамыз: $-3 + 1 = -2$, және $-2$-ге бөлеміз.</span><span class="ru">Прибавляем к степени 1: $-3 + 1 = -2$, и делим на $-2$.</span></p><div class="f">$$\dfrac{x^{-2}}{-2} + C$$</div></li><li><p><span class="kz">Бөлшек түрінде.</span><span class="ru">В виде дроби.</span></p><div class="f">$$-\dfrac{1}{2x^2} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-\dfrac{1}{2x^2} + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\int 5^x\,dx$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$a^x$ ережесі: $\ln a$-ға бөлеміз.</span><span class="ru">Правило для $a^x$: делим на $\ln a$.</span></p><div class="f">$$\int 5^x\,dx = \dfrac{5^x}{\ln 5} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{5^x}{\ln 5} + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\int (e^x + 2x)\,dx$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Мүшелеп: $\int e^x dx = e^x$, $\int 2x\,dx = x^2$.</span><span class="ru">Почленно: $\int e^x dx = e^x$, $\int 2x\,dx = x^2$.</span></p><div class="f">$$e^x + x^2 + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $e^x + x^2 + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\int e^{-x}\,dx$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аргумент $-x$, яғни $k = -1$. $e^{kx}$ интегралы — $\dfrac{e^{kx}}{k}$.</span><span class="ru">Аргумент $-x$, то есть $k = -1$. Интеграл $e^{kx}$ — $\dfrac{e^{kx}}{k}$.</span></p><div class="f">$$\dfrac{e^{-x}}{-1} + C = -e^{-x} + C$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-e^{-x} + C$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$\displaystyle\int_0^2 x\,dx$ <span class="kz">(суретпен тексер)</span><span class="ru">(проверь рисунком)</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функция $\dfrac{x^2}{2}$. Жоғарғы шекарадан төменгісін азайтамыз.</span><span class="ru">Первообразная $\dfrac{x^2}{2}$. Из верхней границы вычитаем нижнюю.</span></p><div class="f">$$\dfrac{2^2}{2} - \dfrac{0^2}{2} = 2$$</div></li><li><p><span class="kz">Суретпен: $y = x$ сызығының астындағы аудан — катеттері 2 және 2 үшбұрыш.</span><span class="ru">Рисунком: площадь под прямой $y = x$ — треугольник с катетами 2 и 2.</span></p><div class="f">$$S = \dfrac{2 \cdot 2}{2} = 2 \;\checkmark$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$\displaystyle\int_1^e \dfrac{dx}{x}$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\dfrac1x$ — ерекше жағдай: оның алғашқы функциясы $\ln x$.</span><span class="ru">$\dfrac1x$ — особый случай: его первообразная $\ln x$.</span></p><div class="f">$$\ln e - \ln 1$$</div></li><li><p><span class="kz">$\ln e = 1$ ($e^1 = e$), $\ln 1 = 0$ ($e^0 = 1$).</span><span class="ru">$\ln e = 1$ ($e^1 = e$), $\ln 1 = 0$ ($e^0 = 1$).</span></p><div class="f">$$1 - 0 = 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$\displaystyle\int_0^1 3x^2\,dx$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функция: $3 \cdot \dfrac{x^3}{3} = x^3$.</span><span class="ru">Первообразная: $3 \cdot \dfrac{x^3}{3} = x^3$.</span></p><div class="f">$$x^3\Big|_0^1 = 1^3 - 0^3$$</div></li><li><p><span class="kz">Есептейміз.</span><span class="ru">Считаем.</span></p><div class="f">$$1 - 0 = 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $1$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int e^x\,dx$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$e^x + C$</li><li>$xe^{x-1} + C$</li><li>$\dfrac{e^{x+1}}{x+1} + C$</li><li>$\ln x + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$e^x$ — туындысы өзіне тең жалғыз функция, сондықтан интегралы да өзі.</span><span class="ru">$e^x$ — функция, производная которой равна ей самой, поэтому и интеграл — она сама.</span></p><div class="f">$$\int e^x\,dx = e^x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int 2^x\,dx$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$2^x\ln 2 + C$</li><li>$\dfrac{2^x}{\ln 2} + C$</li><li>$\dfrac{2^{x+1}}{x+1} + C$</li><li>$x \cdot 2^{x-1} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$a^x$ интегралы: $\ln a$-ға бөлеміз.</span><span class="ru">Интеграл $a^x$: делим на $\ln a$.</span></p><div class="f">$$\dfrac{2^x}{\ln 2} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int \dfrac{dx}{\sqrt x}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt x}{2} + C$</li><li>$-\dfrac{1}{2x\sqrt x} + C$</li><li>$2\sqrt x + C$</li><li>$\dfrac{1}{2\sqrt x} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{1}{\sqrt x} = x^{-\frac12}$. Дәреже: $-\frac12 + 1 = \frac12$.</span><span class="ru">$\dfrac{1}{\sqrt x} = x^{-\frac12}$. Степень: $-\frac12 + 1 = \frac12$.</span></p><div class="f">$$\dfrac{x^{\frac12}}{\frac12} = 2\sqrt x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int e^{3x}\,dx$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$3e^{3x} + C$</li><li>$e^{3x} + C$</li><li>$\dfrac{e^{3x+1}}{3x+1} + C$</li><li>$\dfrac{e^{3x}}{3} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$e^{kx}$ интегралы $\dfrac{e^{kx}}{k}$, мұнда $k = 3$.</span><span class="ru">Интеграл $e^{kx}$ равен $\dfrac{e^{kx}}{k}$, здесь $k = 3$.</span></p><div class="f">$$\dfrac{e^{3x}}{3} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап:</span><span class="ru">Найдите интеграл:</span> $\int x^{\pi}\,dx$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\pi x^{\pi - 1} + C$</li><li>$\dfrac{x^{\pi + 1}}{\pi + 1} + C$</li><li>$\dfrac{x^{\pi + 1}}{\pi} + C$</li><li>$\dfrac{x^{\pi}}{\pi} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіш $\pi \ne -1$, жалпы ереже: дәрежеге 1 қосып, соған бөлеміз.</span><span class="ru">Показатель $\pi \ne -1$, общее правило: прибавляем 1 к степени и делим на неё.</span></p><div class="f">$$\dfrac{x^{\pi + 1}}{\pi + 1} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\displaystyle\int_1^4 \sqrt x\,dx$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{14}{3}$</li><li>$\dfrac73$</li><li>$\dfrac{16}{3}$</li><li>$\dfrac23$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\sqrt x$ алғашқы функциясы: $\dfrac23 x^{\frac32} = \dfrac23 x\sqrt x$.</span><span class="ru">Первообразная $\sqrt x$: $\dfrac23 x^{\frac32} = \dfrac23 x\sqrt x$.</span></p></li><li><p><span class="kz">$x = 4$: $4\sqrt4 = 8$; $\ x = 1$: $1$.</span><span class="ru">$x = 4$: $4\sqrt4 = 8$; $\ x = 1$: $1$.</span></p><div class="f">$$\dfrac23(8 - 1) = \dfrac{14}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\displaystyle\int_0^{\ln 2} e^x\,dx$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$2$</li><li>$\ln 2$</li><li>$1$</li><li>$e$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функция $e^x$. $e^{\ln 2} = 2$ (логарифм анықтамасы бойынша), $e^0 = 1$.</span><span class="ru">Первообразная $e^x$. $e^{\ln 2} = 2$ (по определению логарифма), $e^0 = 1$.</span></p><div class="f">$$e^{\ln 2} - e^0 = 2 - 1 = 1$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int 2e^x\,dx$</span><span class="ru">Найдите интеграл: $\int 2e^x\,dx$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$e^x + C$</li><li>$2xe^{x-1} + C$</li><li>$\dfrac{e^x}{2} + C$</li><li>$2e^x + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сан сыртқа шығады, $\int e^x dx = e^x$.</span><span class="ru">Число выносится, $\int e^x dx = e^x$.</span></p><div class="f">$$\int 2e^x\,dx = 2e^x + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \dfrac{1}{\sqrt x}\,dx$</span><span class="ru">Найдите интеграл: $\int \dfrac{1}{\sqrt x}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{1}{2}x^{\frac{1}{2}} + C$</li><li>$2x^{\frac{1}{2}} + C$</li><li>$2x^{-\frac{1}{2}} + C$</li><li>$-\dfrac{1}{2}x^{-\frac{3}{2}} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже тіліне аударамыз.</span><span class="ru">Переводим корень на язык степеней.</span></p><div class="f">$$\dfrac{1}{\sqrt x} = x^{-\frac{1}{2}}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $-\dfrac{1}{2} + 1 = \dfrac{1}{2}$, және $\dfrac{1}{2}$-ге бөлеміз (яғни $2$-ге көбейтеміз).</span><span class="ru">Прибавляем 1 к степени: $-\dfrac{1}{2} + 1 = \dfrac{1}{2}$, и делим на $\dfrac{1}{2}$ (то есть умножаем на $2$).</span></p><div class="f">$$2x^{\frac{1}{2}} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int e^{2x}\,dx$</span><span class="ru">Найдите интеграл: $\int e^{2x}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$2e^{2x} + C$</li><li>$\dfrac{e^{2x+1}}{2x+1} + C$</li><li>$e^{2x} + C$</li><li>$\dfrac{e^{2x}}{2} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\int e^{kx}dx = \dfrac{e^{kx}}{k}$, мұнда $k = 2$.</span><span class="ru">$\int e^{kx}dx = \dfrac{e^{kx}}{k}$, здесь $k = 2$.</span></p><div class="f">$$\int e^{2x}\,dx = \dfrac{e^{2x}}{2} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\displaystyle\int_0^{3} x^{2}\,dx$</span><span class="ru">Вычислите: $\displaystyle\int_0^{3} x^{2}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$6$</li><li>$10$</li><li>$18$</li><li>$9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функцияны табамыз.</span><span class="ru">Находим первообразную.</span></p><div class="f">$$F(x) = \dfrac{1}{3}x^{3}$$</div></li><li><p><span class="kz">Ньютон–Лейбниц: жоғарғы шектегі мәннен төменгісін азайтамыз.</span><span class="ru">Ньютон–Лейбниц: из значения на верхнем пределе вычитаем нижнее.</span></p><div class="f">$$F(3) - F(0) = 9 - 0 = 9$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int x^{\sqrt3 - 1}\,dx$</span><span class="ru">Найдите интеграл: $\int x^{\sqrt3 - 1}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{x^{\sqrt3 - 1}}{\sqrt3 - 1} + C$</li><li>$(\sqrt3 - 1)x^{\sqrt3 - 1 - 1} + C$</li><li>$\dfrac{x^{\sqrt3}}{\sqrt3 - 1} + C$</li><li>$\dfrac{x^{\sqrt3}}{\sqrt3} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіш иррационал болса да ереже сол: дәрежеге 1 қосып, жаңа дәрежеге бөлеміз.</span><span class="ru">Даже для иррационального показателя правило то же: прибавляем к степени 1 и делим на новую степень.</span></p><div class="f">$$\dfrac{x^{\sqrt3}}{\sqrt3} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \sqrt[4]{x}\,dx$</span><span class="ru">Найдите интеграл: $\int \sqrt[4]{x}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{4}{5}x^{\frac{1}{4}} + C$</li><li>$\dfrac{1}{4}x^{-\frac{3}{4}} + C$</li><li>$\dfrac{4}{5}x^{\frac{5}{4}} + C$</li><li>$\dfrac{5}{4}x^{\frac{5}{4}} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже тіліне аударамыз.</span><span class="ru">Переводим корень на язык степеней.</span></p><div class="f">$$\sqrt[4]{x} = x^{\frac{1}{4}}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $\dfrac{1}{4} + 1 = \dfrac{5}{4}$, және $\dfrac{5}{4}$-ге бөлеміз (яғни $\dfrac{4}{5}$-ге көбейтеміз).</span><span class="ru">Прибавляем 1 к степени: $\dfrac{1}{4} + 1 = \dfrac{5}{4}$, и делим на $\dfrac{5}{4}$ (то есть умножаем на $\dfrac{4}{5}$).</span></p><div class="f">$$\dfrac{4}{5}x^{\frac{5}{4}} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\displaystyle\int_0^{1} x^{3}\,dx$</span><span class="ru">Вычислите: $\displaystyle\int_0^{1} x^{3}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{1}{4}$</li><li>$3$</li><li>$\dfrac{1}{2}$</li><li>$1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функцияны табамыз.</span><span class="ru">Находим первообразную.</span></p><div class="f">$$F(x) = \dfrac{1}{4}x^{4}$$</div></li><li><p><span class="kz">Ньютон–Лейбниц: жоғарғы шектегі мәннен төменгісін азайтамыз.</span><span class="ru">Ньютон–Лейбниц: из значения на верхнем пределе вычитаем нижнее.</span></p><div class="f">$$F(1) - F(0) = \dfrac{1}{4} - 0 = \dfrac{1}{4}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int x^{\pi - 1}\,dx$</span><span class="ru">Найдите интеграл: $\int x^{\pi - 1}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{x^{\pi - 1}}{\pi - 1} + C$</li><li>$\dfrac{x^{\pi}}{\pi} + C$</li><li>$(\pi - 1)x^{\pi - 1 - 1} + C$</li><li>$\dfrac{x^{\pi}}{\pi - 1} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіш иррационал болса да ереже сол: дәрежеге 1 қосып, жаңа дәрежеге бөлеміз.</span><span class="ru">Даже для иррационального показателя правило то же: прибавляем к степени 1 и делим на новую степень.</span></p><div class="f">$$\dfrac{x^{\pi}}{\pi} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \dfrac{1}{\sqrt[3]{x}}\,dx$</span><span class="ru">Найдите интеграл: $\int \dfrac{1}{\sqrt[3]{x}}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{2}{3}x^{\frac{2}{3}} + C$</li><li>$\dfrac{3}{2}x^{\frac{2}{3}} + C$</li><li>$\dfrac{3}{2}x^{-\frac{1}{3}} + C$</li><li>$-\dfrac{1}{3}x^{-\frac{4}{3}} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже тіліне аударамыз.</span><span class="ru">Переводим корень на язык степеней.</span></p><div class="f">$$\dfrac{1}{\sqrt[3]{x}} = x^{-\frac{1}{3}}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $-\dfrac{1}{3} + 1 = \dfrac{2}{3}$, және $\dfrac{2}{3}$-ге бөлеміз (яғни $\dfrac{3}{2}$-ге көбейтеміз).</span><span class="ru">Прибавляем 1 к степени: $-\dfrac{1}{3} + 1 = \dfrac{2}{3}$, и делим на $\dfrac{2}{3}$ (то есть умножаем на $\dfrac{3}{2}$).</span></p><div class="f">$$\dfrac{3}{2}x^{\frac{2}{3}} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int e^{4x}\,dx$</span><span class="ru">Найдите интеграл: $\int e^{4x}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$4e^{4x} + C$</li><li>$e^{4x} + C$</li><li>$\dfrac{e^{4x}}{4} + C$</li><li>$\dfrac{e^{4x+1}}{4x+1} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\int e^{kx}dx = \dfrac{e^{kx}}{k}$, мұнда $k = 4$.</span><span class="ru">$\int e^{kx}dx = \dfrac{e^{kx}}{k}$, здесь $k = 4$.</span></p><div class="f">$$\int e^{4x}\,dx = \dfrac{e^{4x}}{4} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\displaystyle\int_0^{2} x^{3}\,dx$</span><span class="ru">Вычислите: $\displaystyle\int_0^{2} x^{3}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$5$</li><li>$4$</li><li>$8$</li><li>$12$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функцияны табамыз.</span><span class="ru">Находим первообразную.</span></p><div class="f">$$F(x) = \dfrac{1}{4}x^{4}$$</div></li><li><p><span class="kz">Ньютон–Лейбниц: жоғарғы шектегі мәннен төменгісін азайтамыз.</span><span class="ru">Ньютон–Лейбниц: из значения на верхнем пределе вычитаем нижнее.</span></p><div class="f">$$F(2) - F(0) = 4 - 0 = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Интегралды тап: $\int \sqrt[3]{x^2}\,dx$</span><span class="ru">Найдите интеграл: $\int \sqrt[3]{x^2}\,dx$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{3}{5}x^{\frac{5}{3}} + C$</li><li>$\dfrac{2}{3}x^{-\frac{1}{3}} + C$</li><li>$\dfrac{5}{3}x^{\frac{5}{3}} + C$</li><li>$\dfrac{3}{5}x^{\frac{2}{3}} + C$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбірді дәреже тіліне аударамыз.</span><span class="ru">Переводим корень на язык степеней.</span></p><div class="f">$$\sqrt[3]{x^2} = x^{\frac{2}{3}}$$</div></li><li><p><span class="kz">Дәрежеге 1 қосамыз: $\dfrac{2}{3} + 1 = \dfrac{5}{3}$, және $\dfrac{5}{3}$-ге бөлеміз (яғни $\dfrac{3}{5}$-ге көбейтеміз).</span><span class="ru">Прибавляем 1 к степени: $\dfrac{2}{3} + 1 = \dfrac{5}{3}$, и делим на $\dfrac{5}{3}$ (то есть умножаем на $\dfrac{3}{5}$).</span></p><div class="f">$$\dfrac{3}{5}x^{\frac{5}{3}} + C$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\displaystyle\int_0^{\ln 5} e^x\,dx$</span><span class="ru">Вычислите: $\displaystyle\int_0^{\ln 5} e^x\,dx$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$6$</li><li>$5$</li><li>$\ln 5$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функцияны тауып, Ньютон–Лейбниц формуласын қолданамыз: $F(b) - F(a)$. Есте сақта: $e^{\ln a} = a$, $\ln e = 1$, $\ln 1 = 0$.</span><span class="ru">Находим первообразную и применяем формулу Ньютона–Лейбница: $F(b) - F(a)$. Помни: $e^{\ln a} = a$, $\ln e = 1$, $\ln 1 = 0$.</span></p><div class="f">$$e^{\ln 5} - e^0 = 5 - 1 = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\displaystyle\int_0^{\ln 3} e^x\,dx$</span><span class="ru">Вычислите: $\displaystyle\int_0^{\ln 3} e^x\,dx$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$2$</li><li>$e^3 - 1$</li><li>$\ln 3$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функцияны тауып, Ньютон–Лейбниц формуласын қолданамыз: $F(b) - F(a)$. Есте сақта: $e^{\ln a} = a$, $\ln e = 1$, $\ln 1 = 0$.</span><span class="ru">Находим первообразную и применяем формулу Ньютона–Лейбница: $F(b) - F(a)$. Помни: $e^{\ln a} = a$, $\ln e = 1$, $\ln 1 = 0$.</span></p><div class="f">$$e^{\ln 3} - e^0 = 3 - 1 = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\displaystyle\int_1^{9} \dfrac{dx}{\sqrt x}$</span><span class="ru">Вычислите: $\displaystyle\int_1^{9} \dfrac{dx}{\sqrt x}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$4$</li><li>$8$</li><li>$2$</li><li>$6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алғашқы функцияны тауып, Ньютон–Лейбниц формуласын қолданамыз: $F(b) - F(a)$. Есте сақта: $e^{\ln a} = a$, $\ln e = 1$, $\ln 1 = 0$.</span><span class="ru">Находим первообразную и применяем формулу Ньютона–Лейбница: $F(b) - F(a)$. Помни: $e^{\ln a} = a$, $\ln e = 1$, $\ln 1 = 0$.</span></p><div class="f">$$2\sqrt x\Big|_1^9 = 2 \cdot 3 - 2 \cdot 1 = 4$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §13 «Нақты көрсеткішті дәрежелік функцияның туындысы мен интегралы», §22 «Көрсеткіштік функцияның туындысы мен интегралы», §4 «Анықталған интеграл».</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §13 «Производная и интеграл степенной функции с действительным показателем», §22 «Производная и интеграл показательной функции», §4 «Определённый интеграл».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

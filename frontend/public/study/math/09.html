@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="09">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> дәреже (<a href="00.html">00-тақырып</a>, 3-бөлім) және көрсеткіштік функция (<a href="08.html">08-тақырып</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> степень (<a href="00.html">тема 00</a>, раздел 3) и показательную функцию (<a href="08.html">тема 08</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: «неше рет?» деген сұрақ</span><span class="ru">Пример из жизни: вопрос «сколько раз?»</span></div>
+  <p class="kz">Бактериялар әр сағат сайын екі есе артады. Олар <b>8 есе</b> көбеюі үшін неше сағат керек? $2 \cdot 2 \cdot 2 = 8$ — 3 сағат. Бұл сұрақтың математикалық аты — <b>логарифм</b>: $\log_2 8 = 3$. Логарифм дәрежеге «кері»: бөлу көбейтуге кері болғаны сияқты.</p>
+  <p class="ru">Бактерии удваиваются каждый час. Сколько часов нужно, чтобы их стало <b>в 8 раз</b> больше? $2 \cdot 2 \cdot 2 = 8$ — 3 часа. Математическое название этого вопроса — <b>логарифм</b>: $\log_2 8 = 3$. Логарифм «обратен» степени, как деление обратно умножению.</p>
+</div>
+<p class="kz">$\log_a b$ оқылуы: «$a$-ны қай дәрежеге шығарсақ, $b$ шығады?»</p>
+<p class="ru">$\log_a b$ читается так: «в какую степень возвести $a$, чтобы получить $b$?»</p>
+<ol class="steps kz">
+  <li>$\log_3 9$: $3^{?} = 9$ → $3^2 = 9$ → жауабы 2.</li>
+  <li>$\log_2 1$: $2^{?} = 1$ → $2^0 = 1$ → жауабы 0. (Кез келген негіз үшін $\log_a 1 = 0$.)</li>
+  <li>$\log_2 \dfrac12$: $2^{-1} = \dfrac12$ → жауабы $-1$. Логарифм теріс бола алады!</li>
+  <li><b>Неге $\log_2(-4)$ жоқ?</b> 2-ні қандай дәрежеге шығарсақ та, нәтиже әрқашан оң (08-тақырыпты еске түсір). Сондықтан логарифм астындағы сан <b>тек оң</b> болуы керек — бұл ең маңызды шарт.</li>
+  <li><b>Ережелер</b> сандармен: $\log_2(4 \cdot 8) = \log_2 32 = 5$, ал $\log_2 4 + \log_2 8 = 2 + 3 = 5$. Көбейтіндінің логарифмі = логарифмдердің қосындысы.</li>
+</ol>
+<ol class="steps ru">
+  <li>$\log_3 9$: $3^{?} = 9$ → $3^2 = 9$ → ответ 2.</li>
+  <li>$\log_2 1$: $2^{?} = 1$ → $2^0 = 1$ → ответ 0. (Для любого основания $\log_a 1 = 0$.)</li>
+  <li>$\log_2 \dfrac12$: $2^{-1} = \dfrac12$ → ответ $-1$. Логарифм может быть отрицательным!</li>
+  <li><b>Почему нет $\log_2(-4)$?</b> В какую бы степень мы ни возвели 2, результат всегда положителен (вспомни тему 08). Поэтому число под логарифмом должно быть <b>только положительным</b> — это самое важное условие.</li>
+  <li><b>Правила</b> на числах: $\log_2(4 \cdot 8) = \log_2 32 = 5$, а $\log_2 4 + \log_2 8 = 2 + 3 = 5$. Логарифм произведения = сумма логарифмов.</li>
+</ol>
+<div class="card">
+  <p class="kz"><b>Графиктен оқу:</b> $y = \log_a x$ графигі тек $Oy$ осінен <b>оң жақта</b> ($x > 0$), әрқашан <b>$(1; 0)$</b> арқылы өтеді, $Oy$ осіне жақындайды (тік асимптота). $a > 1$ — өседі, $0 < a < 1$ — кемиді. Ол $y = a^x$ графигінің $y = x$ түзуіндегі «айнадағы бейнесі».</p>
+  <p class="ru"><b>Чтение по графику:</b> график $y = \log_a x$ лежит только <b>правее</b> оси $Oy$ ($x > 0$), всегда проходит через <b>$(1; 0)$</b>, прижимается к оси $Oy$ (вертикальная асимптота). $a > 1$ — возрастает, $0 < a < 1$ — убывает. Это «зеркальное отражение» графика $y = a^x$ в прямой $y = x$.</p>
+</div>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\log_5 25 = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$5^2 = 25 \Rightarrow 2$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>$b$ санының $a$ негізі бойынша <b>логарифмі</b> — $b$ санын алу үшін $a$-ны шығару керек дәреже көрсеткіші:</p>
+  $$\log_a b = c \iff a^c = b, \qquad a > 0,\ a \ne 1,\ b > 0.$$
+  <p>$\lg b = \log_{10} b$ — ондық логарифм, $\ln b = \log_e b$ — натурал логарифм ($e \approx 2{,}718$).</p>
+  <p><b>Логарифмдік функция</b> $y = \log_a x$ — көрсеткіштік функцияға кері функция. Олардың графиктері $y = x$ түзуіне қатысты симметриялы.</p>
+</div>
+<div class="ru">
+  <p><b>Логарифм</b> числа $b$ по основанию $a$ — показатель степени, в которую нужно возвести $a$, чтобы получить $b$:</p>
+  $$\log_a b = c \iff a^c = b, \qquad a > 0,\ a \ne 1,\ b > 0.$$
+  <p>$\lg b = \log_{10} b$ — десятичный логарифм, $\ln b = \log_e b$ — натуральный ($e \approx 2{,}718$).</p>
+  <p><b>Логарифмическая функция</b> $y = \log_a x$ — обратная к показательной. Их графики симметричны относительно прямой $y = x$.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$a^{\log_a b} = b$, $\quad \log_a 1 = 0$, $\quad \log_a a = 1$</li>
+    <li>$\log_a (xy) = \log_a x + \log_a y$</li>
+    <li>$\log_a \dfrac{x}{y} = \log_a x - \log_a y$</li>
+    <li>$\log_a x^k = k \log_a x$, $\quad \log_{a^k} x = \dfrac1k \log_a x$</li>
+    <li><span class="kz">Жаңа негізге көшу:</span><span class="ru">Переход к новому основанию:</span> $\log_a b = \dfrac{\log_c b}{\log_c a}$, $\quad \log_a b = \dfrac{1}{\log_b a}$</li>
+    <li>$y = \log_a x$: $D = (0; +\infty)$, $E = (-\infty; +\infty)$, <span class="kz">график $(1; 0)$ арқылы өтеді, $x = 0$ — тік асимптота</span><span class="ru">график проходит через $(1; 0)$, $x = 0$ — вертикальная асимптота</span></li>
+    <li>$a > 1$: <span class="kz">өседі;</span><span class="ru">возрастает;</span> $\ 0 < a < 1$: <span class="kz">кемиді</span><span class="ru">убывает</span></li>
+  </ul>
+</div>
+
+<figure data-plot='{"box":[-1,8,-4,4],"fns":["log2(x)","log(x)/log(0.5)"],"points":[[1,0]],"vx":[0],"ticks":[["x",1,"1"]],"labels":[[5.2,3,"y = log₂x",0],[5.2,-3.3,"y = log₀.₅x",1]]}'>
+  <figcaption><span class="kz">Логарифмдік функция графиктері: екеуі де $(1; 0)$ арқылы өтеді, тек $x > 0$ үшін анықталған</span><span class="ru">Графики логарифмических функций: оба проходят через $(1; 0)$, определены только при $x > 0$</span></figcaption>
+</figure>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\log_2 32$, $\ \log_3 \dfrac19$, $\ 2^{\log_2 7}$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\log_2 32$ сұрағы: «2-ні қай дәрежеге шығарсақ, 32 шығады?» 2-ні көбейтіп санаймыз: 2, 4, 8, 16, 32 — бес рет.</span><span class="ru">$\log_2 32$ спрашивает: «в какую степень возвести 2, чтобы получить 32?» Умножаем 2 и считаем: 2, 4, 8, 16, 32 — пять раз.</span></p><div class="f">$$2^5 = 32 \;\Rightarrow\; \log_2 32 = 5$$</div></li><li><p><span class="kz">$\log_3\dfrac19$: «3-ті қай дәрежеге шығарсақ, $\dfrac19$ шығады?» $9 = 3^2$, ал бөлшек — теріс дәреже.</span><span class="ru">$\log_3\dfrac19$: «в какую степень возвести 3, чтобы получить $\dfrac19$?» $9 = 3^2$, а дробь — отрицательная степень.</span></p><div class="f">$$\dfrac19 = 3^{-2} \;\Rightarrow\; \log_3\dfrac19 = -2$$</div></li><li><p><span class="kz">$2^{\log_2 7}$: $\log_2 7$ — «2-ні 7 алу үшін шығаратын дәреже». Сол дәрежеге шығарсақ — дәл 7 шығады.</span><span class="ru">$2^{\log_2 7}$: $\log_2 7$ — «степень, в которую возводят 2, чтобы получить 7». Возведём в неё — получим ровно 7.</span></p><div class="f">$$a^{\log_a b} = b \;\Rightarrow\; 2^{\log_2 7} = 7$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5;\ -2;\ 7$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $\log_6 4 + \log_6 9$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Негіздері бірдей (6) логарифмдердің қосындысы — көбейтіндінің логарифмі.</span><span class="ru">Сумма логарифмов с одинаковым основанием (6) — логарифм произведения.</span></p><div class="f">$$\log_6 4 + \log_6 9 = \log_6(4 \cdot 9) = \log_6 36$$</div></li><li><p><span class="kz">«6-ны қай дәрежеге шығарсақ 36 шығады?» $6 \cdot 6 = 36$.</span><span class="ru">«В какую степень возвести 6, чтобы получить 36?» $6 \cdot 6 = 36$.</span></p><div class="f">$$\log_6 36 = 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (анықталу облысы).</span><span class="ru">Пример 3 (область определения).</span> $y = \log_2(x - 3)$</div>
+  <p class="kz">Анықталу облысын тап.</p>
+  <p class="ru">Найдите область определения.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Логарифм тек <b>оң</b> саннан алынады (кез келген дәреже оң, ол 0 немесе теріс сан бере алмайды).</span><span class="ru">Логарифм берётся только от <b>положительного</b> числа (любая степень положительна и не может дать 0 или отрицательное).</span></p><div class="f">$$x - 3 > 0$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$x > 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(3; +\infty)$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (теңдеу).</span><span class="ru">Пример 4 (уравнение).</span> $\log_2 (x - 1) = 3$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Логарифмнің анықтамасы: $\log_2(\dots) = 3$ дегеніміз «жақша ішіндегі сан $= 2^3$».</span><span class="ru">По определению логарифма $\log_2(\dots) = 3$ значит «число в скобке $= 2^3$».</span></p><div class="f">$$x - 1 = 2^3 = 8$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$x = 9$$</div></li><li><p><span class="kz">Тексеру: логарифм астындағы сан оң болуы керек. $9 - 1 = 8 > 0$ ✓.</span><span class="ru">Проверка: число под логарифмом должно быть положительным. $9 - 1 = 8 > 0$ ✓.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 9$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Логарифмдік теңдеуде анықталу облысын тексермеу — бөгде түбір қалып қояды.</li>
+    <li>$\log_a(x + y) = \log_a x + \log_a y$ деп жазу. Қосындының логарифмі үшін формула жоқ.</li>
+    <li>Негізі $0 < a < 1$ болғанда теңсіздік таңбасын ауыстыруды ұмыту.</li>
+  </ul>
+  <ul class="ru">
+    <li>Не проверяют область определения в логарифмическом уравнении — остаётся посторонний корень.</li>
+    <li>Пишут $\log_a(x + y) = \log_a x + \log_a y$. Формулы для логарифма суммы нет.</li>
+    <li>Забывают поменять знак неравенства при основании $0 < a < 1$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\log_2 16$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">«2-ні қай дәрежеге шығарсақ 16 шығады?» 2, 4, 8, 16 — төрт рет.</span><span class="ru">«В какую степень возвести 2, чтобы получить 16?» 2, 4, 8, 16 — четыре раза.</span></p><div class="f">$$2^4 = 16$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\lg 100$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\lg$ — негізі 10 логарифм. «10-ды қай дәрежеге шығарсақ 100 шығады?»</span><span class="ru">$\lg$ — логарифм по основанию 10. «В какую степень возвести 10, чтобы получить 100?»</span></p><div class="f">$$10^2 = 100$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\log_3 \dfrac13$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\dfrac13$ — бұл 3-тің $-1$ дәрежесі.</span><span class="ru">$\dfrac13$ — это 3 в степени $-1$.</span></p><div class="f">$$3^{-1} = \dfrac13$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\log_4 2$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">«4-ті қай дәрежеге шығарсақ 2 шығады?» 2 — 4-тен кіші, демек дәреже 1-ден кіші. $\sqrt4 = 2$, ал түбір — $\frac12$ дәреже.</span><span class="ru">«В какую степень возвести 4, чтобы получить 2?» 2 меньше 4, значит степень меньше 1. $\sqrt4 = 2$, а корень — это степень $\frac12$.</span></p><div class="f">$$4^{\frac12} = \sqrt4 = 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac12$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\log_2 5 + \log_2 \dfrac85$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Логарифмдердің қосындысы — көбейтіндінің логарифмі.</span><span class="ru">Сумма логарифмов — логарифм произведения.</span></p><div class="f">$$\log_2\left(5 \cdot \dfrac85\right) = \log_2 8$$</div></li><li><p><span class="kz">5 қысқарады, $2^3 = 8$.</span><span class="ru">5 сокращается, $2^3 = 8$.</span></p><div class="f">$$\log_2 8 = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">$y = \log_a x$ графигі $(9; 2)$ арқылы өтеді. $a = ?$</span><span class="ru">График $y = \log_a x$ проходит через $(9; 2)$. $a = ?$</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Нүкте $(9; 2)$: $x = 9$ болғанда $y = 2$.</span><span class="ru">Точка $(9; 2)$: при $x = 9$ будет $y = 2$.</span></p><div class="f">$$\log_a 9 = 2$$</div></li><li><p><span class="kz">Анықтама бойынша: $a$-ны 2-ші дәрежеге шығарсақ 9 шығады.</span><span class="ru">По определению: $a$ во второй степени равно 9.</span></p><div class="f">$$a^2 = 9 \;\Rightarrow\; a = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $a = 3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$\log_3(2x - 1) = 2$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Анықтама бойынша жақша ішіндегі сан $3^2$-ге тең.</span><span class="ru">По определению число в скобке равно $3^2$.</span></p><div class="f">$$2x - 1 = 3^2 = 9$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$2x = 10 \;\Rightarrow\; x = 5$$</div></li><li><p><span class="kz">Тексеру: $2 \cdot 5 - 1 = 9 > 0$ ✓.</span><span class="ru">Проверка: $2 \cdot 5 - 1 = 9 > 0$ ✓.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 5$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div><span class="kz">$y = \log_2(x^2 - 4)$ анықталу облысы</span><span class="ru">Область определения $y = \log_2(x^2 - 4)$</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Логарифм астындағы өрнек оң болуы керек.</span><span class="ru">Выражение под логарифмом должно быть положительным.</span></p><div class="f">$$x^2 - 4 > 0 \;\Rightarrow\; x^2 > 4$$</div></li><li><p><span class="kz">Квадраты 4-тен үлкен сандар: 2-ден үлкен немесе $-2$-ден кіші (мысалы $3^2 = 9$, $(-3)^2 = 9$, бірақ $1^2 = 1$).</span><span class="ru">Числа, квадрат которых больше 4: больше 2 или меньше $-2$ (например, $3^2 = 9$, $(-3)^2 = 9$, но $1^2 = 1$).</span></p><div class="f">$$x < -2;\quad x > 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(-\infty; -2) \cup (2; +\infty)$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\log_3 81$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$3$</li><li>$4$</li><li>$27$</li><li>$9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">«3-ті қай дәрежеге шығарсақ 81?» 3, 9, 27, 81 — төрт рет.</span><span class="ru">«В какую степень возвести 3, чтобы получить 81?» 3, 9, 27, 81 — четыре раза.</span></p><div class="f">$$3^4 = 81$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\log_5 1$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$5$</li><li>$1$</li><li>$0$</li><li><span class="kz">анықталмаған</span><span class="ru">не определён</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кез келген санның 0-дік дәрежесі 1.</span><span class="ru">Любое число в нулевой степени равно 1.</span></p><div class="f">$$5^0 = 1 \;\Rightarrow\; \log_5 1 = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\log_2 12 - \log_2 3$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$2$</li><li>$\log_2 9$</li><li>$4$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифмдердің айырмасы — бөліндінің логарифмі.</span><span class="ru">Разность логарифмов — логарифм частного.</span></p><div class="f">$$\log_2\dfrac{12}{3} = \log_2 4 = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = \log_3(5 - x)$ функциясының анықталу облысы:</span><span class="ru">Область определения функции $y = \log_3(5 - x)$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(5; +\infty)$</li><li>$(-\infty; 5]$</li><li>$(0; 5)$</li><li>$(-\infty; 5)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифм астындағы өрнек оң.</span><span class="ru">Выражение под логарифмом положительно.</span></p><div class="f">$$5 - x > 0 \;\Rightarrow\; x < 5$$</div></li><li><p><span class="kz">5 кірмейді — дөңгелек жақша.</span><span class="ru">5 не входит — круглая скобка.</span></p><div class="f">$$(-\infty; 5)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $3^{2\log_3 5}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$10$</li><li>$25$</li><li>$5$</li><li>$3^{10}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифм алдындағы 2-ні ішке дәреже етіп кіргіземіз.</span><span class="ru">Двойку перед логарифмом вносим внутрь как степень.</span></p><div class="f">$$2\log_3 5 = \log_3 5^2 = \log_3 25$$</div></li><li><p><span class="kz">$a^{\log_a b} = b$.</span><span class="ru">$a^{\log_a b} = b$.</span></p><div class="f">$$3^{\log_3 25} = 25$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\log_2(x + 1) + \log_2(x - 1) = 3$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\pm 3$</li><li>$-3$</li><li>$9$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифмдердің қосындысы — көбейтіндінің логарифмі.</span><span class="ru">Сумма логарифмов — логарифм произведения.</span></p><div class="f">$$\log_2\big((x + 1)(x - 1)\big) = 3 \;\Rightarrow\; x^2 - 1 = 8$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$x^2 = 9 \;\Rightarrow\; x = \pm 3$$</div></li><li><p><span class="kz">Тексеру: логарифмдердің астындағы сандар оң болуы керек. $x = -3$: $x - 1 = -4 < 0$ — жарамайды. Тек $x = 3$.</span><span class="ru">Проверка: числа под логарифмами должны быть положительными. $x = -3$: $x - 1 = -4 < 0$ — не подходит. Только $x = 3$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $\log_{0{,}5}(x - 2) > -1$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$(2; 4)$</li><li>$(4; +\infty)$</li><li>$(-\infty; 4)$</li><li>$(2; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$-1$-ді $0{,}5$ негізді логарифм етіп жазамыз: $0{,}5^{-1} = 2$.</span><span class="ru">Записываем $-1$ как логарифм по основанию $0{,}5$: $0{,}5^{-1} = 2$.</span></p><div class="f">$$\log_{0{,}5}(x - 2) > \log_{0{,}5} 2$$</div></li><li><p><span class="kz">Негізі 1-ден кіші — функция кемиді, таңба ауысады. Сонымен бірге логарифм астындағы сан оң.</span><span class="ru">Основание меньше 1 — функция убывает, знак меняется. Кроме того, число под логарифмом положительно.</span></p><div class="f">$$0 < x - 2 < 2 \;\Rightarrow\; 2 < x < 4$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = \log_{3} x$ графигі қай нүкте арқылы өтеді?</span><span class="ru">Через какую точку проходит график $y = \log_{3} x$?</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(1; 0)$</li><li>$(0; 3)$</li><li>$(0; 1)$</li><li>$(3; 0)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кез келген негіз үшін $\log_a 1 = 0$, себебі $a^0 = 1$.</span><span class="ru">Для любого основания $\log_a 1 = 0$, потому что $a^0 = 1$.</span></p><div class="f">$$(1; 0)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\lg 100$</span><span class="ru">Вычислите: $\lg 100$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-2$</li><li>$3$</li><li>$\dfrac{1}{2}$</li><li>$2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: $10$-ні қай дәрежеге шығарсақ $100$ шығады?</span><span class="ru">Вопрос: в какую степень возвести $10$, чтобы получить $100$?</span></p><div class="f">$$10^{2} = 100$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\log_{2} 8 - \log_{2} 2$</span><span class="ru">Вычислите: $\log_{2} 8 - \log_{2} 2$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\log_{2} 6$</li><li>$2$</li><li>$3$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифмдердің айырмасы — бөліндінің логарифмі.</span><span class="ru">Разность логарифмов — логарифм частного.</span></p><div class="f">$$\log_{2}\dfrac{8}{2} = \log_{2} 4$$</div></li><li><p><span class="kz">$2^2 = 4$.</span><span class="ru">$2^2 = 4$.</span></p><div class="f">$$\log_{2} 4 = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $7^{2\log_{7} 4}$</span><span class="ru">Вычислите: $7^{2\log_{7} 4}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$8$</li><li>$16$</li><li>$49$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Негізгі логарифмдік тепе-теңдік: $a^{\log_a b} = b$ — санды өз логарифмінің дәрежесіне шығарсақ, сол сан шығады.</span><span class="ru">Основное логарифмическое тождество: $a^{\log_a b} = b$ — если возвести число в степень его же логарифма, получим само число.</span></p><div class="f">$$2\log_{7} 4 = \log_{7} 4^2 = \log_{7} 16 \;\Rightarrow\; 7^{\log_{7} 16} = 16$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = \log_{5}(2x - 4)$ функциясының анықталу облысы:</span><span class="ru">Область определения функции $y = \log_{5}(2x - 4)$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$[2; +\infty)$</li><li>$(-\infty; 2)$</li><li>$(-2; +\infty)$</li><li>$(2; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифм тек оң саннан алынады.</span><span class="ru">Логарифм берётся только от положительного числа.</span></p><div class="f">$$2x - 4 > 0$$</div></li><li><p><span class="kz">Шешеміз (теріс санға бөлсек, таңба ауысады).</span><span class="ru">Решаем (при делении на отрицательное знак меняется).</span></p><div class="f">$$x > 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\log_{3}(3x + 4) = 0$</span><span class="ru">Решите уравнение: $\log_{3}(3x + 4) = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$0$</li><li>$-1$</li><li>$\dfrac{5}{3}$</li><li>$-\dfrac{4}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Анықтама бойынша: жақша ішіндегі сан $= 3^{0}$.</span><span class="ru">По определению: число в скобке $= 3^{0}$.</span></p><div class="f">$$3x + 4 = 3^{0} = 1$$</div></li><li><p><span class="kz">Шешеміз. Жақша ішіндегі сан оң болғандықтан, тексеру орындалады.</span><span class="ru">Решаем. Число в скобке положительное, так что проверка выполнена.</span></p><div class="f">$$x = -1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\lg 2 + \lg 5$</span><span class="ru">Вычислите: $\lg 2 + \lg 5$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$10$</li><li>$1$</li><li>$2$</li><li>$\lg 7$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифмдердің қосындысы — көбейтіндінің логарифмі.</span><span class="ru">Сумма логарифмов — логарифм произведения.</span></p><div class="f">$$\lg(2 \cdot 5) = \lg 10$$</div></li><li><p><span class="kz">$10^1 = 10$.</span><span class="ru">$10^1 = 10$.</span></p><div class="f">$$\lg 10 = 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\log_{5}(2x + 2) = 2$</span><span class="ru">Решите уравнение: $\log_{5}(2x + 2) = 2$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{27}{2}$</li><li>$0$</li><li>$4$</li><li>$\dfrac{23}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Анықтама бойынша: жақша ішіндегі сан $= 5^{2}$.</span><span class="ru">По определению: число в скобке $= 5^{2}$.</span></p><div class="f">$$2x + 2 = 5^{2} = 25$$</div></li><li><p><span class="kz">Шешеміз. Жақша ішіндегі сан оң болғандықтан, тексеру орындалады.</span><span class="ru">Решаем. Число в скобке положительное, так что проверка выполнена.</span></p><div class="f">$$x = \dfrac{23}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = \log_a x$ графигі $(27; 3)$ нүктесі арқылы өтеді. $a = ?$</span><span class="ru">График $y = \log_a x$ проходит через $(27; 3)$. $a = ?$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{1}{3}$</li><li>$3$</li><li>$9$</li><li>$6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x = 27$ болғанда $y = 3$, яғни $\log_a 27 = 3$.</span><span class="ru">При $x = 27$ получается $y = 3$, то есть $\log_a 27 = 3$.</span></p><div class="f">$$a^{3} = 27 \;\Rightarrow\; a = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\log_{3} 45 - \log_{3} 5$</span><span class="ru">Вычислите: $\log_{3} 45 - \log_{3} 5$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$3$</li><li>$2$</li><li>$\log_{3} 40$</li><li>$9$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифмдердің айырмасы — бөліндінің логарифмі.</span><span class="ru">Разность логарифмов — логарифм частного.</span></p><div class="f">$$\log_{3}\dfrac{45}{5} = \log_{3} 9$$</div></li><li><p><span class="kz">$3^2 = 9$.</span><span class="ru">$3^2 = 9$.</span></p><div class="f">$$\log_{3} 9 = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $\log_{27} 9$</span><span class="ru">Вычислите: $\log_{27} 9$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{3}{2}$</li><li>$6$</li><li>$\dfrac{2}{3}$</li><li>$-1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Екі санды да $3$-нің дәрежесі етіп жазамыз.</span><span class="ru">Записываем оба числа как степени $3$.</span></p><div class="f">$$27 = 3^3,\quad 9 = 3^2$$</div></li><li><p><span class="kz">Ереже: $\log_{a^p} a^q = \dfrac{q}{p}$ (негіздің дәрежесі алдына бөлшек болып шығады).</span><span class="ru">Правило: $\log_{a^p} a^q = \dfrac{q}{p}$ (степень основания выходит дробью).</span></p><div class="f">$$\log_{27} 9 = \dfrac{2}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\log_{\frac{1}{2}}(x - 2) > 1$</span><span class="ru">Решите неравенство: $\log_{\frac{1}{2}}(x - 2) > 1$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(2; \dfrac{5}{2})$</li><li>$(\dfrac{5}{2}; +\infty)$</li><li>$(-\infty; \dfrac{5}{2})$</li><li>$[\dfrac{5}{2}; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Оң жақты сол негізді логарифм етіп жазамыз.</span><span class="ru">Записываем правую часть как логарифм по тому же основанию.</span></p><div class="f">$$1 = \log_{\frac{1}{2}} \dfrac{1}{2}$$</div></li><li><p><span class="kz">Негізі 1-ден үлкен болса таңба сақталады, кіші болса ауысады. Логарифм астындағы сан оң болуы керек.</span><span class="ru">При основании больше 1 знак сохраняется, меньше 1 — меняется. Число под логарифмом должно быть положительным.</span></p><div class="f">$$0 < x - 2 < \dfrac{1}{2}$$</div></li><li><p><span class="kz">Нәтиже:</span><span class="ru">Итог:</span></p><div class="f">$$(2; \dfrac{5}{2})$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = \log_{5}(x^2 - 9)$ функциясының анықталу облысы:</span><span class="ru">Область определения функции $y = \log_{5}(x^2 - 9)$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(3; +\infty)$</li><li>$(-\infty; -3) \cup (3; +\infty)$</li><li>$(-\infty; -3] \cup [3; +\infty)$</li><li>$(-3; 3)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Логарифм астындағы өрнек оң.</span><span class="ru">Выражение под логарифмом положительно.</span></p><div class="f">$$x^2 - 9 > 0 \;\Rightarrow\; x^2 > 9$$</div></li><li><p><span class="kz">Квадраты $9$-тен үлкен сандар: $3$-ден үлкен немесе $-3$-ден кіші.</span><span class="ru">Числа с квадратом больше $9$: больше $3$ или меньше $-3$.</span></p><div class="f">$$(-\infty; -3) \cup (3; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\log_{9} 27$</span><span class="ru">Вычислите: $\log_{9} 27$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{2}{3}$</li><li>$1$</li><li>$6$</li><li>$\dfrac{3}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Екі санды да $3$-нің дәрежесі етіп жазамыз.</span><span class="ru">Записываем оба числа как степени $3$.</span></p><div class="f">$$9 = 3^2,\quad 27 = 3^3$$</div></li><li><p><span class="kz">Ереже: $\log_{a^p} a^q = \dfrac{q}{p}$ (негіздің дәрежесі алдына бөлшек болып шығады).</span><span class="ru">Правило: $\log_{a^p} a^q = \dfrac{q}{p}$ (степень основания выходит дробью).</span></p><div class="f">$$\log_{9} 27 = \dfrac{3}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\log_{3}(x - 3) > 1$</span><span class="ru">Решите неравенство: $\log_{3}(x - 3) > 1$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(-\infty; 6)$</li><li>$(6; +\infty)$</li><li>$[6; +\infty)$</li><li>$(3; 6)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Оң жақты сол негізді логарифм етіп жазамыз.</span><span class="ru">Записываем правую часть как логарифм по тому же основанию.</span></p><div class="f">$$1 = \log_{3} 3$$</div></li><li><p><span class="kz">Негізі 1-ден үлкен болса таңба сақталады, кіші болса ауысады. Логарифм астындағы сан оң болуы керек.</span><span class="ru">При основании больше 1 знак сохраняется, меньше 1 — меняется. Число под логарифмом должно быть положительным.</span></p><div class="f">$$x - 3 > 3$$</div></li><li><p><span class="kz">Нәтиже:</span><span class="ru">Итог:</span></p><div class="f">$$(6; +\infty)$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §20 «Санның логарифмі және оның қасиеттері», §21, §24, §26.</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §20 «Логарифм числа и его свойства», §21, §24, §26.</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

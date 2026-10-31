@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="17">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> шеңбер ұзындығы $2\pi R$, дөңгелек ауданы $\pi R^2$, тіктөртбұрыш ауданы, Пифагор теоремасы (<a href="00.html">00-тақырып</a>, 9-бөлім).</p>
+  <p class="ru"><b>Сначала вспомни:</b> длину окружности $2\pi R$, площадь круга $\pi R^2$, площадь прямоугольника, теорему Пифагора (<a href="00.html">тема 00</a>, раздел 9).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: консерві банкасы</span><span class="ru">Пример из жизни: консервная банка</span></div>
+  <p class="kz">Консерві банкасын ал. Үсті мен асты — екі бірдей <b>дөңгелек</b>. Бүйірінде қағаз жапсырма бар. Жапсырманы абайлап алып, жазып жіберсең, ол <b>тіктөртбұрыш</b> болып шығады! Оның биіктігі — банканың биіктігі $H$, ал ұзындығы — банканы бір рет орап шығатын шеңбер ұзындығы $2\pi R$.</p>
+  <p class="ru">Возьми консервную банку. Верх и низ — два одинаковых <b>круга</b>. Сбоку — бумажная этикетка. Если аккуратно снять этикетку и развернуть, получится <b>прямоугольник</b>! Его высота — высота банки $H$, а длина — длина окружности, один раз обёрнутой вокруг банки, $2\pi R$.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Бүйір беті</b> = жапсырманың ауданы = ұзындығы × биіктігі = $2\pi R \cdot H$.</li>
+  <li><b>Толық беті</b> = жапсырма + қақпақ + түбі = $2\pi RH + \pi R^2 + \pi R^2 = 2\pi R(R + H)$.</li>
+  <li><b>Осьтік қима</b> — банканы дәл ортасынан тігінен кессек көрінетін кесік. Ол — тіктөртбұрыш: ені — диаметр $2R$, биіктігі — $H$. Ауданы $2RH$.</li>
+  <li><b>Мысал:</b> $R = 2$, $H = 10$ банкаға қанша жапсырма қағазы керек? $2\pi \cdot 2 \cdot 10 = 40\pi \approx 126$ см².</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Боковая поверхность</b> = площадь этикетки = длина × высота = $2\pi R \cdot H$.</li>
+  <li><b>Полная поверхность</b> = этикетка + крышка + дно = $2\pi RH + \pi R^2 + \pi R^2 = 2\pi R(R + H)$.</li>
+  <li><b>Осевое сечение</b> — срез, если разрезать банку вертикально точно посередине. Это прямоугольник: ширина — диаметр $2R$, высота — $H$. Площадь $2RH$.</li>
+  <li><b>Пример:</b> сколько бумаги на этикетку банки с $R = 2$, $H = 10$? $2\pi \cdot 2 \cdot 10 = 40\pi \approx 126$ см².</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> <span class="kz">$R = 1$, $H = 1$ цилиндрдің толық беті?</span><span class="ru">полная поверхность цилиндра с $R = 1$, $H = 1$?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$2\pi \cdot 1 \cdot (1 + 1) = 4\pi$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p><b>Цилиндр</b> — тіктөртбұрышты оның бір қабырғасын айналдыра бұрғанда шығатын дене. Элементтері:</p>
+  <ul>
+    <li><b>табандары</b> — радиусы $R$ болатын екі тең дөңгелек;</li>
+    <li><b>жасаушысы</b> $l$ — табандарды қосатын кесінді; тік цилиндрде $l = H$ (биіктігі);</li>
+    <li><b>осі</b> — табандардың центрлерін қосатын түзу;</li>
+    <li><b>осьтік қимасы</b> — ось арқылы өтетін қима, қабырғалары $2R$ және $H$ болатын тіктөртбұрыш. Егер ол шаршы болса, $H = 2R$ (теңқабырғалы цилиндр).</li>
+  </ul>
+  <p>Бүйір бетінің <b>жазбасы</b> — қабырғалары $2\pi R$ (табан шеңберінің ұзындығы) және $H$ болатын тіктөртбұрыш.</p>
+</div>
+<div class="ru">
+  <p><b>Цилиндр</b> — тело, полученное вращением прямоугольника вокруг его стороны. Элементы:</p>
+  <ul>
+    <li><b>основания</b> — два равных круга радиуса $R$;</li>
+    <li><b>образующая</b> $l$ — отрезок, соединяющий основания; у прямого цилиндра $l = H$ (высота);</li>
+    <li><b>ось</b> — прямая через центры оснований;</li>
+    <li><b>осевое сечение</b> — сечение через ось, прямоугольник со сторонами $2R$ и $H$. Если это квадрат, то $H = 2R$ (равносторонний цилиндр).</li>
+  </ul>
+  <p><b>Развёртка</b> боковой поверхности — прямоугольник со сторонами $2\pi R$ (длина окружности основания) и $H$.</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 240 240" width="240" role="img">
+    <g fill="none" stroke="currentColor" stroke-width="1.8">
+      <ellipse cx="120" cy="40" rx="80" ry="22"/>
+      <path d="M40 40 V190 M200 40 V190"/>
+      <path d="M40 190 A80 22 0 0 0 200 190"/>
+      <path d="M40 190 A80 22 0 0 1 200 190" stroke-dasharray="5 4"/>
+      <path d="M120 40 V190" stroke-dasharray="5 4" stroke="var(--muted)"/>
+      <path d="M120 190 H200" style="stroke:var(--accent)" stroke-width="2.4"/>
+    </g>
+    <circle cx="120" cy="190" r="3" fill="currentColor"/>
+    <circle cx="120" cy="40" r="3" fill="currentColor"/>
+    <text x="156" y="184" font-size="15" style="fill:var(--accent)">R</text>
+    <text x="208" y="120" font-size="15" fill="currentColor">H</text>
+  </svg>
+  <figcaption><span class="kz">Цилиндр: $R$ — табан радиусы, $H$ — биіктігі (жасаушысы)</span><span class="ru">Цилиндр: $R$ — радиус основания, $H$ — высота (образующая)</span></figcaption>
+</figure>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Табан ауданы:</span><span class="ru">Площадь основания:</span> $S_{0} = \pi R^2$</li>
+    <li><span class="kz">Бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности:</span> $S_{\text{б}} = 2\pi RH$</li>
+    <li><span class="kz">Толық бетінің ауданы:</span><span class="ru">Площадь полной поверхности:</span> $S_{\text{т}} = 2\pi RH + 2\pi R^2 = 2\pi R(R + H)$</li>
+    <li><span class="kz">Осьтік қиманың ауданы:</span><span class="ru">Площадь осевого сечения:</span> $S = 2R \cdot H$</li>
+    <li><span class="kz">Оське параллель, одан $d$ қашықтықтағы қима:</span><span class="ru">Сечение, параллельное оси на расстоянии $d$ от неё:</span> <span class="kz">тіктөртбұрыш, табаны</span><span class="ru">прямоугольник с основанием</span> $2\sqrt{R^2 - d^2}$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $R = 3$, $H = 5$</div>
+  <p class="kz">Бүйір және толық бетінің ауданын тап.</p>
+  <p class="ru">Найдите площади боковой и полной поверхности.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — «жапсырма» тіктөртбұрыш: ұзындығы шеңбер ұзындығына ($2\pi R$), биіктігі $H$-қа тең.</span><span class="ru">Боковая поверхность — прямоугольник-«этикетка»: длина равна длине окружности ($2\pi R$), высота — $H$.</span></p><div class="f">$$S_{\text{б}} = 2\pi RH = 2\pi \cdot 3 \cdot 5 = 30\pi$$</div></li><li><p><span class="kz">Екі табанның ауданы: әрқайсысы $\pi R^2 = 9\pi$.</span><span class="ru">Площадь двух оснований: каждое $\pi R^2 = 9\pi$.</span></p><div class="f">$$2\pi R^2 = 2 \cdot 9\pi = 18\pi$$</div></li><li><p><span class="kz">Толық беті = бүйір + екі табан.</span><span class="ru">Полная поверхность = боковая + два основания.</span></p><div class="f">$$S_{\text{т}} = 30\pi + 18\pi = 48\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $30\pi;\ 48\pi$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span></div>
+  <p class="kz">Цилиндрдің осьтік қимасы — диагоналі $8\sqrt2$ см болатын шаршы. Цилиндрдің толық бетінің ауданын тап.</p>
+  <p class="ru">Осевое сечение цилиндра — квадрат с диагональю $8\sqrt2$ см. Найдите площадь полной поверхности цилиндра.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — тіктөртбұрыш: ені $2R$, биіктігі $H$. Мұнда ол шаршы, яғни $2R = H$.</span><span class="ru">Осевое сечение — прямоугольник: ширина $2R$, высота $H$. Здесь это квадрат, то есть $2R = H$.</span></p></li><li><p><span class="kz">Шаршының диагоналі $a\sqrt2$. Сондықтан қабырғасы:</span><span class="ru">Диагональ квадрата $a\sqrt2$. Поэтому сторона:</span></p><div class="f">$$a\sqrt2 = 8\sqrt2 \;\Rightarrow\; a = 8$$</div></li><li><p><span class="kz">Демек $H = 8$ және $2R = 8$, $R = 4$.</span><span class="ru">Значит, $H = 8$ и $2R = 8$, $R = 4$.</span></p><div class="f">$$H = 8, \quad R = 4$$</div></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$S_{\text{т}} = 2\pi R(R + H) = 2\pi \cdot 4 \cdot 12 = 96\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $96\pi\ \text{см}^2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (C деңгейі).</span><span class="ru">Пример 3 (уровень C).</span></div>
+  <p class="kz">Радиусы 5, биіктігі 10 цилиндр осіне параллель, одан 3 қашықтықта жазықтықпен қиылған. Қиманың ауданын тап.</p>
+  <p class="ru">Цилиндр радиуса 5 и высоты 10 пересечён плоскостью, параллельной оси, на расстоянии 3 от неё. Найдите площадь сечения.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Қима — тіктөртбұрыш. Оның биіктігі — цилиндрдің биіктігі 10. Енін (табандағы хорданы) табу керек.</span><span class="ru">Сечение — прямоугольник. Его высота — высота цилиндра 10. Нужно найти ширину (хорду в основании).</span></p></li><li><p><span class="kz">Табанда: центрден хордаға дейін 3, центрден шеңберге дейін (радиус) 5. Хорданың жартысы — тікбұрышты үшбұрыштың катеті.</span><span class="ru">В основании: от центра до хорды 3, от центра до окружности (радиус) 5. Половина хорды — катет прямоугольного треугольника.</span></p><div class="f">$$\dfrac{l}{2} = \sqrt{5^2 - 3^2} = \sqrt{16} = 4 \;\Rightarrow\; l = 8$$</div></li><li><p><span class="kz">Тіктөртбұрыштың ауданы.</span><span class="ru">Площадь прямоугольника.</span></p><div class="f">$$S = 8 \cdot 10 = 80$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $80$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Толық бетте бір ғана табанды қосу. Табан екеу: $2\pi R^2$.</li>
+    <li>Осьтік қимада $R$ мен $2R$-ді шатастыру: қиманың табаны — диаметр.</li>
+  </ul>
+  <ul class="ru">
+    <li>В полной поверхности прибавляют только одно основание. Оснований два: $2\pi R^2$.</li>
+    <li>В осевом сечении путают $R$ и $2R$: основание сечения — диаметр.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Әр есепте алдымен сурет сал: цилиндр, $R$ және $H$.</p>
+<p class="ru">В каждой задаче сначала нарисуй цилиндр, отметь $R$ и $H$.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">$R = 1$, $H = 3$: бүйір беті</span><span class="ru">$R = 1$, $H = 3$: боковая поверхность</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бүйір бет = $2\pi RH$.</span><span class="ru">Боковая поверхность = $2\pi RH$.</span></p><div class="f">$$2\pi \cdot 1 \cdot 3 = 6\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $6\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">$R = 4$: табан ауданы</span><span class="ru">$R = 4$: площадь основания</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Табан — дөңгелек, ауданы $\pi R^2$.</span><span class="ru">Основание — круг, площадь $\pi R^2$.</span></p><div class="f">$$\pi \cdot 4^2 = 16\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $16\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">$R = 2$, $H = 3$: толық беті</span><span class="ru">$R = 2$, $H = 3$: полная поверхность</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Толық бет $= 2\pi R(R + H)$.</span><span class="ru">Полная поверхность $= 2\pi R(R + H)$.</span></p><div class="f">$$2\pi \cdot 2 \cdot (2 + 3) = 20\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $20\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">$R = 3$, $H = 7$: осьтік қиманың ауданы</span><span class="ru">$R = 3$, $H = 7$: площадь осевого сечения</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — ені $2R = 6$, биіктігі $H = 7$ тіктөртбұрыш.</span><span class="ru">Осевое сечение — прямоугольник шириной $2R = 6$ и высотой $H = 7$.</span></p><div class="f">$$6 \cdot 7 = 42$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $42$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">Бүйір бетінің жазбасы — қабырғалары $8\pi$ және 5 тіктөртбұрыш. Толық беті?</span><span class="ru">Развёртка боковой поверхности — прямоугольник со сторонами $8\pi$ и 5. Полная поверхность?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жазбаның бір қабырғасы — шеңбер ұзындығы, екіншісі — биіктік. $8\pi$ — шеңбер ұзындығы (ішінде $\pi$ бар).</span><span class="ru">Одна сторона развёртки — длина окружности, другая — высота. $8\pi$ — длина окружности (в ней есть $\pi$).</span></p><div class="f">$$2\pi R = 8\pi \;\Rightarrow\; R = 4, \quad H = 5$$</div></li><li><p><span class="kz">Бүйір бет — жазбаның ауданы.</span><span class="ru">Боковая поверхность — площадь развёртки.</span></p><div class="f">$$S_{\text{б}} = 8\pi \cdot 5 = 40\pi$$</div></li><li><p><span class="kz">Екі табанды қосамыз.</span><span class="ru">Добавляем два основания.</span></p><div class="f">$$S_{\text{т}} = 40\pi + 2 \cdot 16\pi = 72\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $72\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">Бүйір беті $24\pi$, $H = 4$. Толық беті?</span><span class="ru">Боковая поверхность $24\pi$, $H = 4$. Полная поверхность?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бүйір беттен радиусты табамыз.</span><span class="ru">Находим радиус из боковой поверхности.</span></p><div class="f">$$2\pi R \cdot 4 = 24\pi \;\Rightarrow\; 8R = 24 \;\Rightarrow\; R = 3$$</div></li><li><p><span class="kz">Толық бет = бүйір + екі табан.</span><span class="ru">Полная = боковая + два основания.</span></p><div class="f">$$24\pi + 2 \cdot 9\pi = 42\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $42\pi$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Осьтік қиманың диагоналі 10, биіктігі 8. Бүйір беті?</span><span class="ru">Диагональ осевого сечения 10, высота 8. Боковая поверхность?</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — тіктөртбұрыш, оның диагоналі, ені ($2R$) және биіктігі тікбұрышты үшбұрыш құрайды. Пифагор.</span><span class="ru">Осевое сечение — прямоугольник; его диагональ, ширина ($2R$) и высота образуют прямоугольный треугольник. Пифагор.</span></p><div class="f">$$(2R)^2 + 8^2 = 10^2 \;\Rightarrow\; 2R = 6 \;\Rightarrow\; R = 3$$</div></li><li><p><span class="kz">Бүйір бет.</span><span class="ru">Боковая поверхность.</span></p><div class="f">$$2\pi \cdot 3 \cdot 8 = 48\pi$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $48\pi$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Цилиндрдің осьтік қимасы:</span><span class="ru">Осевое сечение цилиндра:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li><span class="kz">дөңгелек</span><span class="ru">круг</span></li><li><span class="kz">тіктөртбұрыш</span><span class="ru">прямоугольник</span></li><li><span class="kz">үшбұрыш</span><span class="ru">треугольник</span></li><li><span class="kz">трапеция</span><span class="ru">трапеция</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Банканы ортасынан тігінен кессек — кесік тіктөртбұрыш: ені диаметр $2R$, биіктігі $H$.</span><span class="ru">Если разрезать банку вертикально через центр — срез прямоугольник: ширина диаметр $2R$, высота $H$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$R = 2$, $H = 7$ цилиндрдің бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности цилиндра с $R = 2$, $H = 7$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$28\pi$</li><li>$14\pi$</li><li>$36\pi$</li><li>$56\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$S_{\text{б}} = 2\pi RH$.</span><span class="ru">$S_{\text{б}} = 2\pi RH$.</span></p><div class="f">$$2\pi \cdot 2 \cdot 7 = 28\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$R = 3$, $H = 4$ цилиндрдің толық бетінің ауданы:</span><span class="ru">Площадь полной поверхности цилиндра с $R = 3$, $H = 4$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$24\pi$</li><li>$42\pi$</li><li>$33\pi$</li><li>$36\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$S_{\text{т}} = 2\pi R(R + H)$.</span><span class="ru">$S_{\text{т}} = 2\pi R(R + H)$.</span></p><div class="f">$$2\pi \cdot 3 \cdot 7 = 42\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Цилиндрдің осьтік қимасының ауданы 48, биіктігі 6. Бүйір бетінің ауданы:</span><span class="ru">Площадь осевого сечения цилиндра 48, высота 6. Площадь боковой поверхности:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$24\pi$</li><li>$96\pi$</li><li>$48\pi$</li><li>$64\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Осьтік қиманың ауданы $2R \cdot H$.</span><span class="ru">Площадь осевого сечения $2R \cdot H$.</span></p><div class="f">$$2R \cdot 6 = 48 \;\Rightarrow\; R = 4$$</div></li><li><p><span class="kz">Бүйір бет.</span><span class="ru">Боковая поверхность.</span></p><div class="f">$$2\pi \cdot 4 \cdot 6 = 48\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Цилиндрдің осьтік қимасы — ауданы 36 болатын шаршы. Толық бетінің ауданы:</span><span class="ru">Осевое сечение цилиндра — квадрат площадью 36. Площадь полной поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$36\pi$</li><li>$72\pi$</li><li>$45\pi$</li><li>$54\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шаршының ауданы 36 — қабырғасы 6. Демек $H = 6$, $2R = 6$, $R = 3$.</span><span class="ru">Площадь квадрата 36 — сторона 6. Значит, $H = 6$, $2R = 6$, $R = 3$.</span></p></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$2\pi \cdot 3 \cdot (3 + 6) = 54\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Радиусы 13, биіктігі 4 цилиндр осіне параллель, одан 5 қашықтықтағы жазықтықпен қиылған. Қиманың ауданы:</span><span class="ru">Цилиндр радиуса 13 и высоты 4 пересечён плоскостью, параллельной оси, на расстоянии 5 от неё. Площадь сечения:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$96$</li><li>$104$</li><li>$52$</li><li>$120$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Хорданың жартысы — Пифагор бойынша.</span><span class="ru">Половина хорды — по Пифагору.</span></p><div class="f">$$\sqrt{13^2 - 5^2} = \sqrt{144} = 12 \;\Rightarrow\; l = 24$$</div></li><li><p><span class="kz">Қиманың ауданы.</span><span class="ru">Площадь сечения.</span></p><div class="f">$$24 \cdot 4 = 96$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 1$, $H = 3$ цилиндрдің бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности цилиндра с $R = 1$, $H = 3$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$8\pi$</li><li>$3\pi$</li><li>$12\pi$</li><li>$6\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — жазылған «жапсырма» тіктөртбұрыш: ұзындығы $2\pi R$, биіктігі $H$.</span><span class="ru">Боковая поверхность — развёрнутая «этикетка»: длина $2\pi R$, высота $H$.</span></p><div class="f">$$S = 2\pi RH = 2\pi \cdot 1 \cdot 3 = 6\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$R = 1$, $H = 8$ цилиндрдің осьтік қимасының ауданы:</span><span class="ru">Площадь осевого сечения цилиндра с $R = 1$, $H = 8$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$16\pi$</li><li>$20$</li><li>$16$</li><li>$8$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — тіктөртбұрыш: ені — диаметр $2R$, биіктігі — $H$.</span><span class="ru">Осевое сечение — прямоугольник: ширина — диаметр $2R$, высота — $H$.</span></p><div class="f">$$S = 2R \cdot H = 2 \cdot 8 = 16$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Радиусы $5$ цилиндрдің табан ауданы:</span><span class="ru">Площадь основания цилиндра радиуса $5$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$25\pi$</li><li>$5\pi$</li><li>$100\pi$</li><li>$10\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Табан — дөңгелек.</span><span class="ru">Основание — круг.</span></p><div class="f">$$S = \pi R^2 = 25\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$R = 4$, $H = 6$ цилиндрдің бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности цилиндра с $R = 4$, $H = 6$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$80\pi$</li><li>$96\pi$</li><li>$48\pi$</li><li>$24\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — жазылған «жапсырма» тіктөртбұрыш: ұзындығы $2\pi R$, биіктігі $H$.</span><span class="ru">Боковая поверхность — развёрнутая «этикетка»: длина $2\pi R$, высота $H$.</span></p><div class="f">$$S = 2\pi RH = 2\pi \cdot 4 \cdot 6 = 48\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$R = 6$, $H = 10$ цилиндрдің осьтік қимасының ауданы:</span><span class="ru">Площадь осевого сечения цилиндра с $R = 6$, $H = 10$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$120$</li><li>$360$</li><li>$60$</li><li>$120\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Осьтік қима — тіктөртбұрыш: ені — диаметр $2R$, биіктігі — $H$.</span><span class="ru">Осевое сечение — прямоугольник: ширина — диаметр $2R$, высота — $H$.</span></p><div class="f">$$S = 2R \cdot H = 12 \cdot 10 = 120$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Радиусы $2$ цилиндрдің табан шеңберінің ұзындығы:</span><span class="ru">Длина окружности основания цилиндра радиуса $2$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$8\pi$</li><li>$4$</li><li>$4\pi$</li><li>$2\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шеңбер ұзындығы.</span><span class="ru">Длина окружности.</span></p><div class="f">$$C = 2\pi R = 4\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 3$, $H = 7$ цилиндрдің бүйір бетінің ауданы:</span><span class="ru">Площадь боковой поверхности цилиндра с $R = 3$, $H = 7$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$60\pi$</li><li>$21\pi$</li><li>$63\pi$</li><li>$42\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беті — жазылған «жапсырма» тіктөртбұрыш: ұзындығы $2\pi R$, биіктігі $H$.</span><span class="ru">Боковая поверхность — развёрнутая «этикетка»: длина $2\pi R$, высота $H$.</span></p><div class="f">$$S = 2\pi RH = 2\pi \cdot 3 \cdot 7 = 42\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$R = 1$, $H = 3$ цилиндрдің толық бетінің ауданы:</span><span class="ru">Площадь полной поверхности цилиндра с $R = 1$, $H = 3$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$7\pi$</li><li>$6\pi$</li><li>$4\pi$</li><li>$8\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Толық бет = бүйір беті + екі табан.</span><span class="ru">Полная поверхность = боковая + два основания.</span></p><div class="f">$$S = 2\pi RH + 2\pi R^2 = 2\pi R(R + H)$$</div></li><li><p><span class="kz">Қоямыз.</span><span class="ru">Подставляем.</span></p><div class="f">$$2\pi \cdot 1 \cdot (1 + 3) = 8\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Цилиндрдің бүйір бетінің жазбасы — қабырғалары $10\pi$ және $9$ тіктөртбұрыш. Табан радиусы:</span><span class="ru">Развёртка боковой поверхности цилиндра — прямоугольник со сторонами $10\pi$ и $9$. Радиус основания:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$25$</li><li>$9$</li><li>$5$</li><li>$10$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жазбаның бір қабырғасы — табан шеңберінің ұзындығы $2\pi R$ (ішінде $\pi$ бар), екіншісі — биіктік.</span><span class="ru">Одна сторона развёртки — длина окружности основания $2\pi R$ (в ней есть $\pi$), другая — высота.</span></p><div class="f">$$2\pi R = 10\pi \;\Rightarrow\; R = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$R = 1$, $H = 5$ цилиндрдің толық бетінің ауданы:</span><span class="ru">Площадь полной поверхности цилиндра с $R = 1$, $H = 5$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$10\pi$</li><li>$12\pi$</li><li>$11\pi$</li><li>$6\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Толық бет = бүйір беті + екі табан.</span><span class="ru">Полная поверхность = боковая + два основания.</span></p><div class="f">$$S = 2\pi RH + 2\pi R^2 = 2\pi R(R + H)$$</div></li><li><p><span class="kz">Қоямыз.</span><span class="ru">Подставляем.</span></p><div class="f">$$2\pi \cdot 1 \cdot (1 + 5) = 12\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Цилиндрдің бүйір бетінің жазбасы — қабырғалары $10\pi$ және $8$ тіктөртбұрыш. Табан радиусы:</span><span class="ru">Развёртка боковой поверхности цилиндра — прямоугольник со сторонами $10\pi$ и $8$. Радиус основания:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$10$</li><li>$5$</li><li>$8$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жазбаның бір қабырғасы — табан шеңберінің ұзындығы $2\pi R$ (ішінде $\pi$ бар), екіншісі — биіктік.</span><span class="ru">Одна сторона развёртки — длина окружности основания $2\pi R$ (в ней есть $\pi$), другая — высота.</span></p><div class="f">$$2\pi R = 10\pi \;\Rightarrow\; R = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Цилиндрдің осьтік қимасы — ауданы $100$ болатын шаршы. Толық бетінің ауданы:</span><span class="ru">Осевое сечение цилиндра — квадрат площадью $100$. Площадь полной поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$100\pi$</li><li>$150\pi$</li><li>$400\pi$</li><li>$75\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шаршының қабырғасын табамыз.</span><span class="ru">Находим сторону квадрата.</span></p><div class="f">$$a = \sqrt{100} = 10$$</div></li><li><p><span class="kz">Осьтік қима шаршы болса: $H = a$, $2R = a$.</span><span class="ru">Если осевое сечение — квадрат: $H = a$, $2R = a$.</span></p><div class="f">$$H = 10,\quad R = 5$$</div></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$2\pi \cdot 5 \cdot (5 + 10) = 150\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Цилиндрдің бүйір беті $50\pi$, биіктігі $5$. Толық бетінің ауданы:</span><span class="ru">Боковая поверхность цилиндра $50\pi$, высота $5$. Площадь полной поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$50\pi$</li><li>$75\pi$</li><li>$150\pi$</li><li>$100\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беттен радиусты табамыз.</span><span class="ru">Из боковой поверхности находим радиус.</span></p><div class="f">$$2\pi R \cdot 5 = 50\pi \;\Rightarrow\; R = 5$$</div></li><li><p><span class="kz">Толық бет = бүйір + екі табан.</span><span class="ru">Полная = боковая + два основания.</span></p><div class="f">$$50\pi + 2 \cdot 25\pi = 100\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Радиусы $13$, биіктігі $5$ цилиндр осіне параллель, одан $5$ қашықтықтағы жазықтықпен қиылған. Қиманың ауданы:</span><span class="ru">Цилиндр радиуса $13$ и высоты $5$ пересечён плоскостью, параллельной оси, на расстоянии $5$ от неё. Площадь сечения:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$130$</li><li>$50$</li><li>$60$</li><li>$120$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қима — тіктөртбұрыш: биіктігі $H$, ені — табандағы хорда.</span><span class="ru">Сечение — прямоугольник: высота $H$, ширина — хорда в основании.</span></p></li><li><p><span class="kz">Хорданың жартысы — Пифагор (гипотенуза — радиус, катет — қашықтық).</span><span class="ru">Половина хорды — Пифагор (гипотенуза — радиус, катет — расстояние).</span></p><div class="f">$$\sqrt{13^2 - 5^2} = 12 \;\Rightarrow\; l = 24$$</div></li><li><p><span class="kz">Ауданы.</span><span class="ru">Площадь.</span></p><div class="f">$$24 \cdot 5 = 120$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Цилиндрдің осьтік қимасы — қабырғасы $10$ болатын шаршы. Толық бетінің ауданы:</span><span class="ru">Осевое сечение цилиндра — квадрат со стороной $10$. Площадь полной поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$150\pi$</li><li>$100\pi$</li><li>$75\pi$</li><li>$400\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шаршының қабырғасын табамыз.</span><span class="ru">Находим сторону квадрата.</span></p><div class="f">$$a = 10$$</div></li><li><p><span class="kz">Осьтік қима шаршы болса: $H = a$, $2R = a$.</span><span class="ru">Если осевое сечение — квадрат: $H = a$, $2R = a$.</span></p><div class="f">$$H = 10,\quad R = 5$$</div></li><li><p><span class="kz">Толық бет.</span><span class="ru">Полная поверхность.</span></p><div class="f">$$2\pi \cdot 5 \cdot (5 + 10) = 150\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Цилиндрдің бүйір беті $24\pi$, биіктігі $4$. Толық бетінің ауданы:</span><span class="ru">Боковая поверхность цилиндра $24\pi$, высота $4$. Площадь полной поверхности:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$33\pi$</li><li>$24\pi$</li><li>$60\pi$</li><li>$42\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бүйір беттен радиусты табамыз.</span><span class="ru">Из боковой поверхности находим радиус.</span></p><div class="f">$$2\pi R \cdot 4 = 24\pi \;\Rightarrow\; R = 3$$</div></li><li><p><span class="kz">Толық бет = бүйір + екі табан.</span><span class="ru">Полная = боковая + два основания.</span></p><div class="f">$$24\pi + 2 \cdot 9\pi = 42\pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Радиусы $13$, биіктігі $3$ цилиндр осіне параллель, одан $12$ қашықтықтағы жазықтықпен қиылған. Қиманың ауданы:</span><span class="ru">Цилиндр радиуса $13$ и высоты $3$ пересечён плоскостью, параллельной оси, на расстоянии $12$ от неё. Площадь сечения:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$30$</li><li>$15$</li><li>$72$</li><li>$78$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қима — тіктөртбұрыш: биіктігі $H$, ені — табандағы хорда.</span><span class="ru">Сечение — прямоугольник: высота $H$, ширина — хорда в основании.</span></p></li><li><p><span class="kz">Хорданың жартысы — Пифагор (гипотенуза — радиус, катет — қашықтық).</span><span class="ru">Половина хорды — Пифагор (гипотенуза — радиус, катет — расстояние).</span></p><div class="f">$$\sqrt{13^2 - 12^2} = 5 \;\Rightarrow\; l = 10$$</div></li><li><p><span class="kz">Ауданы.</span><span class="ru">Площадь.</span></p><div class="f">$$10 \cdot 3 = 30$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 сынып ЖМБ — §12 «Цилиндр және оның элементтері».</span>
+  <span class="ru">Смирнов В.А., Тұяқов Е.А., Геометрия, 11 класс ЕМН — §12 «Цилиндр и его элементы».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

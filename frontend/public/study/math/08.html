@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="08">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> дәреже, теріс және нөлдік дәреже (<a href="00.html">00-тақырып</a>, 3-бөлім), функция графигі (7-бөлім).</p>
+  <p class="ru"><b>Сначала вспомни:</b> степень, отрицательная и нулевая степень (<a href="00.html">тема 00</a>, раздел 3), график функции (раздел 7).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: екі еселенетін бактериялар</span><span class="ru">Пример из жизни: удваивающиеся бактерии</span></div>
+  <p class="kz">Бактериялар саны әр сағат сайын екі есе артады. $x$ сағаттан кейін олар $y = 2^x$ есе көбейеді. Кесте құрайық:</p>
+  <p class="ru">Число бактерий каждый час удваивается. Через $x$ часов их станет в $y = 2^x$ раз больше. Составим таблицу:</p>
+  <div class="table-wrap"><table>
+    <tr><th>$x$</th><td>$-2$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td></tr>
+    <tr><th>$y = 2^x$</th><td>$\frac14$</td><td>$\frac12$</td><td>$1$</td><td>$2$</td><td>$4$</td><td>$8$</td></tr>
+  </table></div>
+</div>
+<p class="kz">Кестеден үш маңызды нәрсені байқа:</p>
+<p class="ru">Заметь в таблице три важные вещи:</p>
+<ol class="steps kz">
+  <li>$y$ <b>ешқашан нөл немесе теріс болмайды</b> — тіпті $x = -100$ болса да, $2^{-100}$ — өте кішкентай, бірақ оң сан. Сондықтан график $Ox$ осінен жоғары жатады және оған жабысып жақындайды.</li>
+  <li>$x = 0$ болғанда әрқашан $y = 1$. Демек график <b>$(0; 1)$ нүктесі арқылы өтеді</b>.</li>
+  <li>Негіз 1-ден үлкен ($2 > 1$) болса — функция <b>өседі</b> (график оңға қарай жоғары). Негіз 1-ден кіші ($\frac12$) болса — <b>кемиді</b>: суып бара жатқан шай немесе ағзадан шығып жатқан дәрі сияқты.</li>
+</ol>
+<ol class="steps ru">
+  <li>$y$ <b>никогда не бывает нулём или отрицательным</b> — даже при $x = -100$, $2^{-100}$ — очень маленькое, но положительное число. Поэтому график лежит выше оси $Ox$ и прижимается к ней.</li>
+  <li>При $x = 0$ всегда $y = 1$. Значит, график <b>проходит через точку $(0; 1)$</b>.</li>
+  <li>Если основание больше 1 ($2 > 1$) — функция <b>возрастает</b> (график идёт вверх вправо). Если основание меньше 1 ($\frac12$) — <b>убывает</b>: как остывающий чай или лекарство, выводящееся из организма.</li>
+</ol>
+<div class="card">
+  <p class="kz"><b>Графиктен қасиеттерді оқу (спецификация талабы):</b> 1) график $(0; 1)$ арқылы өте ме? 2) оңға қарай көтеріле ме ($a > 1$) әлде түсе ме ($0 < a < 1$)? 3) ол қай горизонталь түзуге жақындайды (асимптота)? 4) ең төменгі мәні жоқ, график сол түзуден жоғары — бұл мәндер облысы.</p>
+  <p class="ru"><b>Чтение свойств по графику (требование спецификации):</b> 1) проходит ли график через $(0; 1)$? 2) поднимается вправо ($a > 1$) или опускается ($0 < a < 1$)? 3) к какой горизонтальной прямой приближается (асимптота)? 4) наименьшего значения нет, график выше этой прямой — это и есть множество значений.</p>
+</div>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $y = 10^x$, $x = 0$ <span class="kz">болғанда</span><span class="ru">при</span> $y = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$10^0 = 1$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p><b>Көрсеткіштік функция</b> — $y = a^x$ түріндегі функция, мұндағы $a > 0$, $a \ne 1$. Айнымалы дәреженің <b>көрсеткішінде</b> тұр (дәрежелік функцияда — негізінде: $y = x^2$).</p>
+</div>
+<div class="ru">
+  <p><b>Показательная функция</b> — функция вида $y = a^x$, где $a > 0$, $a \ne 1$. Переменная стоит в <b>показателе</b> степени (у степенной функции — в основании: $y = x^2$).</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li><span class="kz">Анықталу облысы:</span><span class="ru">Область определения:</span> $D(y) = (-\infty; +\infty)$</li>
+    <li><span class="kz">Мәндер облысы:</span><span class="ru">Множество значений:</span> $E(y) = (0; +\infty)$ <span class="kz">— функция әрқашан оң, нөлдері жоқ</span><span class="ru">— функция всегда положительна, нулей нет</span></li>
+    <li><span class="kz">График әрқашан $(0; 1)$ нүктесі арқылы өтеді, себебі $a^0 = 1$</span><span class="ru">График всегда проходит через точку $(0; 1)$, так как $a^0 = 1$</span></li>
+    <li>$a > 1$: <span class="kz">өседі;</span><span class="ru">возрастает;</span> $\ 0 < a < 1$: <span class="kz">кемиді</span><span class="ru">убывает</span></li>
+    <li><span class="kz">$y = 0$ — көлденең асимптота</span><span class="ru">$y = 0$ — горизонтальная асимптота</span></li>
+    <li>$a^{f(x)} = a^{g(x)} \iff f(x) = g(x)$</li>
+    <li>$a^{f(x)} > a^{g(x)}$: $\ a > 1 \Rightarrow f(x) > g(x)$; $\ 0 < a < 1 \Rightarrow f(x) < g(x)$ <span class="kz">(таңба ауысады!)</span><span class="ru">(знак меняется!)</span></li>
+  </ul>
+</div>
+
+<figure data-plot='{"box":[-4,4,-1,6],"fns":["pow(2,x)","pow(0.5,x)"],"points":[[0,1]],"ticks":[["y",1,"1"]],"labels":[[1.6,4.6,"y = 2ˣ",0],[-3.9,4.6,"y = (1/2)ˣ",1]]}'>
+  <figcaption><span class="kz">$y = 2^x$ өседі, $y = \left(\frac12\right)^x$ кемиді; екеуі де $(0; 1)$ арқылы өтеді және $Oy$ осіне қатысты симметриялы</span><span class="ru">$y = 2^x$ возрастает, $y = \left(\frac12\right)^x$ убывает; оба проходят через $(0; 1)$ и симметричны относительно оси $Oy$</span></figcaption>
+</figure>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал (салыстыру).</span><span class="ru">Пример 1 (сравнение).</span> $0{,}7^{-2}$ <span class="kz">және</span><span class="ru">и</span> $0{,}7^{3}$</div>
+  <p class="kz">Сандарды салыстыр.</p>
+  <p class="ru">Сравните числа.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Екеуінің негізі бірдей — $0{,}7$. Демек оларды $y = 0{,}7^x$ функциясының екі мәні деп қарауға болады.</span><span class="ru">У обоих одинаковое основание — $0{,}7$. Значит, это два значения функции $y = 0{,}7^x$.</span></p></li><li><p><span class="kz">Негізі 1-ден кіші ($0{,}7 < 1$), сондықтан функция <b>кемиді</b>: $x$ үлкен болған сайын, мәні кішірейеді.</span><span class="ru">Основание меньше 1 ($0{,}7 < 1$), поэтому функция <b>убывает</b>: чем больше $x$, тем меньше значение.</span></p><div class="f">$$0 < 0{,}7 < 1$$</div></li><li><p><span class="kz">Көрсеткіштерді салыстырамыз: $-2 < 3$. Кемімелі функцияда кіші көрсеткіш <b>үлкен</b> мән береді.</span><span class="ru">Сравниваем показатели: $-2 < 3$. У убывающей функции меньший показатель даёт <b>большее</b> значение.</span></p><div class="f">$$-2 < 3 \;\Rightarrow\; 0{,}7^{-2} > 0{,}7^3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $0{,}7^{-2} > 0{,}7^3$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал (теңдеу).</span><span class="ru">Пример 2 (уравнение).</span> $3^{2x - 1} = 27$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Екі жақты бір негізге келтіреміз: $27 = 3 \cdot 3 \cdot 3 = 3^3$.</span><span class="ru">Приводим обе части к одному основанию: $27 = 3 \cdot 3 \cdot 3 = 3^3$.</span></p><div class="f">$$3^{2x - 1} = 3^3$$</div></li><li><p><span class="kz">Негіздері бірдей болса, көрсеткіштері де тең болуы керек.</span><span class="ru">Если основания одинаковые, то и показатели должны быть равны.</span></p><div class="f">$$2x - 1 = 3$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$2x = 4 \;\Rightarrow\; x = 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (мәндер облысы).</span><span class="ru">Пример 3 (множество значений).</span> $y = 2^x + 3$</div>
+  <p class="kz">Мәндер облысын тап.</p>
+  <p class="ru">Найдите множество значений.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$2^x$ әрқашан оң, бірақ 0-ге қалағанынша жақындай алады. Яғни оның мәндері — $(0; +\infty)$.</span><span class="ru">$2^x$ всегда положительно, но может сколько угодно приближаться к 0. То есть его значения — $(0; +\infty)$.</span></p><div class="f">$$2^x > 0$$</div></li><li><p><span class="kz">Әр мәнге 3 қосамыз — бүкіл график 3 бірлік жоғары көтеріледі.</span><span class="ru">К каждому значению прибавляем 3 — весь график поднимается на 3 единицы.</span></p><div class="f">$$2^x + 3 > 0 + 3 = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $E(y) = (3; +\infty)$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (теңсіздік).</span><span class="ru">Пример 4 (неравенство).</span> $\left(\dfrac12\right)^x > 4$</div>
+  <p class="kz">Теңсіздікті шеш.</p>
+  <p class="ru">Решите неравенство.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">4-ті $\dfrac12$-нің дәрежесі ретінде жазамыз. $\left(\dfrac12\right)^{-1} = 2$, $\left(\dfrac12\right)^{-2} = 4$.</span><span class="ru">Записываем 4 как степень $\dfrac12$. $\left(\dfrac12\right)^{-1} = 2$, $\left(\dfrac12\right)^{-2} = 4$.</span></p><div class="f">$$\left(\dfrac12\right)^x > \left(\dfrac12\right)^{-2}$$</div></li><li><p><span class="kz">Негізі 1-ден кіші — функция кемиді. Сондықтан көрсеткіштерге көшкенде <b>таңба ауысады</b>.</span><span class="ru">Основание меньше 1 — функция убывает. Поэтому при переходе к показателям <b>знак меняется</b>.</span></p><div class="f">$$x < -2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(-\infty; -2)$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Негізі бірден кіші болғанда теңсіздік таңбасын ауыстыруды ұмыту.</li>
+    <li>$a^x$ теріс немесе нөл бола алады деп ойлау. $2^x = -4$ теңдеуінің шешімі жоқ.</li>
+    <li>Графикті $(1; 0)$ нүктесі арқылы өтеді деп шатастыру — бұл логарифмдік функция.</li>
+  </ul>
+  <ul class="ru">
+    <li>Забывают поменять знак неравенства при основании меньше единицы.</li>
+    <li>Думают, что $a^x$ может быть отрицательным или нулём. Уравнение $2^x = -4$ решений не имеет.</li>
+    <li>Путают точку $(1; 0)$ — она у логарифмической функции.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$y = 3^x$: $\ x = 2$ <span class="kz">және</span><span class="ru">и</span> $x = -1$ <span class="kz">болғанда</span><span class="ru">при</span> $y = ?$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$x = 2$ қоямыз: 3-ті өзіне бір рет көбейтеміз.</span><span class="ru">Подставляем $x = 2$: умножаем 3 на себя.</span></p><div class="f">$$3^2 = 9$$</div></li><li><p><span class="kz">$x = -1$ қоямыз: теріс дәреже бөлшекке айналдырады.</span><span class="ru">Подставляем $x = -1$: отрицательная степень превращает в дробь.</span></p><div class="f">$$3^{-1} = \dfrac13$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $9;\ \dfrac13$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">$y = a^x$ графигі $(2; 9)$ нүктесі арқылы өтеді. $a = ?$</span><span class="ru">График $y = a^x$ проходит через $(2; 9)$. $a = ?$</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">График $(2; 9)$ арқылы өтеді — яғни $x = 2$ болғанда $y = 9$.</span><span class="ru">График проходит через $(2; 9)$ — значит, при $x = 2$ получается $y = 9$.</span></p><div class="f">$$a^2 = 9$$</div></li><li><p><span class="kz">Квадраты 9 болатын оң сан — 3 (көрсеткіштік функцияның негізі оң болуы керек).</span><span class="ru">Положительное число с квадратом 9 — это 3 (основание показательной функции должно быть положительным).</span></p><div class="f">$$a = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $a = 3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">Қайсысы үлкен:</span><span class="ru">Что больше:</span> $\left(\frac13\right)^5$ <span class="kz">әлде</span><span class="ru">или</span> $\left(\frac13\right)^2$?<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Негізі бірдей — $\frac13$, ол 1-ден кіші, сондықтан функция кемиді.</span><span class="ru">Основание одинаковое — $\frac13$, оно меньше 1, поэтому функция убывает.</span></p></li><li><p><span class="kz">Кемімелі функцияда көрсеткіш кіші болса, мәні үлкен. $2 < 5$.</span><span class="ru">У убывающей функции меньший показатель даёт большее значение. $2 < 5$.</span></p><div class="f">$$\left(\dfrac13\right)^2 = \dfrac19, \quad \left(\dfrac13\right)^5 = \dfrac{1}{243}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left(\dfrac13\right)^2 > \left(\dfrac13\right)^5$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$2^x = \dfrac18$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\dfrac18$-ді 2-нің дәрежесі етіп жазамыз: $8 = 2^3$, ал бөлшек — теріс дәреже.</span><span class="ru">Записываем $\dfrac18$ как степень 2: $8 = 2^3$, а дробь — отрицательная степень.</span></p><div class="f">$$\dfrac18 = \dfrac{1}{2^3} = 2^{-3}$$</div></li><li><p><span class="kz">Негіздері бірдей — көрсеткіштерді теңестіреміз.</span><span class="ru">Основания одинаковые — приравниваем показатели.</span></p><div class="f">$$2^x = 2^{-3} \;\Rightarrow\; x = -3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = -3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">$y = 2^x - 4$ графигі осьтерді қай нүктелерде қияды?</span><span class="ru">Где график $y = 2^x - 4$ пересекает оси?</span><span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$Oy$ осі: $x = 0$ қоямыз. $2^0 = 1$.</span><span class="ru">Ось $Oy$: подставляем $x = 0$. $2^0 = 1$.</span></p><div class="f">$$y = 1 - 4 = -3 \;\Rightarrow\; (0; -3)$$</div></li><li><p><span class="kz">$Ox$ осі: $y = 0$.</span><span class="ru">Ось $Ox$: $y = 0$.</span></p><div class="f">$$2^x - 4 = 0 \;\Rightarrow\; 2^x = 4 = 2^2 \;\Rightarrow\; x = 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(0; -3),\ (2; 0)$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$9^x = 27$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">9 және 27 — екеуі де 3-тің дәрежелері: $9 = 3^2$, $27 = 3^3$.</span><span class="ru">9 и 27 — обе степени тройки: $9 = 3^2$, $27 = 3^3$.</span></p><div class="f">$$9^x = (3^2)^x = 3^{2x}$$</div></li><li><p><span class="kz">Енді теңдеу $3^{2x} = 3^3$. Көрсеткіштерді теңестіреміз.</span><span class="ru">Теперь уравнение $3^{2x} = 3^3$. Приравниваем показатели.</span></p><div class="f">$$2x = 3 \;\Rightarrow\; x = \dfrac32$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \dfrac32$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$3^{x + 1} + 3^x = 36$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$3^{x + 1}$ — бұл $3^x \cdot 3$ (дәрежелерді көбейткенде көрсеткіштер қосылады).</span><span class="ru">$3^{x + 1}$ — это $3^x \cdot 3$ (при умножении степеней показатели складываются).</span></p><div class="f">$$3 \cdot 3^x + 3^x = 36$$</div></li><li><p><span class="kz">$3^x$-ті бір «зат» деп есепте: 3 зат + 1 зат = 4 зат.</span><span class="ru">Считай $3^x$ одной «штукой»: 3 штуки + 1 штука = 4 штуки.</span></p><div class="f">$$4 \cdot 3^x = 36 \;\Rightarrow\; 3^x = 9$$</div></li><li><p><span class="kz">$9 = 3^2$.</span><span class="ru">$9 = 3^2$.</span></p><div class="f">$$x = 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 2$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = 5^x$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $y = 5^x$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(-\infty; +\infty)$</li><li>$(0; +\infty)$</li><li>$[0; +\infty)$</li><li>$(1; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштік функция ешқашан нөл немесе теріс болмайды, бірақ 0-ге жақындай алады және қалағанынша үлкейеді.</span><span class="ru">Показательная функция никогда не бывает нулём или отрицательной, но может приближаться к 0 и расти сколько угодно.</span></p><div class="f">$$E(y) = (0; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Кемімелі функцияны тап:</span><span class="ru">Укажите убывающую функцию:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$y = 0{,}3^x$</li><li>$y = 3^x$</li><li>$y = (\sqrt2)^x$</li><li>$y = \left(\dfrac52\right)^x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштік функция кемиді, егер негізі 0 мен 1 арасында болса.</span><span class="ru">Показательная функция убывает, если основание между 0 и 1.</span></p><div class="f">$$0 < 0{,}3 < 1$$</div></li><li><p><span class="kz">Басқаларының негіздері 1-ден үлкен: $3$, $\sqrt2 \approx 1{,}41$, $\frac52 = 2{,}5$ — олар өседі.</span><span class="ru">У остальных основания больше 1: $3$, $\sqrt2 \approx 1{,}41$, $\frac52 = 2{,}5$ — они возрастают.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = 7^x$ графигі қай нүкте арқылы өтеді?</span><span class="ru">Через какую точку проходит график $y = 7^x$?</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(1; 0)$</li><li>$(0; 7)$</li><li>$(0; 1)$</li><li>$(1; 1)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кез келген санның 0-дік дәрежесі 1. Демек $x = 0$ болғанда $y = 1$.</span><span class="ru">Любое число в нулевой степени равно 1. Значит, при $x = 0$ будет $y = 1$.</span></p><div class="f">$$7^0 = 1 \;\Rightarrow\; (0; 1)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $5^{x - 2} = \dfrac{1}{25}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$4$</li><li>$-4$</li><li>$2$</li><li>$0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{1}{25} = \dfrac{1}{5^2} = 5^{-2}$.</span><span class="ru">$\dfrac{1}{25} = \dfrac{1}{5^2} = 5^{-2}$.</span></p><div class="f">$$5^{x - 2} = 5^{-2}$$</div></li><li><p><span class="kz">Көрсеткіштерді теңестіреміз.</span><span class="ru">Приравниваем показатели.</span></p><div class="f">$$x - 2 = -2 \;\Rightarrow\; x = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = 3^x - 2$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $y = 3^x - 2$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(0; +\infty)$</li><li>$(-2; +\infty)$</li><li>$(-\infty; -2)$</li><li>$(-\infty; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$3^x > 0$, әр мәннен 2 азайтамыз — график 2 бірлік төмен түседі.</span><span class="ru">$3^x > 0$, из каждого значения вычитаем 2 — график опускается на 2.</span></p><div class="f">$$3^x - 2 > -2 \;\Rightarrow\; E = (-2; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $0{,}5^x \ge 8$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$x \ge -3$</li><li>$x \le -3$</li><li>$x \ge 3$</li><li>$x \le 3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">8-ді $0{,}5$-тің дәрежесі етіп жазамыз: $0{,}5 = \frac12$, $\left(\frac12\right)^{-3} = 2^3 = 8$.</span><span class="ru">Записываем 8 как степень $0{,}5$: $0{,}5 = \frac12$, $\left(\frac12\right)^{-3} = 2^3 = 8$.</span></p><div class="f">$$0{,}5^x \ge 0{,}5^{-3}$$</div></li><li><p><span class="kz">Негізі 1-ден кіші — таңба ауысады.</span><span class="ru">Основание меньше 1 — знак меняется.</span></p><div class="f">$$x \le -3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $4^x - 3 \cdot 2^x - 4 = 0$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$-1;\ 2$</li><li>$4$</li><li>$2$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$4^x = (2^2)^x = (2^x)^2$. $t = 2^x$ деп белгілейміз ($t > 0$).</span><span class="ru">$4^x = (2^2)^x = (2^x)^2$. Обозначаем $t = 2^x$ ($t > 0$).</span></p><div class="f">$$t^2 - 3t - 4 = 0$$</div></li><li><p><span class="kz">Виет: қосындысы 3, көбейтіндісі $-4$ — бұл 4 және $-1$.</span><span class="ru">Виет: сумма 3, произведение $-4$ — это 4 и $-1$.</span></p><div class="f">$$t = 4 \quad (t = -1 < 0 \ \text{—}\ \times)$$</div></li><li><p><span class="kz">$2^x$ теріс бола алмайды, сондықтан тек $2^x = 4$.</span><span class="ru">$2^x$ не может быть отрицательным, поэтому только $2^x = 4$.</span></p><div class="f">$$2^x = 4 = 2^2 \;\Rightarrow\; x = 2$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Кемімелі функцияны тап:</span><span class="ru">Укажите убывающую функцию:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$y = \left(\dfrac52\right)^x$</li><li>$y = (\sqrt2)^x$</li><li>$y = \left(\dfrac23\right)^x$</li><li>$y = 1{,}5^x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштік функция $a > 1$ болса өседі, $0 < a < 1$ болса кемиді. Әр нұсқаның негізін 1-мен салыстырамыз.</span><span class="ru">Показательная функция возрастает при $a > 1$ и убывает при $0 < a < 1$. Сравниваем основание каждого варианта с 1.</span></p></li><li><p><span class="kz">Тек осы функцияның негізі 1-ден кіші.</span><span class="ru">Только у этой функции основание меньше 1.</span></p><div class="f">$$y = \left(\dfrac23\right)^x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$y = a^x$ графигі $(-1; \dfrac{1}{2})$ нүктесі арқылы өтеді. $a = ?$</span><span class="ru">График $y = a^x$ проходит через точку $(-1; \dfrac{1}{2})$. $a = ?$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{1}{2}$</li><li>$2$</li><li>$4$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x = -1$ болғанда $y = \dfrac{1}{2}$.</span><span class="ru">При $x = -1$ получается $y = \dfrac{1}{2}$.</span></p><div class="f">$$a^{-1} = \dfrac{1}{2}$$</div></li><li><p><span class="kz">$a$-ны табамыз (негізі оң).</span><span class="ru">Находим $a$ (основание положительно).</span></p><div class="f">$$a = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Өспелі функцияны тап:</span><span class="ru">Укажите возрастающую функцию:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$y = 7^x$</li><li>$y = 0{,}3^x$</li><li>$y = \left(\dfrac23\right)^x$</li><li>$y = \left(\dfrac13\right)^x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштік функция $a > 1$ болса өседі, $0 < a < 1$ болса кемиді. Әр нұсқаның негізін 1-мен салыстырамыз.</span><span class="ru">Показательная функция возрастает при $a > 1$ и убывает при $0 < a < 1$. Сравниваем основание каждого варианта с 1.</span></p></li><li><p><span class="kz">Тек осы функцияның негізі 1-ден үлкен.</span><span class="ru">Только у этой функции основание больше 1.</span></p><div class="f">$$y = 7^x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = 4^x$ графигі қай нүкте арқылы өтеді?</span><span class="ru">Через какую точку проходит график $y = 4^x$?</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$(-1; 0)$</li><li>$(0; 0)$</li><li>$(1; 0)$</li><li>$(0; 1)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кез келген санның 0-дік дәрежесі 1. $x = 0$ қоямыз.</span><span class="ru">Любое число в нулевой степени равно 1. Подставляем $x = 0$.</span></p><div class="f">$$y = 4^0 = 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y = a^x$ графигі $(2; 25)$ нүктесі арқылы өтеді. $a = ?$</span><span class="ru">График $y = a^x$ проходит через точку $(2; 25)$. $a = ?$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$5$</li><li>$\dfrac{1}{5}$</li><li>$25$</li><li>$6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x = 2$ болғанда $y = 25$.</span><span class="ru">При $x = 2$ получается $y = 25$.</span></p><div class="f">$$a^{2} = 25$$</div></li><li><p><span class="kz">$a$-ны табамыз (негізі оң).</span><span class="ru">Находим $a$ (основание положительно).</span></p><div class="f">$$a = 5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \left(\dfrac{1}{2}\right)^x - 4$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $y = \left(\dfrac{1}{2}\right)^x - 4$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(4; +\infty)$</li><li>$(0; +\infty)$</li><li>$(-4; +\infty)$</li><li>$(-\infty; -4)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштік функция тек оң мәндер қабылдайды (0-ге жақындайды, бірақ жетпейді).</span><span class="ru">Показательная функция принимает только положительные значения (приближается к 0, но не достигает).</span></p><div class="f">$$\left(\dfrac{1}{2}\right)^x > 0$$</div></li><li><p><span class="kz">Әр мәнге $-4$ қосылады — график төмен жылжиды.</span><span class="ru">К каждому значению прибавляется $-4$ — график сдвигается вниз.</span></p><div class="f">$$\left(\dfrac{1}{2}\right)^x - 4 > -4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$y = 3^x - 3$ графигі қай нүкте арқылы өтеді?</span><span class="ru">Через какую точку проходит график $y = 3^x - 3$?</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(0; 0)$</li><li>$(1; -3)$</li><li>$(0; -3)$</li><li>$(0; -2)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Кез келген санның 0-дік дәрежесі 1. $x = 0$ қоямыз.</span><span class="ru">Любое число в нулевой степени равно 1. Подставляем $x = 0$.</span></p><div class="f">$$y = 3^0 - 3 = -2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $3^x < 9$</span><span class="ru">Решите неравенство: $3^x < 9$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(2; +\infty)$</li><li>$(-\infty; -2)$</li><li>$(-\infty; 2]$</li><li>$(-\infty; 2)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Оң жақты сол негіздің дәрежесі етіп жазамыз.</span><span class="ru">Правую часть записываем как степень того же основания.</span></p><div class="f">$$9 = 3^{2}$$</div></li><li><p><span class="kz">Негізі 1-ден үлкен болса таңба сақталады, 1-ден кіші болса — <b>ауысады</b>.</span><span class="ru">Если основание больше 1, знак сохраняется; если меньше 1 — <b>меняется</b>.</span></p><div class="f">$$x < 2$$</div></li><li><p><span class="kz">Аралық түрінде жазамыз.</span><span class="ru">Записываем промежутком.</span></p><div class="f">$$(-\infty; 2)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Салыстыр: $\left(\dfrac{1}{3}\right)^{-2}$ және $\left(\dfrac{1}{3}\right)^{3}$</span><span class="ru">Сравните: $\left(\dfrac{1}{3}\right)^{-2}$ и $\left(\dfrac{1}{3}\right)^{3}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left(\dfrac{1}{3}\right)^{-2} < \left(\dfrac{1}{3}\right)^{3}$</li><li>$\left(\dfrac{1}{3}\right)^{-2} = \left(\dfrac{1}{3}\right)^{3}$</li><li>$\left(\dfrac{1}{3}\right)^{-2} > \left(\dfrac{1}{3}\right)^{3}$</li><li><span class="kz">салыстыруға болмайды</span><span class="ru">сравнить нельзя</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Негіздері бірдей. Негізі 1-ден кіші — функция кемиді.</span><span class="ru">Основания одинаковые. Основание меньше 1 — функция убывает.</span></p></li><li><p><span class="kz">Көрсеткіштерді салыстырамыз.</span><span class="ru">Сравниваем показатели.</span></p><div class="f">$$-2 < 3 \;\Rightarrow\; \left(\dfrac{1}{3}\right)^{-2} > \left(\dfrac{1}{3}\right)^{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y = \left(\dfrac{1}{2}\right)^x - 1$ функциясының мәндер облысы:</span><span class="ru">Множество значений функции $y = \left(\dfrac{1}{2}\right)^x - 1$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(1; +\infty)$</li><li>$(-\infty; -1)$</li><li>$(-1; +\infty)$</li><li>$(0; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көрсеткіштік функция тек оң мәндер қабылдайды (0-ге жақындайды, бірақ жетпейді).</span><span class="ru">Показательная функция принимает только положительные значения (приближается к 0, но не достигает).</span></p><div class="f">$$\left(\dfrac{1}{2}\right)^x > 0$$</div></li><li><p><span class="kz">Әр мәнге $-1$ қосылады — график төмен жылжиды.</span><span class="ru">К каждому значению прибавляется $-1$ — график сдвигается вниз.</span></p><div class="f">$$\left(\dfrac{1}{2}\right)^x - 1 > -1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $2^{3x + 1} = \dfrac{1}{2}$</span><span class="ru">Решите уравнение: $2^{3x + 1} = \dfrac{1}{2}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-\dfrac{1}{3}$</li><li>$-6$</li><li>$0$</li><li>$-\dfrac{2}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Оң жақты да сол негізге келтіреміз.</span><span class="ru">Правую часть приводим к тому же основанию.</span></p><div class="f">$$\dfrac{1}{2} = 2^{-1}$$</div></li><li><p><span class="kz">Негіздері бірдей — көрсеткіштері тең.</span><span class="ru">Основания одинаковые — показатели равны.</span></p><div class="f">$$3x + 1 = -1$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$x = -\dfrac{2}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $3^x \ge 9$</span><span class="ru">Решите неравенство: $3^x \ge 9$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$[2; +\infty)$</li><li>$(-\infty; 2]$</li><li>$[-2; +\infty)$</li><li>$(2; +\infty)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Оң жақты сол негіздің дәрежесі етіп жазамыз.</span><span class="ru">Правую часть записываем как степень того же основания.</span></p><div class="f">$$9 = 3^{2}$$</div></li><li><p><span class="kz">Негізі 1-ден үлкен болса таңба сақталады, 1-ден кіші болса — <b>ауысады</b>.</span><span class="ru">Если основание больше 1, знак сохраняется; если меньше 1 — <b>меняется</b>.</span></p><div class="f">$$x \ge 2$$</div></li><li><p><span class="kz">Аралық түрінде жазамыз.</span><span class="ru">Записываем промежутком.</span></p><div class="f">$$[2; +\infty)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $25^x = 125$</span><span class="ru">Решите уравнение: $25^x = 125$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{2}{3}$</li><li>$5$</li><li>$\dfrac{3}{2}$</li><li>$-\dfrac{3}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Екі санды да $5$-нің дәрежесі етіп жазамыз.</span><span class="ru">Записываем оба числа как степени $5$.</span></p><div class="f">$$25 = 5^2,\quad 125 = 5^{3}$$</div></li><li><p><span class="kz">Дәреженің дәрежесі — көрсеткіштер көбейтіледі.</span><span class="ru">Степень степени — показатели перемножаются.</span></p><div class="f">$$5^{2x} = 5^{3}$$</div></li><li><p><span class="kz">Көрсеткіштерді теңестіреміз.</span><span class="ru">Приравниваем показатели.</span></p><div class="f">$$2x = 3 \;\Rightarrow\; x = \dfrac{3}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $5^{x+1} + 5^x = 150$</span><span class="ru">Решите уравнение: $5^{x+1} + 5^x = 150$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$3$</li><li>$1$</li><li>$2$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$5^{x+1} = 5 \cdot 5^x$. $5^x$-ті жақша сыртына шығарамыз.</span><span class="ru">$5^{x+1} = 5 \cdot 5^x$. Выносим $5^x$ за скобку.</span></p><div class="f">$$5^x(5 + 1) = 150 \;\Rightarrow\; 5^x = 25$$</div></li><li><p><span class="kz">Дәреже түрінде жазамыз.</span><span class="ru">Записываем как степень.</span></p><div class="f">$$5^x = 5^2 \;\Rightarrow\; x = 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $4^x - 2^x - 2 = 0$</span><span class="ru">Решите уравнение: $4^x - 2^x - 2 = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$2$</li><li>$1;\ -1$</li><li>$1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$4^x = (2^x)^2$. $t = 2^x$ деп белгілейміз, $t > 0$.</span><span class="ru">$4^x = (2^x)^2$. Обозначим $t = 2^x$, $t > 0$.</span></p><div class="f">$$t^2 - t - 2 = 0$$</div></li><li><p><span class="kz">Виет: қосындысы мен көбейтіндісі бойынша.</span><span class="ru">Виет: по сумме и произведению.</span></p><div class="f">$$t_1 = 2,\quad t_2 = -1$$</div></li><li><p><span class="kz">$2^x$ теріс бола алмайды, сондықтан тек $t = 2$.</span><span class="ru">$2^x$ не может быть отрицательным, поэтому только $t = 2$.</span></p><div class="f">$$2^x = 2 = 2^1 \;\Rightarrow\; x = 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $8^x = 16$</span><span class="ru">Решите уравнение: $8^x = 16$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{3}{4}$</li><li>$2$</li><li>$-\dfrac{4}{3}$</li><li>$\dfrac{4}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Екі санды да $2$-нің дәрежесі етіп жазамыз.</span><span class="ru">Записываем оба числа как степени $2$.</span></p><div class="f">$$8 = 2^3,\quad 16 = 2^{4}$$</div></li><li><p><span class="kz">Дәреженің дәрежесі — көрсеткіштер көбейтіледі.</span><span class="ru">Степень степени — показатели перемножаются.</span></p><div class="f">$$2^{3x} = 2^{4}$$</div></li><li><p><span class="kz">Көрсеткіштерді теңестіреміз.</span><span class="ru">Приравниваем показатели.</span></p><div class="f">$$3x = 4 \;\Rightarrow\; x = \dfrac{4}{3}$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §19 «Көрсеткіштік функция, оның қасиеттері және графигі», §23, §25.</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §19 «Показательная функция, её свойства и график», §23, §25.</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

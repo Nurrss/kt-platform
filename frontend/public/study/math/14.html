@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="14">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> квадрат теңдеу және дискриминант, Пифагор теоремасы (<a href="00.html">00-тақырып</a>, 5 және 9-бөлімдер).</p>
+  <p class="ru"><b>Сначала вспомни:</b> квадратное уравнение и дискриминант, теорему Пифагора (<a href="00.html">тема 00</a>, разделы 5 и 9).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Тарихтан: «мүмкін емес» сан</span><span class="ru">Из истории: «невозможное» число</span></div>
+  <p class="kz">Бір кездері адамдар «3-тен 5-ті алуға болмайды» деп ойлаған — теріс сандар әлі ойлап табылмаған еді. Сол сияқты ұзақ уақыт «$\sqrt{-1}$ жоқ» деп айтылды. Математиктер жай ғана жаңа сан ойлап тапты: $i$, мұнда $i^2 = -1$. Ол «жорамал» (ойдан шығарылған) деп аталды, бірақ қазір электротехникада, радиода, ұшақ жобалауда күнде қолданылады.</p>
+  <p class="ru">Когда-то люди думали, что «из 3 нельзя вычесть 5» — отрицательные числа ещё не придумали. Так же долго говорили: «$\sqrt{-1}$ не существует». Математики просто придумали новое число $i$, у которого $i^2 = -1$. Его назвали «мнимым» (воображаемым), но сейчас оно каждый день используется в электротехнике, радио, проектировании самолётов.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Комплекс сан</b> $z = a + bi$ екі бөліктен тұрады — жазықтықтағы нүкте сияқты: $a$ қадам оңға, $b$ қадам жоғары. $a$ — нақты бөлігі, $b$ — жорамал бөлігі.</li>
+  <li><b>Модулі</b> $|z|$ — сол нүктеден координаталар басына дейінгі қашықтық. Пифагор бойынша: $|z| = \sqrt{a^2 + b^2}$. $|3 + 4i| = \sqrt{9 + 16} = 5$.</li>
+  <li><b>Амалдар</b> — кәдімгі алгебра, $i$ — жай әріп. Тек $i^2$ көрсең, оны $-1$-ге ауыстыр: $(2 + i)(3 + i) = 6 + 2i + 3i + i^2 = 6 + 5i - 1 = 5 + 5i$.</li>
+  <li><b>$i$-дің дәрежелері</b> апта күндері сияқты 4 сайын қайталанады: $i, -1, -i, 1, i, -1, \dots$ Сондықтан $i^{n}$ үшін $n$-ді 4-ке бөліп, қалдығын қара.</li>
+  <li><b>Енді $D < 0$ квадрат теңдеуді шешуге болады:</b> $x^2 = -4 \Rightarrow x = \pm 2i$, себебі $(2i)^2 = 4i^2 = -4$.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Комплексное число</b> $z = a + bi$ состоит из двух частей — как точка на плоскости: $a$ шагов вправо, $b$ шагов вверх. $a$ — действительная часть, $b$ — мнимая часть.</li>
+  <li><b>Модуль</b> $|z|$ — расстояние от этой точки до начала координат. По Пифагору: $|z| = \sqrt{a^2 + b^2}$. $|3 + 4i| = \sqrt{9 + 16} = 5$.</li>
+  <li><b>Действия</b> — обычная алгебра, $i$ — просто буква. Только увидев $i^2$, заменяй на $-1$: $(2 + i)(3 + i) = 6 + 2i + 3i + i^2 = 6 + 5i - 1 = 5 + 5i$.</li>
+  <li><b>Степени $i$</b> повторяются через 4, как дни недели: $i, -1, -i, 1, i, -1, \dots$ Поэтому для $i^{n}$ раздели $n$ на 4 и посмотри на остаток.</li>
+  <li><b>Теперь можно решать квадратные уравнения с $D < 0$:</b> $x^2 = -4 \Rightarrow x = \pm 2i$, так как $(2i)^2 = 4i^2 = -4$.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $(2 + i) + (3 - 4i) = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$5 - 3i$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Нақты сандар жиынында $x^2 = -1$ теңдеуінің шешімі жоқ. Сондықтан <b>жорамал бірлік</b> $i$ енгізіледі: $i^2 = -1$.</p>
+  <p><b>Комплекс сан</b> — $z = a + bi$ түріндегі сан, мұндағы $a, b$ — нақты сандар. $a = \operatorname{Re} z$ — нақты бөлігі, $b = \operatorname{Im} z$ — жорамал бөлігі (жорамал бөлігі — $b$ саны, ал $bi$ емес!). Комплекс сандар жиыны $C$ әрпімен белгіленеді.</p>
+  <p>$a + bi$ және $c + di$ сандары тең $\iff a = c$ және $b = d$.</p>
+</div>
+<div class="ru">
+  <p>Во множестве действительных чисел уравнение $x^2 = -1$ решений не имеет. Поэтому вводят <b>мнимую единицу</b> $i$: $i^2 = -1$.</p>
+  <p><b>Комплексное число</b> — число вида $z = a + bi$, где $a, b$ — действительные числа. $a = \operatorname{Re} z$ — действительная часть, $b = \operatorname{Im} z$ — мнимая часть (мнимая часть — число $b$, а не $bi$!). Множество комплексных чисел обозначают буквой $C$.</p>
+  <p>Числа $a + bi$ и $c + di$ равны $\iff a = c$ и $b = d$.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$i^1 = i$, $\ i^2 = -1$, $\ i^3 = -i$, $\ i^4 = 1$ <span class="kz">— әрі қарай 4 сайын қайталанады</span><span class="ru">— дальше повторяется через 4</span></li>
+    <li><span class="kz">Түйіндес сан:</span><span class="ru">Сопряжённое число:</span> $\bar z = a - bi$; $\ z \cdot \bar z = a^2 + b^2$</li>
+    <li><span class="kz">Модулі:</span><span class="ru">Модуль:</span> $|z| = \sqrt{a^2 + b^2}$</li>
+    <li>$(a + bi) \pm (c + di) = (a \pm c) + (b \pm d)i$</li>
+    <li>$(a + bi)(c + di) = (ac - bd) + (ad + bc)i$</li>
+    <li>$\dfrac{a + bi}{c + di} = \dfrac{(a + bi)(c - di)}{c^2 + d^2}$ <span class="kz">— бөлімнің түйіндесіне көбейтеміз</span><span class="ru">— умножаем на сопряжённое к знаменателю</span></li>
+    <li><span class="kz">$D < 0$ болғанда квадрат теңдеудің түбірлері:</span><span class="ru">Корни квадратного уравнения при $D < 0$:</span> $x = \dfrac{-b \pm i\sqrt{|D|}}{2a}$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал (көбейту).</span><span class="ru">Пример 1 (умножение).</span> $(3 - 2i)(1 + i)$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақшаларды кәдімгі алгебрадағыдай көбейтеміз: бірінші жақшаның әр мүшесін екіншісінің әр мүшесіне.</span><span class="ru">Перемножаем скобки как в обычной алгебре: каждый член первой скобки на каждый член второй.</span></p><div class="f">$$3 \cdot 1 + 3 \cdot i - 2i \cdot 1 - 2i \cdot i = 3 + 3i - 2i - 2i^2$$</div></li><li><p><span class="kz">$i^2$ көрсек, оны $-1$-ге ауыстырамыз: $-2i^2 = -2 \cdot (-1) = +2$.</span><span class="ru">Видим $i^2$ — заменяем на $-1$: $-2i^2 = -2 \cdot (-1) = +2$.</span></p><div class="f">$$3 + 3i - 2i + 2$$</div></li><li><p><span class="kz">Нақты сандарды бөлек, $i$-лерді бөлек қосамыз.</span><span class="ru">Складываем отдельно обычные числа и отдельно $i$.</span></p><div class="f">$$(3 + 2) + (3i - 2i) = 5 + i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5 + i$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал (бөлу).</span><span class="ru">Пример 2 (деление).</span> $\dfrac{2 + 3i}{1 - i}$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлімдегі $i$-ден құтылу үшін алым мен бөлімді бөлімнің түйіндесіне көбейтеміз: $1 - i$-дің түйіндесі $1 + i$.</span><span class="ru">Чтобы избавиться от $i$ в знаменателе, умножаем числитель и знаменатель на сопряжённое к знаменателю: для $1 - i$ это $1 + i$.</span></p><div class="f">$$\dfrac{(2 + 3i)(1 + i)}{(1 - i)(1 + i)}$$</div></li><li><p><span class="kz">Бөлім: $(1 - i)(1 + i) = 1 - i^2 = 1 + 1 = 2$ — енді нақты сан!</span><span class="ru">Знаменатель: $(1 - i)(1 + i) = 1 - i^2 = 1 + 1 = 2$ — теперь обычное число!</span></p><div class="f">$$(1 - i)(1 + i) = 2$$</div></li><li><p><span class="kz">Алым: көбейтіп, $i^2 = -1$ қоямыз.</span><span class="ru">Числитель: перемножаем и подставляем $i^2 = -1$.</span></p><div class="f">$$2 + 2i + 3i + 3i^2 = 2 + 5i - 3 = -1 + 5i$$</div></li><li><p><span class="kz">Бөлеміз.</span><span class="ru">Делим.</span></p><div class="f">$$\dfrac{-1 + 5i}{2} = -\dfrac12 + \dfrac52 i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-\dfrac12 + \dfrac52 i$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (модуль және дәреже).</span><span class="ru">Пример 3 (модуль и степень).</span> $|3 - 4i|$, $\ i^{27}$</div>
+  <p class="kz">Модулін және дәрежесін тап.</p>
+  <p class="ru">Найдите модуль и степень.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Модуль — нүктеден координаталар басына дейінгі қашықтық (Пифагор). $a = 3$, $b = -4$, минус квадратта жоғалады.</span><span class="ru">Модуль — расстояние от точки до начала координат (Пифагор). $a = 3$, $b = -4$, минус в квадрате исчезает.</span></p><div class="f">$$|3 - 4i| = \sqrt{3^2 + (-4)^2} = \sqrt{25} = 5$$</div></li><li><p><span class="kz">$i$-дің дәрежелері 4 сайын қайталанады. 27-ні 4-ке бөлеміз: $27 = 4 \cdot 6 + 3$, қалдығы 3.</span><span class="ru">Степени $i$ повторяются через 4. Делим 27 на 4: $27 = 4 \cdot 6 + 3$, остаток 3.</span></p><div class="f">$$i^{27} = (i^4)^6 \cdot i^3 = 1 \cdot i^3$$</div></li><li><p><span class="kz">$i^3 = i^2 \cdot i = -i$.</span><span class="ru">$i^3 = i^2 \cdot i = -i$.</span></p><div class="f">$$i^{27} = -i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5;\ -i$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (квадрат теңдеу).</span><span class="ru">Пример 4 (квадратное уравнение).</span> $x^2 - 4x + 13 = 0$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Дискриминант.</span><span class="ru">Дискриминант.</span></p><div class="f">$$D = (-4)^2 - 4 \cdot 1 \cdot 13 = 16 - 52 = -36$$</div></li><li><p><span class="kz">$D < 0$ — нақты түбір жоқ, бірақ комплекс түбір бар: $\sqrt{-36} = 6i$, себебі $(6i)^2 = 36i^2 = -36$.</span><span class="ru">$D < 0$ — действительных корней нет, но есть комплексные: $\sqrt{-36} = 6i$, так как $(6i)^2 = 36i^2 = -36$.</span></p><div class="f">$$\sqrt{D} = 6i$$</div></li><li><p><span class="kz">Түбірлер формуласы.</span><span class="ru">Формула корней.</span></p><div class="f">$$x = \dfrac{4 \pm 6i}{2} = 2 \pm 3i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2 \pm 3i$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Көбейткенде $i^2$-ты $-1$-ге ауыстыруды ұмыту.</li>
+    <li>Жорамал бөлікті $bi$ деп жазу. $\operatorname{Im}(7 - 5i) = -5$.</li>
+    <li>Модульде минусты сақтау: $|3 - 4i| = \sqrt{9 + 16}$, ал $\sqrt{9 - 16}$ емес.</li>
+  </ul>
+  <ul class="ru">
+    <li>При умножении забывают заменить $i^2$ на $-1$.</li>
+    <li>Записывают мнимую часть как $bi$. $\operatorname{Im}(7 - 5i) = -5$.</li>
+    <li>Сохраняют минус в модуле: $|3 - 4i| = \sqrt{9 + 16}$, а не $\sqrt{9 - 16}$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">$z = -4 + 9i$: нақты және жорамал бөліктері</span><span class="ru">$z = -4 + 9i$: действительная и мнимая части</span><span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$a + bi$ түрінде: $a$ — нақты бөлігі ($i$-сіз сан), $b$ — жорамал бөлігі ($i$-дің алдындағы сан, $i$-сіз).</span><span class="ru">В виде $a + bi$: $a$ — действительная часть (число без $i$), $b$ — мнимая часть (число перед $i$, без самого $i$).</span></p><div class="f">$$\operatorname{Re} z = -4, \quad \operatorname{Im} z = 9$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-4;\ 9$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$(5 + 2i) - (1 - 3i)$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақшаны ашамыз: минус екінші жақшаның таңбаларын ауыстырады.</span><span class="ru">Раскрываем скобки: минус меняет знаки второй скобки.</span></p><div class="f">$$5 + 2i - 1 + 3i$$</div></li><li><p><span class="kz">Нақтыларды және $i$-лерді бөлек қосамыз.</span><span class="ru">Складываем обычные и $i$ отдельно.</span></p><div class="f">$$(5 - 1) + (2 + 3)i = 4 + 5i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4 + 5i$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$3i \cdot 2i$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сандарды және $i$-лерді көбейтеміз.</span><span class="ru">Перемножаем числа и $i$.</span></p><div class="f">$$3i \cdot 2i = 6i^2$$</div></li><li><p><span class="kz">$i^2 = -1$.</span><span class="ru">$i^2 = -1$.</span></p><div class="f">$$6 \cdot (-1) = -6$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-6$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$(2 + i)(2 - i)$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бұл квадраттар айырмасы: $(a + b)(a - b) = a^2 - b^2$.</span><span class="ru">Это разность квадратов: $(a + b)(a - b) = a^2 - b^2$.</span></p><div class="f">$$2^2 - i^2$$</div></li><li><p><span class="kz">$i^2 = -1$, минус пен минус — плюс.</span><span class="ru">$i^2 = -1$, минус на минус — плюс.</span></p><div class="f">$$4 - (-1) = 5$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$|-5 + 12i|$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Модуль: $\sqrt{a^2 + b^2}$.</span><span class="ru">Модуль: $\sqrt{a^2 + b^2}$.</span></p><div class="f">$$\sqrt{(-5)^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169}$$</div></li><li><p><span class="kz">$13 \cdot 13 = 169$.</span><span class="ru">$13 \cdot 13 = 169$.</span></p><div class="f">$$13$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $13$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$i^{100}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$i$-дің дәрежелері 4 сайын қайталанады: $i^4 = 1$.</span><span class="ru">Степени $i$ повторяются через 4: $i^4 = 1$.</span></p><div class="f">$$i^4 = i^2 \cdot i^2 = (-1)(-1) = 1$$</div></li><li><p><span class="kz">$100 = 4 \cdot 25$, қалдығы 0.</span><span class="ru">$100 = 4 \cdot 25$, остаток 0.</span></p><div class="f">$$i^{100} = (i^4)^{25} = 1^{25} = 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$\dfrac{10}{3 + i}$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлімнің түйіндесі — $3 - i$. Алым мен бөлімді соған көбейтеміз.</span><span class="ru">Сопряжённое к знаменателю — $3 - i$. Умножаем на него числитель и знаменатель.</span></p><div class="f">$$\dfrac{10(3 - i)}{(3 + i)(3 - i)}$$</div></li><li><p><span class="kz">Бөлім: $9 - i^2 = 9 + 1 = 10$.</span><span class="ru">Знаменатель: $9 - i^2 = 9 + 1 = 10$.</span></p><div class="f">$$\dfrac{10(3 - i)}{10} = 3 - i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $3 - i$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$x^2 + 9 = 0$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$x^2$-ты жалғыз қалдырамыз.</span><span class="ru">Оставляем $x^2$ одного.</span></p><div class="f">$$x^2 = -9$$</div></li><li><p><span class="kz">Квадраты $-9$ болатын сандар: $3i$ және $-3i$, себебі $(3i)^2 = 9i^2 = -9$.</span><span class="ru">Числа с квадратом $-9$: $3i$ и $-3i$, так как $(3i)^2 = 9i^2 = -9$.</span></p><div class="f">$$x = \pm 3i$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\pm 3i$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$z = 7 - 5i$ санының жорамал бөлігі:</span><span class="ru">Мнимая часть числа $z = 7 - 5i$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$7$</li><li>$-5$</li><li>$5$</li><li>$-5i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жорамал бөлігі — $i$-дің алдындағы сан, таңбасымен бірге, бірақ $i$-сіз.</span><span class="ru">Мнимая часть — число перед $i$, вместе со знаком, но без $i$.</span></p><div class="f">$$\operatorname{Im}(7 - 5i) = -5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $(2 + 3i) + (4 - 5i)$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$6 - 2i$</li><li>$6 + 8i$</li><li>$2 - 2i$</li><li>$6 + 2i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нақтыларды және $i$-лерді бөлек қосамыз.</span><span class="ru">Складываем обычные и $i$ отдельно.</span></p><div class="f">$$(2 + 4) + (3 - 5)i = 6 - 2i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Модулін тап:</span><span class="ru">Найдите модуль:</span> $|6 + 8i|$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$14$</li><li>$\sqrt{14}$</li><li>$10$</li><li>$100$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Модуль — Пифагор.</span><span class="ru">Модуль — Пифагор.</span></p><div class="f">$$\sqrt{6^2 + 8^2} = \sqrt{100} = 10$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $(1 + i)^2$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$2$</li><li>$0$</li><li>$1 + 2i$</li><li>$2i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қосындының квадраты.</span><span class="ru">Квадрат суммы.</span></p><div class="f">$$(1 + i)^2 = 1 + 2i + i^2$$</div></li><li><p><span class="kz">$i^2 = -1$.</span><span class="ru">$i^2 = -1$.</span></p><div class="f">$$1 + 2i - 1 = 2i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$-3 + 2i$ санына түйіндес сан:</span><span class="ru">Число, сопряжённое к $-3 + 2i$:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$3 - 2i$</li><li>$-3 - 2i$</li><li>$3 + 2i$</li><li>$2 - 3i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түйіндес сан — жорамал бөліктің таңбасын ауыстырамыз, нақты бөлік өзгермейді.</span><span class="ru">Сопряжённое — меняем знак мнимой части, действительная не меняется.</span></p><div class="f">$$\overline{-3 + 2i} = -3 - 2i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\dfrac{5 + i}{1 + i}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$3 - 2i$</li><li>$3 + 2i$</li><li>$2 - 3i$</li><li>$5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлімнің түйіндесіне ($1 - i$) көбейтеміз. Бөлім: $1 - i^2 = 2$.</span><span class="ru">Умножаем на сопряжённое к знаменателю ($1 - i$). Знаменатель: $1 - i^2 = 2$.</span></p><div class="f">$$\dfrac{(5 + i)(1 - i)}{2}$$</div></li><li><p><span class="kz">Алым: $5 - 5i + i - i^2 = 5 - 4i + 1 = 6 - 4i$.</span><span class="ru">Числитель: $5 - 5i + i - i^2 = 5 - 4i + 1 = 6 - 4i$.</span></p><div class="f">$$\dfrac{6 - 4i}{2} = 3 - 2i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $x^2 + 2x + 5 = 0$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$1 \pm 2i$</li><li>$-1 \pm 4i$</li><li>$-1 \pm 2i$</li><li>$-2 \pm i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дискриминант теріс.</span><span class="ru">Дискриминант отрицательный.</span></p><div class="f">$$D = 4 - 20 = -16, \quad \sqrt{-16} = 4i$$</div></li><li><p><span class="kz">Түбірлер.</span><span class="ru">Корни.</span></p><div class="f">$$x = \dfrac{-2 \pm 4i}{2} = -1 \pm 2i$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$z = 4 - 2i$ санының нақты бөлігі:</span><span class="ru">Действительная часть числа $z = 4 - 2i$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4i$</li><li>$4$</li><li>$-4$</li><li>$-2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нақты бөлігі — $i$-сіз тұрған сан.</span><span class="ru">Действительная часть — число без $i$.</span></p><div class="f">$$\operatorname{Re} z = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $(-1 + 7i) + (-2 + 7i)$</span><span class="ru">Вычислите: $(-1 + 7i) + (-2 + 7i)$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$14 - 3i$</li><li>$1$</li><li>$-3 - 14i$</li><li>$-3 + 14i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нақты бөліктерді бөлек, жорамал бөліктерді бөлек қосамыз/азайтамыз.</span><span class="ru">Складываем/вычитаем отдельно действительные и отдельно мнимые части.</span></p><div class="f">$$(-1 + \left(-2\right)) + (7 + 7)i = -3 + 14i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$4 + i$ санына түйіндес сан:</span><span class="ru">Число, сопряжённое к $4 + i$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4 - i$</li><li>$1 + 4i$</li><li>$-4 - i$</li><li>$-4 + i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түйіндес сан — жорамал бөліктің таңбасын ғана ауыстырамыз.</span><span class="ru">Сопряжённое — меняем знак только мнимой части.</span></p><div class="f">$$\overline{4 + i} = 4 - i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">$z = 4 + 3i$ санының жорамал бөлігі:</span><span class="ru">Мнимая часть числа $z = 4 + 3i$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4$</li><li>$3i$</li><li>$-3$</li><li>$3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$a + bi$ түрінде жорамал бөлігі — $b$ саны ($i$-сіз, бірақ таңбасымен).</span><span class="ru">В виде $a + bi$ мнимая часть — число $b$ (без $i$, но со знаком).</span></p><div class="f">$$\operatorname{Im} z = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $(3 - 6i) + (-4 + 2i)$</span><span class="ru">Вычислите: $(3 - 6i) + (-4 + 2i)$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$7 - 8i$</li><li>$-4 - i$</li><li>$-1 - 4i$</li><li>$-1 + 4i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Нақты бөліктерді бөлек, жорамал бөліктерді бөлек қосамыз/азайтамыз.</span><span class="ru">Складываем/вычитаем отдельно действительные и отдельно мнимые части.</span></p><div class="f">$$(3 + \left(-4\right)) + (-6 + 2)i = -1 - 4i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$4 - 2i$ санына түйіндес сан:</span><span class="ru">Число, сопряжённое к $4 - 2i$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-4 - 2i$</li><li>$4 + 2i$</li><li>$-4 + 2i$</li><li>$-2 + 4i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түйіндес сан — жорамал бөліктің таңбасын ғана ауыстырамыз.</span><span class="ru">Сопряжённое — меняем знак только мнимой части.</span></p><div class="f">$$\overline{4 - 2i} = 4 + 2i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $(3 + i)(-2 + 2i)$</span><span class="ru">Вычислите: $(3 + i)(-2 + 2i)$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-6 + 2i$</li><li>$-4 + 4i$</li><li>$-8 - 4i$</li><li>$-8 + 4i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаларды әр мүшені әр мүшеге көбейтіп ашамыз.</span><span class="ru">Раскрываем скобки: каждый член на каждый.</span></p><div class="f">$$-6 + 6i + \left(-2\right)i + 2i^2$$</div></li><li><p><span class="kz">$i^2 = -1$ деп ауыстырып, ұқсастарын жинаймыз.</span><span class="ru">Заменяем $i^2 = -1$ и приводим подобные.</span></p><div class="f">$$-8 + 4i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Модулін тап: $|-9 + 12i|$</span><span class="ru">Найдите модуль: $|-9 + 12i|$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$21$</li><li>$225$</li><li>$15$</li><li>$3\sqrt{7}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Модуль — нүктеден координаталар басына дейінгі қашықтық (Пифагор). Минус квадратта жоғалады.</span><span class="ru">Модуль — расстояние от точки до начала координат (Пифагор). Минус в квадрате исчезает.</span></p><div class="f">$$\sqrt{\left(-9\right)^2 + 12^2} = \sqrt{225} = 15$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $i^{30}$</span><span class="ru">Вычислите: $i^{30}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-i$</li><li>$1$</li><li>$-1$</li><li>$i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$i$-дің дәрежелері 4 сайын қайталанады: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$.</span><span class="ru">Степени $i$ повторяются через 4: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$.</span></p></li><li><p><span class="kz">$30$-ді 4-ке бөлеміз: $30 = 4 \cdot 7 + 2$.</span><span class="ru">Делим $30$ на 4: $30 = 4 \cdot 7 + 2$.</span></p><div class="f">$$i^{30} = i^{2} = -1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $(3 - i)^2$</span><span class="ru">Вычислите: $(3 - i)^2$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$9 + i$</li><li>$10 - 6i$</li><li>$8 + 6i$</li><li>$8 - 6i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қосындының квадраты: $(a + bi)^2 = a^2 + 2abi + b^2i^2$.</span><span class="ru">Квадрат суммы: $(a + bi)^2 = a^2 + 2abi + b^2i^2$.</span></p><div class="f">$$9 + \left(-6\right)i + 1i^2$$</div></li><li><p><span class="kz">$i^2 = -1$.</span><span class="ru">$i^2 = -1$.</span></p><div class="f">$$8 - 6i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $(-1 + i)(1 + i)$</span><span class="ru">Вычислите: $(-1 + i)(1 + i)$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$0$</li><li>$-2$</li><li>$-2 + i$</li><li>$-1 + i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаларды әр мүшені әр мүшеге көбейтіп ашамыз.</span><span class="ru">Раскрываем скобки: каждый член на каждый.</span></p><div class="f">$$-1 + \left(-1\right)i + 1i + 1i^2$$</div></li><li><p><span class="kz">$i^2 = -1$ деп ауыстырып, ұқсастарын жинаймыз.</span><span class="ru">Заменяем $i^2 = -1$ и приводим подобные.</span></p><div class="f">$$-2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Модулін тап: $|8 - 15i|$</span><span class="ru">Найдите модуль: $|8 - 15i|$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$17$</li><li>$23$</li><li>$289$</li><li>$\sqrt{161}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Модуль — нүктеден координаталар басына дейінгі қашықтық (Пифагор). Минус квадратта жоғалады.</span><span class="ru">Модуль — расстояние от точки до начала координат (Пифагор). Минус в квадрате исчезает.</span></p><div class="f">$$\sqrt{8^2 + \left(-15\right)^2} = \sqrt{289} = 17$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $i^{35}$</span><span class="ru">Вычислите: $i^{35}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$i$</li><li>$-i$</li><li>$1$</li><li>$-1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$i$-дің дәрежелері 4 сайын қайталанады: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$.</span><span class="ru">Степени $i$ повторяются через 4: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$.</span></p></li><li><p><span class="kz">$35$-ді 4-ке бөлеміз: $35 = 4 \cdot 8 + 3$.</span><span class="ru">Делим $35$ на 4: $35 = 4 \cdot 8 + 3$.</span></p><div class="f">$$i^{35} = i^{3} = -i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\dfrac{-9 + 7i}{3 + i}$</span><span class="ru">Вычислите: $\dfrac{-9 + 7i}{3 + i}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$-2 - 3i$</li><li>$-2 + 3i$</li><li>$2 + 3i$</li><li>$3 - 2i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлімнің түйіндесіне ($3 - i$) алым мен бөлімді көбейтеміз.</span><span class="ru">Умножаем числитель и знаменатель на сопряжённое к знаменателю ($3 - i$).</span></p><div class="f">$$\dfrac{(-9 + 7i)(3 - i)}{(3 + i)(3 - i)}$$</div></li><li><p><span class="kz">Бөлім нақты санға айналады.</span><span class="ru">Знаменатель становится обычным числом.</span></p><div class="f">$$9 + 1 = 10$$</div></li><li><p><span class="kz">Алымды көбейтіп ($i^2 = -1$), бөлеміз.</span><span class="ru">Перемножаем числитель ($i^2 = -1$) и делим.</span></p><div class="f">$$\dfrac{-20 + 30i}{10} = -2 + 3i$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $x^2 + 2x + 10 = 0$</span><span class="ru">Решите уравнение: $x^2 + 2x + 10 = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$1 \pm 3i$</li><li>$-1 \pm 9i$</li><li>$-1 \pm 6i$</li><li>$-1 \pm 3i$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дискриминант теріс — нақты түбір жоқ, комплекс түбірлер бар.</span><span class="ru">Дискриминант отрицательный — действительных корней нет, есть комплексные.</span></p><div class="f">$$D = 4 - 40 = -36,\quad \sqrt{-36} = 6i$$</div></li><li><p><span class="kz">Түбірлер формуласы.</span><span class="ru">Формула корней.</span></p><div class="f">$$x = \dfrac{-2 \pm 6i}{2} = -1 \pm 3i$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §16 «Жорамал сандар. Комплекс санның анықтамасы» (130-бет), §17, §18.</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §16 «Мнимые числа. Определение комплексного числа» (с. 130), §17, §18.</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

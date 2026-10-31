@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="16">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> квадрат теңдеу (<a href="00.html">00-тақырып</a>, 5-бөлім), комплекс сандар (<a href="14.html">14</a>), $e^{kx}$ туындысы (<a href="10.html">10</a>). Жақсы жаңалық: бұл тақырып — шын мәнінде «квадрат теңдеуді шеш те, дайын үлгіні таңда».</p>
+  <p class="ru"><b>Сначала вспомни:</b> квадратное уравнение (<a href="00.html">тема 00</a>, раздел 5), комплексные числа (<a href="14.html">14</a>), производную $e^{kx}$ (<a href="10.html">10</a>). Хорошая новость: эта тема — по сути «реши квадратное уравнение и выбери готовый шаблон».</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Рецепт сияқты 4 қадам</span><span class="ru">4 шага, как рецепт</span></div>
+  <p class="kz">$y'' + py' + qy = 0$ теңдеуін шешу үшін ойланудың қажеті жоқ — тек рецептті орында: 1) «аудар», 2) квадрат теңдеуді шеш, 3) дискриминанттың таңбасын қара, 4) кестеден үлгіні жаз.</p>
+  <p class="ru">Чтобы решить $y'' + py' + qy = 0$, думать не нужно — просто выполняй рецепт: 1) «переведи», 2) реши квадратное уравнение, 3) посмотри на знак дискриминанта, 4) запиши шаблон из таблицы.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Неге $e^{kx}$?</b> Оның туындылары өзіне ұқсас: $(e^{kx})' = ke^{kx}$, $(e^{kx})'' = k^2e^{kx}$. Теңдеуге қойсақ: $e^{kx}(k^2 + pk + q) = 0$. $e^{kx}$ ешқашан нөл емес, демек $k^2 + pk + q = 0$ болуы керек.</li>
+  <li><b>«Аудару» ережесі:</b> $y'' \to k^2$, $\ y' \to k$, $\ y \to 1$. $y'' - 5y' + 6y = 0 \to k^2 - 5k + 6 = 0$.</li>
+  <li><b>Шешеміз:</b> $D = 25 - 24 = 1$, $k_1 = 2$, $k_2 = 3$.</li>
+  <li><b>Үлгі ($D > 0$):</b> $y = C_1e^{2x} + C_2e^{3x}$. Дайын!</li>
+  <li><b>Басқа екі жағдай:</b> $D = 0$ (бір түбір $k$) — $y = (C_1 + C_2x)e^{kx}$; $D < 0$ (түбірлер $\alpha \pm \beta i$) — $y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Почему $e^{kx}$?</b> Её производные похожи на неё саму: $(e^{kx})' = ke^{kx}$, $(e^{kx})'' = k^2e^{kx}$. Подставим в уравнение: $e^{kx}(k^2 + pk + q) = 0$. $e^{kx}$ никогда не равно нулю, значит $k^2 + pk + q = 0$.</li>
+  <li><b>Правило «перевода»:</b> $y'' \to k^2$, $\ y' \to k$, $\ y \to 1$. $y'' - 5y' + 6y = 0 \to k^2 - 5k + 6 = 0$.</li>
+  <li><b>Решаем:</b> $D = 25 - 24 = 1$, $k_1 = 2$, $k_2 = 3$.</li>
+  <li><b>Шаблон ($D > 0$):</b> $y = C_1e^{2x} + C_2e^{3x}$. Готово!</li>
+  <li><b>Два других случая:</b> $D = 0$ (один корень $k$) — $y = (C_1 + C_2x)e^{kx}$; $D < 0$ (корни $\alpha \pm \beta i$) — $y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $y'' - 9y = 0$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$k^2 - 9 = 0 \Rightarrow k = \pm 3$: $\ y = C_1e^{3x} + C_2e^{-3x}$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Екінші ретті тұрақты коэффициентті біртекті сызықтық теңдеу:</p>
+  $$y'' + py' + qy = 0, \qquad p, q \text{ — сандар}.$$
+  <p>Оны шешу үшін <b>сипаттауыш теңдеу</b> құрамыз: $y''$ орнына $k^2$, $y'$ орнына $k$, $y$ орнына $1$ жазамыз:</p>
+  $$k^2 + pk + q = 0.$$
+  <p>Жауаптың түрі дискриминанттың таңбасына байланысты.</p>
+</div>
+<div class="ru">
+  <p>Однородное линейное уравнение второго порядка с постоянными коэффициентами:</p>
+  $$y'' + py' + qy = 0, \qquad p, q \text{ — числа}.$$
+  <p>Для решения составляем <b>характеристическое уравнение</b>: вместо $y''$ пишем $k^2$, вместо $y'$ — $k$, вместо $y$ — $1$:</p>
+  $$k^2 + pk + q = 0.$$
+  <p>Вид ответа зависит от знака дискриминанта.</p>
+</div>
+
+<div class="table-wrap"><table>
+  <tr><th><span class="kz">Сипаттауыш теңдеудің түбірлері</span><span class="ru">Корни характеристического уравнения</span></th><th><span class="kz">Жалпы шешім</span><span class="ru">Общее решение</span></th></tr>
+  <tr><td>$D > 0$: <span class="kz">әртүрлі нақты</span><span class="ru">различные действительные</span> $k_1 \ne k_2$</td><td>$y = C_1e^{k_1x} + C_2e^{k_2x}$</td></tr>
+  <tr><td>$D = 0$: <span class="kz">еселі түбір</span><span class="ru">кратный корень</span> $k_1 = k_2 = k$</td><td>$y = (C_1 + C_2x)e^{kx}$</td></tr>
+  <tr><td>$D < 0$: <span class="kz">комплекс</span><span class="ru">комплексные</span> $k = \alpha \pm \beta i$</td><td>$y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</td></tr>
+</table></div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал ($D > 0$).</span><span class="ru">Пример 1 ($D > 0$).</span> $y'' - 7y' + 12y = 0$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">1-қадам — «аудару»: $y'' \to k^2$, $y' \to k$, $y \to 1$.</span><span class="ru">Шаг 1 — «перевод»: $y'' \to k^2$, $y' \to k$, $y \to 1$.</span></p><div class="f">$$k^2 - 7k + 12 = 0$$</div></li><li><p><span class="kz">2-қадам — квадрат теңдеуді шешеміз.</span><span class="ru">Шаг 2 — решаем квадратное уравнение.</span></p><div class="f">$$D = 49 - 48 = 1, \quad k = \dfrac{7 \pm 1}{2}: \quad k_1 = 3,\ k_2 = 4$$</div></li><li><p><span class="kz">3-қадам — $D > 0$, екі әртүрлі түбір. Үлгі: әр түбірге $e^{kx}$.</span><span class="ru">Шаг 3 — $D > 0$, два разных корня. Шаблон: на каждый корень по $e^{kx}$.</span></p><div class="f">$$y = C_1e^{3x} + C_2e^{4x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = C_1e^{3x} + C_2e^{4x}$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал ($D = 0$).</span><span class="ru">Пример 2 ($D = 0$).</span> $y'' - 6y' + 9y = 0$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аударамыз.</span><span class="ru">Переводим.</span></p><div class="f">$$k^2 - 6k + 9 = 0$$</div></li><li><p><span class="kz">Бұл толық квадрат: $(k - 3)^2 = 0$. $D = 36 - 36 = 0$ — бір ғана түбір.</span><span class="ru">Это полный квадрат: $(k - 3)^2 = 0$. $D = 36 - 36 = 0$ — один корень.</span></p><div class="f">$$k = 3$$</div></li><li><p><span class="kz">$D = 0$ үлгісі: $C_2$-ге $x$ қосылады.</span><span class="ru">Шаблон для $D = 0$: к $C_2$ добавляется $x$.</span></p><div class="f">$$y = (C_1 + C_2x)e^{3x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = (C_1 + C_2x)e^{3x}$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал ($D < 0$).</span><span class="ru">Пример 3 ($D < 0$).</span> $y'' - 2y' + 5y = 0$</div>
+  <p class="kz">Теңдеуді шеш.</p>
+  <p class="ru">Решите уравнение.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аударып, дискриминантты табамыз.</span><span class="ru">Переводим и находим дискриминант.</span></p><div class="f">$$k^2 - 2k + 5 = 0, \quad D = 4 - 20 = -16$$</div></li><li><p><span class="kz">$D < 0$ — комплекс түбірлер: $\sqrt{-16} = 4i$.</span><span class="ru">$D < 0$ — комплексные корни: $\sqrt{-16} = 4i$.</span></p><div class="f">$$k = \dfrac{2 \pm 4i}{2} = 1 \pm 2i$$</div></li><li><p><span class="kz">Түбірдің нақты бөлігі — $\alpha = 1$ ($e$-нің дәрежесіне барады), жорамал бөлігі — $\beta = 2$ (косинус пен синустың ішіне барады).</span><span class="ru">Действительная часть корня — $\alpha = 1$ (идёт в степень $e$), мнимая — $\beta = 2$ (идёт внутрь косинуса и синуса).</span></p><div class="f">$$y = e^{x}(C_1\cos 2x + C_2\sin 2x)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = e^{x}(C_1\cos 2x + C_2\sin 2x)$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (дербес жағдайлар).</span><span class="ru">Пример 4 (частные случаи).</span> $y'' + 4y = 0$ <span class="kz">және</span><span class="ru">и</span> $y'' - 3y' = 0$</div>
+  <p class="kz">Теңдеулерді шеш.</p>
+  <p class="ru">Решите уравнения.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$y'' + 4y = 0$: $y'$ жоқ, демек $k$-сыз. $k^2 = -4$, $k = \pm 2i$, мұнда $\alpha = 0$, $\beta = 2$. $e^{0x} = 1$.</span><span class="ru">$y'' + 4y = 0$: нет $y'$, значит без $k$. $k^2 = -4$, $k = \pm 2i$, здесь $\alpha = 0$, $\beta = 2$. $e^{0x} = 1$.</span></p><div class="f">$$y = C_1\cos 2x + C_2\sin 2x$$</div></li><li><p><span class="kz">$y'' - 3y' = 0$: $y$ жоқ, бос мүше 0. $k$-ны жақша сыртына шығарамыз.</span><span class="ru">$y'' - 3y' = 0$: нет $y$, свободный член 0. Выносим $k$ за скобку.</span></p><div class="f">$$k^2 - 3k = k(k - 3) = 0 \;\Rightarrow\; k = 0,\ k = 3$$</div></li><li><p><span class="kz">$k = 0$ болса $e^{0 \cdot x} = 1$, сондықтан $C_1$ жалғыз қалады.</span><span class="ru">При $k = 0$: $e^{0 \cdot x} = 1$, поэтому $C_1$ остаётся один.</span></p><div class="f">$$y = C_1 + C_2e^{3x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $C_1\cos 2x + C_2\sin 2x;\ C_1 + C_2e^{3x}$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Сипаттауыш теңдеуді құрғанда таңбаны жоғалту: $y'' + 5y' - 6y = 0 \to k^2 + 5k - 6 = 0$.</li>
+    <li>Еселі түбірде $C_2x$ көбейткішін ұмыту.</li>
+    <li>$D < 0$ жағдайында $\beta$ орнына $\beta^2$ немесе $D$ жазу: $y'' + 9y = 0$ үшін $\cos 3x$, ал $\cos 9x$ емес.</li>
+  </ul>
+  <ul class="ru">
+    <li>Теряют знак при составлении характеристического уравнения: $y'' + 5y' - 6y = 0 \to k^2 + 5k - 6 = 0$.</li>
+    <li>Забывают множитель $C_2x$ при кратном корне.</li>
+    <li>При $D < 0$ пишут $\beta^2$ или $D$ вместо $\beta$: для $y'' + 9y = 0$ будет $\cos 3x$, а не $\cos 9x$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div><span class="kz">Сипаттауыш теңдеуін жаз:</span><span class="ru">Запишите характеристическое уравнение:</span> $y'' - 4y' + 3y = 0$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аудару ережесі: $y'' \to k^2$, $y' \to k$, $y \to 1$. Таңбалар мен сандар сақталады.</span><span class="ru">Правило перевода: $y'' \to k^2$, $y' \to k$, $y \to 1$. Знаки и числа сохраняются.</span></p><div class="f">$$k^2 - 4k + 3 = 0$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $k^2 - 4k + 3 = 0$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$y'' - 4y' + 3y = 0$ <span class="kz">теңдеуін шеш</span><span class="ru">— решите</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу.</span><span class="ru">Характеристическое уравнение.</span></p><div class="f">$$k^2 - 4k + 3 = 0$$</div></li><li><p><span class="kz">Виет: қосындысы 4, көбейтіндісі 3 — бұл 1 және 3.</span><span class="ru">Виет: сумма 4, произведение 3 — это 1 и 3.</span></p><div class="f">$$k_1 = 1,\ k_2 = 3$$</div></li><li><p><span class="kz">Екі әртүрлі түбір — $D > 0$ үлгісі.</span><span class="ru">Два разных корня — шаблон $D > 0$.</span></p><div class="f">$$y = C_1e^{x} + C_2e^{3x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = C_1e^{x} + C_2e^{3x}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$y'' + 2y' + y = 0$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аударамыз. Бұл толық квадрат.</span><span class="ru">Переводим. Это полный квадрат.</span></p><div class="f">$$k^2 + 2k + 1 = (k + 1)^2 = 0 \;\Rightarrow\; k = -1$$</div></li><li><p><span class="kz">Бір түбір — $D = 0$ үлгісі.</span><span class="ru">Один корень — шаблон $D = 0$.</span></p><div class="f">$$y = (C_1 + C_2x)e^{-x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = (C_1 + C_2x)e^{-x}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$y'' + 16y = 0$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аударамыз: $y'$ жоқ.</span><span class="ru">Переводим: $y'$ нет.</span></p><div class="f">$$k^2 + 16 = 0 \;\Rightarrow\; k^2 = -16 \;\Rightarrow\; k = \pm 4i$$</div></li><li><p><span class="kz">$\alpha = 0$, $\beta = 4$. $e^{0x} = 1$.</span><span class="ru">$\alpha = 0$, $\beta = 4$. $e^{0x} = 1$.</span></p><div class="f">$$y = C_1\cos 4x + C_2\sin 4x$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = C_1\cos 4x + C_2\sin 4x$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$y'' - 2y' = 0$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аударамыз: $y$ жоқ. $k$-ны жақша сыртына шығарамыз.</span><span class="ru">Переводим: $y$ нет. Выносим $k$.</span></p><div class="f">$$k^2 - 2k = k(k - 2) = 0 \;\Rightarrow\; k = 0,\ k = 2$$</div></li><li><p><span class="kz">$e^{0x} = 1$.</span><span class="ru">$e^{0x} = 1$.</span></p><div class="f">$$y = C_1 + C_2e^{2x}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = C_1 + C_2e^{2x}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$y'' - 4y' + 13y = 0$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Аударып, дискриминантты табамыз.</span><span class="ru">Переводим и находим дискриминант.</span></p><div class="f">$$k^2 - 4k + 13 = 0, \quad D = 16 - 52 = -36$$</div></li><li><p><span class="kz">$\sqrt{-36} = 6i$.</span><span class="ru">$\sqrt{-36} = 6i$.</span></p><div class="f">$$k = \dfrac{4 \pm 6i}{2} = 2 \pm 3i$$</div></li><li><p><span class="kz">$\alpha = 2$, $\beta = 3$.</span><span class="ru">$\alpha = 2$, $\beta = 3$.</span></p><div class="f">$$y = e^{2x}(C_1\cos 3x + C_2\sin 3x)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y = e^{2x}(C_1\cos 3x + C_2\sin 3x)$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Шешімі $y = (C_1 + C_2x)e^{3x}$ болатын теңдеу</span><span class="ru">Уравнение с решением $y = (C_1 + C_2x)e^{3x}$</span><span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Кері жол: $(C_1 + C_2x)e^{3x}$ — бұл $D = 0$ үлгісі, еселі түбір $k = 3$.</span><span class="ru">Обратный путь: $(C_1 + C_2x)e^{3x}$ — это шаблон $D = 0$, кратный корень $k = 3$.</span></p></li><li><p><span class="kz">Еселі түбірі 3 болатын квадрат теңдеу — $(k - 3)^2 = 0$. Жақшаны ашамыз.</span><span class="ru">Квадратное уравнение с кратным корнем 3 — $(k - 3)^2 = 0$. Раскрываем скобку.</span></p><div class="f">$$k^2 - 6k + 9 = 0$$</div></li><li><p><span class="kz">Кері аударамыз: $k^2 \to y''$, $k \to y'$, $1 \to y$.</span><span class="ru">Переводим обратно: $k^2 \to y''$, $k \to y'$, $1 \to y$.</span></p><div class="f">$$y'' - 6y' + 9y = 0$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $y'' - 6y' + 9y = 0$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y'' + 5y' - 6y = 0$ теңдеуінің сипаттауыш теңдеуі:</span><span class="ru">Характеристическое уравнение для $y'' + 5y' - 6y = 0$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$k^2 + 5k - 6 = 0$</li><li>$k^2 - 5k + 6 = 0$</li><li>$5k - 6 = 0$</li><li>$k^2 + 5k + 6 = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Аудару: $y'' \to k^2$, $y' \to k$, $y \to 1$.</span><span class="ru">Перевод: $y'' \to k^2$, $y' \to k$, $y \to 1$.</span></p><div class="f">$$k^2 + 5k - 6 = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $y'' - 5y' + 6y = 0$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1e^{-2x} + C_2e^{-3x}$</li><li>$C_1e^{2x} + C_2e^{3x}$</li><li>$(C_1 + C_2x)e^{2x}$</li><li>$C_1\cos 2x + C_2\sin 3x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Аударамыз, Виетпен шешеміз: қосындысы 5, көбейтіндісі 6.</span><span class="ru">Переводим, решаем по Виету: сумма 5, произведение 6.</span></p><div class="f">$$k^2 - 5k + 6 = 0 \;\Rightarrow\; k = 2;\ 3$$</div></li><li><p><span class="kz">Үлгі $D > 0$.</span><span class="ru">Шаблон $D > 0$.</span></p><div class="f">$$y = C_1e^{2x} + C_2e^{3x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $y'' + 9y = 0$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1e^{3x} + C_2e^{-3x}$</li><li>$C_1\cos 9x + C_2\sin 9x$</li><li>$C_1\cos 3x + C_2\sin 3x$</li><li>$(C_1 + C_2x)e^{3x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$k^2 = -9$, $k = \pm 3i$.</span><span class="ru">$k^2 = -9$, $k = \pm 3i$.</span></p><div class="f">$$\alpha = 0,\ \beta = 3$$</div></li><li><p><span class="kz">$\beta = 3$ (9 емес!) косинус пен синустың ішіне барады.</span><span class="ru">$\beta = 3$ (не 9!) идёт внутрь косинуса и синуса.</span></p><div class="f">$$y = C_1\cos 3x + C_2\sin 3x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $y'' + 4y' + 4y = 0$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1e^{2x} + C_2e^{-2x}$</li><li>$(C_1 + C_2x)e^{2x}$</li><li>$C_1\cos 2x + C_2\sin 2x$</li><li>$(C_1 + C_2x)e^{-2x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Толық квадрат.</span><span class="ru">Полный квадрат.</span></p><div class="f">$$k^2 + 4k + 4 = (k + 2)^2 = 0 \;\Rightarrow\; k = -2$$</div></li><li><p><span class="kz">$D = 0$ үлгісі.</span><span class="ru">Шаблон $D = 0$.</span></p><div class="f">$$y = (C_1 + C_2x)e^{-2x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $y'' - y' = 0$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$C_1 + C_2e^{x}$</li><li>$C_1e^{x} + C_2e^{-x}$</li><li>$(C_1 + C_2x)e^{x}$</li><li>$C_1x + C_2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$k$-ны жақша сыртына шығарамыз.</span><span class="ru">Выносим $k$.</span></p><div class="f">$$k^2 - k = k(k - 1) = 0 \;\Rightarrow\; k = 0;\ 1$$</div></li><li><p><span class="kz">$e^{0x} = 1$.</span><span class="ru">$e^{0x} = 1$.</span></p><div class="f">$$y = C_1 + C_2e^{x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $y'' + 2y' + 5y = 0$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$e^{x}(C_1\cos 2x + C_2\sin 2x)$</li><li>$e^{-x}(C_1\cos 2x + C_2\sin 2x)$</li><li>$e^{-2x}(C_1\cos x + C_2\sin x)$</li><li>$C_1e^{-x} + C_2e^{2x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Дискриминант теріс.</span><span class="ru">Дискриминант отрицательный.</span></p><div class="f">$$D = 4 - 20 = -16, \quad k = \dfrac{-2 \pm 4i}{2} = -1 \pm 2i$$</div></li><li><p><span class="kz">$\alpha = -1$, $\beta = 2$.</span><span class="ru">$\alpha = -1$, $\beta = 2$.</span></p><div class="f">$$y = e^{-x}(C_1\cos 2x + C_2\sin 2x)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Жалпы шешімі $y = C_1e^{x} + C_2e^{-3x}$ болатын теңдеу:</span><span class="ru">Уравнение, общее решение которого $y = C_1e^{x} + C_2e^{-3x}$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y'' - 2y' - 3y = 0$</li><li>$y'' + 2y' + 3y = 0$</li><li>$y'' + 2y' - 3y = 0$</li><li>$y'' - 3y = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шешімнен түбірлерді оқимыз: $e^{x}$ және $e^{-3x}$, демек $k = 1$ және $k = -3$.</span><span class="ru">Читаем корни из решения: $e^{x}$ и $e^{-3x}$, значит $k = 1$ и $k = -3$.</span></p></li><li><p><span class="kz">Түбірлері белгілі квадрат теңдеу: $(k - 1)(k + 3) = 0$.</span><span class="ru">Квадратное уравнение с известными корнями: $(k - 1)(k + 3) = 0$.</span></p><div class="f">$$k^2 + 3k - k - 3 = k^2 + 2k - 3$$</div></li><li><p><span class="kz">Кері аударамыз.</span><span class="ru">Переводим обратно.</span></p><div class="f">$$y'' + 2y' - 3y = 0$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y'' + 6y' - 4y = 0$ теңдеуінің сипаттауыш теңдеуі:</span><span class="ru">Характеристическое уравнение для $y'' + 6y' - 4y = 0$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$k^2 + 6k - 4 = 0$</li><li>$6k - 4 = 0$</li><li>$k^2 + 6k + 4 = 0$</li><li>$k^2 - 6k - 4 = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: $y'' \to k^2$, $y' \to k$, $y \to 1$; сандар мен таңбалар сақталады.</span><span class="ru">Правило: $y'' \to k^2$, $y' \to k$, $y \to 1$; числа и знаки сохраняются.</span></p><div class="f">$$k^2 + 6k - 4 = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$y'' - 3y' + 3y = 0$ теңдеуінің сипаттауыш теңдеуі:</span><span class="ru">Характеристическое уравнение для $y'' - 3y' + 3y = 0$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-3k + 3 = 0$</li><li>$k^2 - 3k - 3 = 0$</li><li>$k^2 - 3k + 3 = 0$</li><li>$k^2 + 3k + 3 = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: $y'' \to k^2$, $y' \to k$, $y \to 1$; сандар мен таңбалар сақталады.</span><span class="ru">Правило: $y'' \to k^2$, $y' \to k$, $y \to 1$; числа и знаки сохраняются.</span></p><div class="f">$$k^2 - 3k + 3 = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$y'' - 2y' - 4y = 0$ теңдеуінің сипаттауыш теңдеуі:</span><span class="ru">Характеристическое уравнение для $y'' - 2y' - 4y = 0$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$k^2 - 2k - 4 = 0$</li><li>$k^2 + 2k - 4 = 0$</li><li>$k^2 - 2k + 4 = 0$</li><li>$-2k - 4 = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Ереже: $y'' \to k^2$, $y' \to k$, $y \to 1$; сандар мен таңбалар сақталады.</span><span class="ru">Правило: $y'' \to k^2$, $y' \to k$, $y \to 1$; числа и знаки сохраняются.</span></p><div class="f">$$k^2 - 2k - 4 = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' + y' - 6y = 0$</span><span class="ru">Решите уравнение: $y'' + y' - 6y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1\cos 3x + C_2\sin 2x$</li><li>$C_1e^{-3x} + C_2e^{2x}$</li><li>$(C_1 + C_2x)e^{-3x}$</li><li>$C_1e^{3x} + C_2e^{-2x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу.</span><span class="ru">Характеристическое уравнение.</span></p><div class="f">$$k^2 + k - 6 = 0$$</div></li><li><p><span class="kz">Түбірлерін табамыз (Виет: қосындысы мен көбейтіндісі).</span><span class="ru">Находим корни (Виет: сумма и произведение).</span></p><div class="f">$$k_1 = -3,\quad k_2 = 2$$</div></li><li><p><span class="kz">Екі әртүрлі нақты түбір — әрқайсысына $e^{kx}$.</span><span class="ru">Два разных действительных корня — каждому по $e^{kx}$.</span></p><div class="f">$$y = C_1e^{-3x} + C_2e^{2x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' + 2y' + y = 0$</span><span class="ru">Решите уравнение: $y'' + 2y' + y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1e^{-x} + C_2e^{x}$</li><li>$(C_1 + C_2x)e^{x}$</li><li>$C_1\cos x + C_2\sin x$</li><li>$(C_1 + C_2x)e^{-x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу — толық квадрат.</span><span class="ru">Характеристическое уравнение — полный квадрат.</span></p><div class="f">$$k^2 + 2k + 1 = (k + 1)^2 = 0$$</div></li><li><p><span class="kz">Бір ғана (еселі) түбір $k = -1$ — $C_2$-ге $x$ қосылады.</span><span class="ru">Один (кратный) корень $k = -1$ — к $C_2$ добавляется $x$.</span></p><div class="f">$$y = (C_1 + C_2x)e^{-x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' + 4y = 0$</span><span class="ru">Решите уравнение: $y'' + 4y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1\cos 2x + C_2\sin 2x$</li><li>$C_1e^{2x} + C_2e^{-2x}$</li><li>$(C_1 + C_2x)e^{2x}$</li><li>$C_1\cos 4x + C_2\sin 4x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$y'$ жоқ: $k^2 + 4 = 0$.</span><span class="ru">Нет $y'$: $k^2 + 4 = 0$.</span></p><div class="f">$$k = \pm 2i$$</div></li><li><p><span class="kz">Үлгі бойынша жазамыз ($\alpha = 0$ болса, $e^{0x} = 1$).</span><span class="ru">Записываем по шаблону (при $\alpha = 0$: $e^{0x} = 1$).</span></p><div class="f">$$y = C_1\cos 2x + C_2\sin 2x$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' - 2y' = 0$</span><span class="ru">Решите уравнение: $y'' - 2y' = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(C_1 + C_2x)e^{2x}$</li><li>$C_1x + C_2$</li><li>$C_1 + C_2e^{-2x}$</li><li>$C_1 + C_2e^{2x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$y$ жоқ — бос мүше 0. $k$-ны жақша сыртына шығарамыз.</span><span class="ru">Нет $y$ — свободный член 0. Выносим $k$ за скобку.</span></p><div class="f">$$k(k - 2) = 0 \;\Rightarrow\; k = 0;\ 2$$</div></li><li><p><span class="kz">$k = 0$ болса $e^{0x} = 1$, сондықтан $C_1$ жалғыз тұрады.</span><span class="ru">При $k = 0$: $e^{0x} = 1$, поэтому $C_1$ стоит один.</span></p><div class="f">$$y = C_1 + C_2e^{2x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' - 7y' + 10y = 0$</span><span class="ru">Решите уравнение: $y'' - 7y' + 10y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1\cos 2x + C_2\sin 5x$</li><li>$(C_1 + C_2x)e^{2x}$</li><li>$C_1e^{-2x} + C_2e^{-5x}$</li><li>$C_1e^{2x} + C_2e^{5x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу.</span><span class="ru">Характеристическое уравнение.</span></p><div class="f">$$k^2 - 7k + 10 = 0$$</div></li><li><p><span class="kz">Түбірлерін табамыз (Виет: қосындысы мен көбейтіндісі).</span><span class="ru">Находим корни (Виет: сумма и произведение).</span></p><div class="f">$$k_1 = 2,\quad k_2 = 5$$</div></li><li><p><span class="kz">Екі әртүрлі нақты түбір — әрқайсысына $e^{kx}$.</span><span class="ru">Два разных действительных корня — каждому по $e^{kx}$.</span></p><div class="f">$$y = C_1e^{2x} + C_2e^{5x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' - 8y' + 16y = 0$</span><span class="ru">Решите уравнение: $y'' - 8y' + 16y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1\cos 4x + C_2\sin 4x$</li><li>$C_1e^{4x} + C_2e^{-4x}$</li><li>$(C_1 + C_2x)e^{-4x}$</li><li>$(C_1 + C_2x)e^{4x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу — толық квадрат.</span><span class="ru">Характеристическое уравнение — полный квадрат.</span></p><div class="f">$$k^2 - 8k + 16 = (k - 4)^2 = 0$$</div></li><li><p><span class="kz">Бір ғана (еселі) түбір $k = 4$ — $C_2$-ге $x$ қосылады.</span><span class="ru">Один (кратный) корень $k = 4$ — к $C_2$ добавляется $x$.</span></p><div class="f">$$y = (C_1 + C_2x)e^{4x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' - 16y = 0$</span><span class="ru">Решите уравнение: $y'' - 16y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1e^{4x} + C_2e^{-4x}$</li><li>$(C_1 + C_2x)e^{4x}$</li><li>$C_1\cos 4x + C_2\sin 4x$</li><li>$C_1\cos 16x + C_2\sin 16x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$y'$ жоқ: $k^2 - 16 = 0$.</span><span class="ru">Нет $y'$: $k^2 - 16 = 0$.</span></p><div class="f">$$k = \pm 4$$</div></li><li><p><span class="kz">Екі әртүрлі нақты түбір.</span><span class="ru">Два разных действительных корня.</span></p><div class="f">$$y = C_1e^{4x} + C_2e^{-4x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' + 2y' - 3y = 0$</span><span class="ru">Решите уравнение: $y'' + 2y' - 3y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$(C_1 + C_2x)e^{-3x}$</li><li>$C_1e^{-3x} + C_2e^{x}$</li><li>$C_1e^{3x} + C_2e^{-x}$</li><li>$C_1\cos 3x + C_2\sin x$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу.</span><span class="ru">Характеристическое уравнение.</span></p><div class="f">$$k^2 + 2k - 3 = 0$$</div></li><li><p><span class="kz">Түбірлерін табамыз (Виет: қосындысы мен көбейтіндісі).</span><span class="ru">Находим корни (Виет: сумма и произведение).</span></p><div class="f">$$k_1 = -3,\quad k_2 = 1$$</div></li><li><p><span class="kz">Екі әртүрлі нақты түбір — әрқайсысына $e^{kx}$.</span><span class="ru">Два разных действительных корня — каждому по $e^{kx}$.</span></p><div class="f">$$y = C_1e^{-3x} + C_2e^{x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' - 6y' + 9y = 0$</span><span class="ru">Решите уравнение: $y'' - 6y' + 9y = 0$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$C_1\cos 3x + C_2\sin 3x$</li><li>$(C_1 + C_2x)e^{3x}$</li><li>$(C_1 + C_2x)e^{-3x}$</li><li>$C_1e^{3x} + C_2e^{-3x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу — толық квадрат.</span><span class="ru">Характеристическое уравнение — полный квадрат.</span></p><div class="f">$$k^2 - 6k + 9 = (k - 3)^2 = 0$$</div></li><li><p><span class="kz">Бір ғана (еселі) түбір $k = 3$ — $C_2$-ге $x$ қосылады.</span><span class="ru">Один (кратный) корень $k = 3$ — к $C_2$ добавляется $x$.</span></p><div class="f">$$y = (C_1 + C_2x)e^{3x}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' - 2y' + 2y = 0$</span><span class="ru">Решите уравнение: $y'' - 2y' + 2y = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$e^{x}(C_1\cos x + C_2\sin x)$</li><li>$C_1e^{x} + C_2e^{x}$</li><li>$e^{x}(C_1\cos 2x + C_2\sin 2x)$</li><li>$e^{-x}(C_1\cos x + C_2\sin x)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу және дискриминант.</span><span class="ru">Характеристическое уравнение и дискриминант.</span></p><div class="f">$$k^2 - 2k + 2 = 0,\quad D = -4$$</div></li><li><p><span class="kz">$D < 0$ — комплекс түбірлер.</span><span class="ru">$D < 0$ — комплексные корни.</span></p><div class="f">$$k = \dfrac{2 \pm 2i}{2} = 1 \pm i$$</div></li><li><p><span class="kz">$\alpha = 1$ ($e$-нің дәрежесіне), $\beta = 1$ (cos пен sin ішіне).</span><span class="ru">$\alpha = 1$ (в степень $e$), $\beta = 1$ (внутрь cos и sin).</span></p><div class="f">$$y = e^{x}(C_1\cos x + C_2\sin x)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Жалпы шешімі $y = C_1e^{3x} + C_2e^{4x}$ болатын теңдеу:</span><span class="ru">Уравнение с общим решением $y = C_1e^{3x} + C_2e^{4x}$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y'' + 12y' - 7y = 0$</li><li>$y'' - 7y' + 12y = 0$</li><li>$y'' - 7y' - 12y = 0$</li><li>$y'' + 7y' + 12y = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шешімнен түбірлерді оқимыз: $e$-нің дәрежесіндегі сандар.</span><span class="ru">Читаем корни из решения: числа в степени $e$.</span></p><div class="f">$$k_1 = 3,\quad k_2 = 4$$</div></li><li><p><span class="kz">Түбірлері белгілі квадрат теңдеу: $(k - k_1)(k - k_2) = 0$.</span><span class="ru">Квадратное уравнение с известными корнями: $(k - k_1)(k - k_2) = 0$.</span></p><div class="f">$$k^2 - 7k + 12 = 0$$</div></li><li><p><span class="kz">Кері аударамыз: $k^2 \to y''$, $k \to y'$, $1 \to y$.</span><span class="ru">Переводим обратно: $k^2 \to y''$, $k \to y'$, $1 \to y$.</span></p><div class="f">$$y'' - 7y' + 12y = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $y'' + 2y' + 10y = 0$</span><span class="ru">Решите уравнение: $y'' + 2y' + 10y = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$e^{3x}(C_1\cos x + C_2\sin x)$</li><li>$e^{-x}(C_1\cos 3x + C_2\sin 3x)$</li><li>$e^{x}(C_1\cos 3x + C_2\sin 3x)$</li><li>$C_1e^{-x} + C_2e^{3x}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сипаттауыш теңдеу және дискриминант.</span><span class="ru">Характеристическое уравнение и дискриминант.</span></p><div class="f">$$k^2 + 2k + 10 = 0,\quad D = -36$$</div></li><li><p><span class="kz">$D < 0$ — комплекс түбірлер.</span><span class="ru">$D < 0$ — комплексные корни.</span></p><div class="f">$$k = \dfrac{-2 \pm 6i}{2} = -1 \pm 3i$$</div></li><li><p><span class="kz">$\alpha = -1$ ($e$-нің дәрежесіне), $\beta = 3$ (cos пен sin ішіне).</span><span class="ru">$\alpha = -1$ (в степень $e$), $\beta = 3$ (внутрь cos и sin).</span></p><div class="f">$$y = e^{-x}(C_1\cos 3x + C_2\sin 3x)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Жалпы шешімі $y = C_1e^{-x} + C_2e^{4x}$ болатын теңдеу:</span><span class="ru">Уравнение с общим решением $y = C_1e^{-x} + C_2e^{4x}$:</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$y'' - 3y' + 4y = 0$</li><li>$y'' + 3y' - 4y = 0$</li><li>$y'' - 3y' - 4y = 0$</li><li>$y'' - 4y' - 3y = 0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шешімнен түбірлерді оқимыз: $e$-нің дәрежесіндегі сандар.</span><span class="ru">Читаем корни из решения: числа в степени $e$.</span></p><div class="f">$$k_1 = -1,\quad k_2 = 4$$</div></li><li><p><span class="kz">Түбірлері белгілі квадрат теңдеу: $(k - k_1)(k - k_2) = 0$.</span><span class="ru">Квадратное уравнение с известными корнями: $(k - k_1)(k - k_2) = 0$.</span></p><div class="f">$$k^2 - 3k - 4 = 0$$</div></li><li><p><span class="kz">Кері аударамыз: $k^2 \to y''$, $k \to y'$, $1 \to y$.</span><span class="ru">Переводим обратно: $k^2 \to y''$, $k \to y'$, $1 \to y$.</span></p><div class="f">$$y'' - 3y' - 4y = 0$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §28 «Екінші ретті тұрақты коэффициентті біртекті сызықтық дифференциалдық теңдеулер» (213-бет).</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §28 «Однородные линейные дифференциальные уравнения второго порядка с постоянными коэффициентами» (с. 213).</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

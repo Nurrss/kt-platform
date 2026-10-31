@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="02">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> градус пен радиан, бірлік шеңбер және синус пен косинустың кестесі (<a href="00.html">00-тақырып</a>, 8-бөлім). Бұл тақырыпта кесте ең керекті құрал.</p>
+  <p class="ru"><b>Сначала вспомни:</b> градусы и радианы, единичную окружность и таблицу синусов и косинусов (<a href="00.html">тема 00</a>, раздел 8). В этой теме таблица — главный инструмент.</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: «кері» машина</span><span class="ru">Пример из жизни: «обратная» машина</span></div>
+  <p class="kz">Синус — машина: оған <b>бұрыш</b> бересің, ол <b>сан</b> қайтарады: $\sin 30^\circ = \dfrac12$. Арксинус — керісінше жұмыс істейтін машина: оған <b>сан</b> бересің, ол <b>бұрыш</b> қайтарады: $\arcsin\dfrac12 = 30^\circ = \dfrac{\pi}{6}$. Сұрақ былай естіледі: «синусы $\dfrac12$-ге тең бұрыш қандай?»</p>
+  <p class="ru">Синус — машина: даёшь ей <b>угол</b>, она возвращает <b>число</b>: $\sin 30^\circ = \dfrac12$. Арксинус — машина, работающая наоборот: даёшь <b>число</b>, она возвращает <b>угол</b>: $\arcsin\dfrac12 = 30^\circ = \dfrac{\pi}{6}$. Вопрос звучит так: «какой угол имеет синус $\dfrac12$?»</p>
+</div>
+<p class="kz"><b>Бір қиындық:</b> синусы $\dfrac12$ болатын бұрыш көп: $30^\circ$, $150^\circ$, $390^\circ$... Машина бір ғана жауап беруі керек. Сондықтан математиктер келісті: әр «кері» машина жауапты тек өзінің <b>«терезесінен»</b> алады:</p>
+<p class="ru"><b>Одна сложность:</b> углов с синусом $\dfrac12$ много: $30^\circ$, $150^\circ$, $390^\circ$... А машина должна давать один ответ. Поэтому математики договорились: каждая «обратная» машина берёт ответ только из своего <b>«окна»</b>:</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th><span class="kz">Терезе</span><span class="ru">Окно</span></th><th><span class="kz">Градуспен</span><span class="ru">В градусах</span></th><th><span class="kz">Шеңберде</span><span class="ru">На окружности</span></th></tr>
+  <tr><td>$\arcsin$</td><td>$\left[-\frac{\pi}{2}; \frac{\pi}{2}\right]$</td><td>$-90^\circ \dots 90^\circ$</td><td><span class="kz">оң жақ жарты</span><span class="ru">правая половина</span></td></tr>
+  <tr><td>$\arccos$</td><td>$[0; \pi]$</td><td>$0^\circ \dots 180^\circ$</td><td><span class="kz">жоғарғы жарты</span><span class="ru">верхняя половина</span></td></tr>
+  <tr><td>$\operatorname{arctg}$</td><td>$\left(-\frac{\pi}{2}; \frac{\pi}{2}\right)$</td><td>$-90^\circ \dots 90^\circ$</td><td><span class="kz">оң жақ жарты (шетсіз)</span><span class="ru">правая половина (без краёв)</span></td></tr>
+</table></div>
+<p class="kz">Қадамдап есептейік:</p>
+<p class="ru">Посчитаем по шагам:</p>
+<ol class="steps kz">
+  <li>$\arcsin\dfrac{\sqrt3}{2}$: кестеден синусы $\dfrac{\sqrt3}{2}$ болатын бұрышты іздейміз — $\dfrac{\pi}{3}$. Ол терезеде ме? $60^\circ$ — иә. Жауабы $\dfrac{\pi}{3}$.</li>
+  <li>$\arcsin\left(-\dfrac12\right)$: оң жақ жартыда синусы теріс бұрыштар — төменде. $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$ (минус жай ғана сыртқа шығады).</li>
+  <li>$\arccos\left(-\dfrac12\right)$: косинустың терезесі — жоғарғы жарты, онда теріс бұрыш жоқ. Сондықтан формула: $\pi - \arccos\dfrac12 = \pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$ ($120^\circ$).</li>
+  <li><b>Теңдеу</b> $\arcsin x = \dfrac{\pi}{6}$: «синусы $x$ болатын бұрыш $\dfrac{\pi}{6}$-ге тең» дегені, демек $x = \sin\dfrac{\pi}{6} = \dfrac12$. Бірақ алдымен бұрыштың терезеде екенін тексер! $\arcsin x = \pi$ — шешімі жоқ, себебі $\pi$ терезеде емес.</li>
+</ol>
+<ol class="steps ru">
+  <li>$\arcsin\dfrac{\sqrt3}{2}$: ищем в таблице угол с синусом $\dfrac{\sqrt3}{2}$ — это $\dfrac{\pi}{3}$. Он в окне? $60^\circ$ — да. Ответ $\dfrac{\pi}{3}$.</li>
+  <li>$\arcsin\left(-\dfrac12\right)$: в правой половине углы с отрицательным синусом — внизу. $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$ (минус просто выносится).</li>
+  <li>$\arccos\left(-\dfrac12\right)$: окно косинуса — верхняя половина, отрицательных углов там нет. Поэтому формула: $\pi - \arccos\dfrac12 = \pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$ ($120^\circ$).</li>
+  <li><b>Уравнение</b> $\arcsin x = \dfrac{\pi}{6}$: «угол, синус которого $x$, равен $\dfrac{\pi}{6}$», значит $x = \sin\dfrac{\pi}{6} = \dfrac12$. Но сначала проверь, что угол в окне! $\arcsin x = \pi$ — решений нет, потому что $\pi$ не в окне.</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\arccos 0 = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div><span class="kz">Косинусы 0 болатын бұрыш $[0; \pi]$ терезесінде —</span><span class="ru">Угол с косинусом 0 в окне $[0; \pi]$ —</span> $\dfrac{\pi}{2}$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>$\arcsin a$ — синусы $a$-ға тең, $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ аралығындағы бұрыш. Ол тек $|a| \le 1$ болғанда анықталған.</p>
+  <p>$\arccos a$ — косинусы $a$-ға тең, $[0; \pi]$ аралығындағы бұрыш ($|a| \le 1$).</p>
+  <p>$\operatorname{arctg} a$ — тангенсі $a$-ға тең, $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ аралығындағы бұрыш ($a$ — кез келген сан).</p>
+  <p>$\operatorname{arcctg} a$ — котангенсі $a$-ға тең, $(0; \pi)$ аралығындағы бұрыш.</p>
+  <p>Ең бастысы — <b>мәндер облысын</b> есте сақтау: жауап осы аралыққа түспесе, ол қате.</p>
+</div>
+<div class="ru">
+  <p>$\arcsin a$ — угол из промежутка $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$, синус которого равен $a$. Определён только при $|a| \le 1$.</p>
+  <p>$\arccos a$ — угол из промежутка $[0; \pi]$, косинус которого равен $a$ ($|a| \le 1$).</p>
+  <p>$\operatorname{arctg} a$ — угол из промежутка $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$, тангенс которого равен $a$ ($a$ — любое число).</p>
+  <p>$\operatorname{arcctg} a$ — угол из промежутка $(0; \pi)$, котангенс которого равен $a$.</p>
+  <p>Главное — помнить <b>множество значений</b>: если ответ не попадает в этот промежуток, он неверный.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$\arcsin(-a) = -\arcsin a$, $\quad \operatorname{arctg}(-a) = -\operatorname{arctg} a$</li>
+    <li>$\arccos(-a) = \pi - \arccos a$, $\quad \operatorname{arcctg}(-a) = \pi - \operatorname{arcctg} a$</li>
+    <li>$\arcsin a + \arccos a = \dfrac{\pi}{2}$, $\quad \operatorname{arctg} a + \operatorname{arcctg} a = \dfrac{\pi}{2}$</li>
+    <li>$\arcsin x = \alpha \Rightarrow x = \sin\alpha$, <span class="kz">егер</span><span class="ru">если</span> $\alpha \in \left[-\frac{\pi}{2}; \frac{\pi}{2}\right]$, <span class="kz">әйтпесе шешімі жоқ</span><span class="ru">иначе решений нет</span></li>
+    <li>$\arccos x = \alpha \Rightarrow x = \cos\alpha$, <span class="kz">егер</span><span class="ru">если</span> $\alpha \in [0; \pi]$</li>
+    <li>$\operatorname{arctg} x = \alpha \Rightarrow x = \operatorname{tg}\alpha$, <span class="kz">егер</span><span class="ru">если</span> $\alpha \in \left(-\frac{\pi}{2}; \frac{\pi}{2}\right)$</li>
+  </ul>
+</div>
+
+<h3><span class="kz">Жиі қолданылатын мәндер</span><span class="ru">Часто используемые значения</span></h3>
+<div class="table-wrap"><table>
+  <tr><th>$a$</th><th>$0$</th><th>$\frac{1}{2}$</th><th>$\frac{\sqrt2}{2}$</th><th>$\frac{\sqrt3}{2}$</th><th>$1$</th></tr>
+  <tr><td>$\arcsin a$</td><td>$0$</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td></tr>
+  <tr><td>$\arccos a$</td><td>$\frac{\pi}{2}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{6}$</td><td>$0$</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+  <tr><th>$a$</th><th>$0$</th><th>$\frac{\sqrt3}{3}$</th><th>$1$</th><th>$\sqrt3$</th></tr>
+  <tr><td>$\operatorname{arctg} a$</td><td>$0$</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td></tr>
+</table></div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\arccos\left(-\dfrac{\sqrt2}{2}\right)$</div>
+  <p class="kz">Есепте: $\arccos\left(-\dfrac{\sqrt2}{2}\right)$</p>
+  <p class="ru">Вычислите: $\arccos\left(-\dfrac{\sqrt2}{2}\right)$</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Арккосинустың «терезесі» $[0; \pi]$ — шеңбердің жоғарғы жартысы. Онда теріс бұрыш жоқ, сондықтан минусты жай сыртқа шығаруға болмайды. Арнайы формуланы қолданамыз.</span><span class="ru">«Окно» арккосинуса $[0; \pi]$ — верхняя половина окружности. Отрицательных углов там нет, поэтому минус нельзя просто вынести. Используем специальную формулу.</span></p><div class="f">$$\arccos(-a) = \pi - \arccos a$$</div></li><li><p><span class="kz">Кестеден: косинусы $\dfrac{\sqrt2}{2}$ болатын бұрыш — $\dfrac{\pi}{4}$ ($45^\circ$).</span><span class="ru">По таблице: угол с косинусом $\dfrac{\sqrt2}{2}$ — это $\dfrac{\pi}{4}$ ($45^\circ$).</span></p><div class="f">$$\arccos\dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Формулаға қоямыз. $\pi = \dfrac{4\pi}{4}$ деп жазып, азайтамыз.</span><span class="ru">Подставляем в формулу. Пишем $\pi = \dfrac{4\pi}{4}$ и вычитаем.</span></p><div class="f">$$\pi - \dfrac{\pi}{4} = \dfrac{4\pi}{4} - \dfrac{\pi}{4} = \dfrac{3\pi}{4}$$</div></li><li><p><span class="kz">Тексеру: $\dfrac{3\pi}{4} = 135^\circ$ — ол $[0; 180^\circ]$ терезесінде ✓.</span><span class="ru">Проверка: $\dfrac{3\pi}{4} = 135^\circ$ — он в окне $[0; 180^\circ]$ ✓.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{3\pi}{4}$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $\arcsin(2x - 1) = \dfrac{\pi}{6}$</div>
+  <p class="kz">Теңдеуді шеш: $\arcsin(2x - 1) = \dfrac{\pi}{6}$</p>
+  <p class="ru">Решите уравнение: $\arcsin(2x - 1) = \dfrac{\pi}{6}$</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен тексереміз: $\dfrac{\pi}{6}$ ($30^\circ$) арксинустың терезесінде ($-90^\circ$ мен $90^\circ$ арасында) ма? Иә. Демек шешімі бар.</span><span class="ru">Сначала проверяем: $\dfrac{\pi}{6}$ ($30^\circ$) в окне арксинуса (от $-90^\circ$ до $90^\circ$)? Да. Значит, решение есть.</span></p></li><li><p><span class="kz">Теңдеу айтады: «синусы $(2x - 1)$ болатын бұрыш $\dfrac{\pi}{6}$-ге тең». Демек $2x - 1$ — бұл $\dfrac{\pi}{6}$-нің синусы.</span><span class="ru">Уравнение говорит: «угол, синус которого $(2x - 1)$, равен $\dfrac{\pi}{6}$». Значит, $2x - 1$ — это синус $\dfrac{\pi}{6}$.</span></p><div class="f">$$2x - 1 = \sin\dfrac{\pi}{6} = \dfrac12$$</div></li><li><p><span class="kz">Қарапайым теңдеуді шешеміз: екі жаққа 1 қосып, 2-ге бөлеміз.</span><span class="ru">Решаем простое уравнение: прибавляем 1 к обеим частям и делим на 2.</span></p><div class="f">$$2x = \dfrac12 + 1 = \dfrac32 \;\Rightarrow\; x = \dfrac34$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \dfrac34$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал.</span><span class="ru">Пример 3.</span> $\arccos x = \dfrac{2\pi}{3}$</div>
+  <p class="kz">Теңдеуді шеш: $\arccos x = \dfrac{2\pi}{3}$</p>
+  <p class="ru">Решите уравнение: $\arccos x = \dfrac{2\pi}{3}$</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{2\pi}{3} = 120^\circ$ — арккосинустың терезесінде ($0^\circ$-тан $180^\circ$-қа дейін) бар. Шешім бар.</span><span class="ru">$\dfrac{2\pi}{3} = 120^\circ$ — в окне арккосинуса (от $0^\circ$ до $180^\circ$). Решение есть.</span></p></li><li><p><span class="kz">$x$ — бұл $\dfrac{2\pi}{3}$ бұрышының косинусы.</span><span class="ru">$x$ — это косинус угла $\dfrac{2\pi}{3}$.</span></p><div class="f">$$x = \cos\dfrac{2\pi}{3}$$</div></li><li><p><span class="kz">$120^\circ$ — шеңбердің сол жақ жартысында, онда косинус теріс. Ол $60^\circ$-тың косинусына тең, тек минуспен.</span><span class="ru">$120^\circ$ — в левой половине окружности, там косинус отрицательный. Он равен косинусу $60^\circ$, только с минусом.</span></p><div class="f">$$\cos\dfrac{2\pi}{3} = -\cos\dfrac{\pi}{3} = -\dfrac12$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = -\dfrac12$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (тұзақ).</span><span class="ru">Пример 4 (ловушка).</span> $\arcsin x = \pi$</div>
+  <p class="kz">Теңдеуді шеш: $\arcsin x = \pi$</p>
+  <p class="ru">Решите уравнение: $\arcsin x = \pi$</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Арксинустың мәндері тек $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ терезесінде болады, яғни $-90^\circ$-тан $90^\circ$-қа дейін.</span><span class="ru">Значения арксинуса бывают только в окне $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$, то есть от $-90^\circ$ до $90^\circ$.</span></p></li><li><p><span class="kz">$\pi = 180^\circ$ — терезеден тыс. Арксинус ешқашан $\pi$-ге тең бола алмайды.</span><span class="ru">$\pi = 180^\circ$ — за пределами окна. Арксинус никогда не может равняться $\pi$.</span></p><div class="f">$$\pi > \dfrac{\pi}{2}$$</div></li><li><p><span class="kz">Тұзақ: $x = \sin\pi = 0$ деп жазу — қате, өйткені $\arcsin 0 = 0$, ал $\pi$ емес.</span><span class="ru">Ловушка: написать $x = \sin\pi = 0$ — ошибка, ведь $\arcsin 0 = 0$, а не $\pi$.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b> <span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>$\arccos(-a) = -\arccos a$ деп жазу. Дұрысы: $\pi - \arccos a$.</li>
+    <li>$\arcsin 2$ немесе $\arccos(-1{,}5)$ сияқты мағынасы жоқ өрнектерді есептеуге тырысу.</li>
+    <li>Теңдеуде бұрыштың мәндер облысына түсетінін тексермеу.</li>
+  </ul>
+  <ul class="ru">
+    <li>Пишут $\arccos(-a) = -\arccos a$. Правильно: $\pi - \arccos a$.</li>
+    <li>Пытаются вычислить бессмысленные выражения вроде $\arcsin 2$ или $\arccos(-1{,}5)$.</li>
+    <li>Не проверяют, попадает ли угол в уравнении в множество значений.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Кестені алдыңа қойып шығар. Біртіндеп кестесіз шығаруға тырыс.</p>
+<p class="ru">Решай, положив таблицу перед собой. Постепенно старайся обходиться без неё.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\arccos 1 = ?$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: косинусы 1-ге тең бұрыш қандай? Шеңбердегі ең оң жақ нүкте — $0$ бұрышы.</span><span class="ru">Вопрос: у какого угла косинус равен 1? Самая правая точка окружности — угол $0$.</span></p><div class="f">$$\cos 0 = 1$$</div></li><li><p><span class="kz">$0$ терезеде ($[0; \pi]$) бар.</span><span class="ru">$0$ в окне ($[0; \pi]$).</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $0$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\operatorname{arctg} 1 = ?$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: тангенсі 1-ге тең бұрыш қандай? Кестеден — $45^\circ$, яғни $\dfrac{\pi}{4}$.</span><span class="ru">Вопрос: у какого угла тангенс равен 1? По таблице — $45^\circ$, то есть $\dfrac{\pi}{4}$.</span></p><div class="f">$$\operatorname{tg}\dfrac{\pi}{4} = 1$$</div></li><li><p><span class="kz">$\dfrac{\pi}{4}$ терезеде ($-90^\circ$ мен $90^\circ$ арасында).</span><span class="ru">$\dfrac{\pi}{4}$ в окне (между $-90^\circ$ и $90^\circ$).</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{\pi}{4}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\arcsin\left(-\dfrac{\sqrt2}{2}\right) = ?$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Арксинуста минусты жай сыртқа шығаруға болады.</span><span class="ru">У арксинуса минус можно просто вынести.</span></p><div class="f">$$\arcsin(-a) = -\arcsin a$$</div></li><li><p><span class="kz">Кестеден: синусы $\dfrac{\sqrt2}{2}$ болатын бұрыш — $\dfrac{\pi}{4}$.</span><span class="ru">По таблице: угол с синусом $\dfrac{\sqrt2}{2}$ — $\dfrac{\pi}{4}$.</span></p><div class="f">$$-\arcsin\dfrac{\sqrt2}{2} = -\dfrac{\pi}{4}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-\dfrac{\pi}{4}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\arccos\left(-\dfrac{\sqrt3}{2}\right) = ?$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Арккосинуста минус үшін арнайы формула бар.</span><span class="ru">У арккосинуса для минуса специальная формула.</span></p><div class="f">$$\arccos(-a) = \pi - \arccos a$$</div></li><li><p><span class="kz">Кестеден: косинусы $\dfrac{\sqrt3}{2}$ болатын бұрыш — $\dfrac{\pi}{6}$ ($30^\circ$).</span><span class="ru">По таблице: угол с косинусом $\dfrac{\sqrt3}{2}$ — $\dfrac{\pi}{6}$ ($30^\circ$).</span></p><div class="f">$$\arccos\dfrac{\sqrt3}{2} = \dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Азайтамыз.</span><span class="ru">Вычитаем.</span></p><div class="f">$$\pi - \dfrac{\pi}{6} = \dfrac{6\pi}{6} - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\dfrac{5\pi}{6}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\operatorname{arctg} x = \dfrac{\pi}{3}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{\pi}{3}$ ($60^\circ$) арктангенстің терезесінде бар, шешім бар.</span><span class="ru">$\dfrac{\pi}{3}$ ($60^\circ$) в окне арктангенса, решение есть.</span></p></li><li><p><span class="kz">$x$ — бұл $\dfrac{\pi}{3}$ бұрышының тангенсі. Кестеден аламыз.</span><span class="ru">$x$ — это тангенс угла $\dfrac{\pi}{3}$. Берём из таблицы.</span></p><div class="f">$$x = \operatorname{tg}\dfrac{\pi}{3} = \sqrt3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \sqrt3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\arccos 2x = \dfrac{\pi}{3}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{\pi}{3}$ арккосинустың терезесінде ($[0; \pi]$) бар.</span><span class="ru">$\dfrac{\pi}{3}$ в окне арккосинуса ($[0; \pi]$).</span></p></li><li><p><span class="kz">$2x$ — бұл $\dfrac{\pi}{3}$ бұрышының косинусы.</span><span class="ru">$2x$ — это косинус угла $\dfrac{\pi}{3}$.</span></p><div class="f">$$2x = \cos\dfrac{\pi}{3} = \dfrac12$$</div></li><li><p><span class="kz">Екі жақты 2-ге бөлеміз.</span><span class="ru">Делим обе части на 2.</span></p><div class="f">$$x = \dfrac12 : 2 = \dfrac14$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = \dfrac14$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\arcsin(x - 1) = -\dfrac{\pi}{2}$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$-\dfrac{\pi}{2}$ — арксинус терезесінің дәл шеті, ол терезеге кіреді (квадрат жақша). Шешім бар.</span><span class="ru">$-\dfrac{\pi}{2}$ — ровно край окна арксинуса, он входит (квадратная скобка). Решение есть.</span></p></li><li><p><span class="kz">$x - 1$ — бұл $-\dfrac{\pi}{2}$-нің синусы. Бұл шеңбердің ең төменгі нүктесі, биіктігі $-1$.</span><span class="ru">$x - 1$ — синус $-\dfrac{\pi}{2}$. Это самая нижняя точка окружности, её высота $-1$.</span></p><div class="f">$$x - 1 = \sin\left(-\dfrac{\pi}{2}\right) = -1$$</div></li><li><p><span class="kz">Екі жаққа 1 қосамыз.</span><span class="ru">Прибавляем 1 к обеим частям.</span></p><div class="f">$$x = -1 + 1 = 0$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 0$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\arccos x = -\dfrac{\pi}{3}$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Арккосинустың терезесі $[0; \pi]$ — тек нөл және оң бұрыштар.</span><span class="ru">Окно арккосинуса $[0; \pi]$ — только ноль и положительные углы.</span></p></li><li><p><span class="kz">$-\dfrac{\pi}{3}$ — теріс бұрыш, терезеде жоқ. Арккосинус ешқашан теріс бола алмайды.</span><span class="ru">$-\dfrac{\pi}{3}$ — отрицательный угол, его нет в окне. Арккосинус никогда не бывает отрицательным.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b> <span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\arcsin\dfrac12$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{\pi}{3}$</li><li>$\dfrac{\pi}{6}$</li><li>$\dfrac{2\pi}{3}$</li><li>$\dfrac{5\pi}{6}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сұрақ: синусы $\dfrac12$ болатын бұрыш қандай? Кестеден — $30^\circ = \dfrac{\pi}{6}$.</span><span class="ru">Вопрос: у какого угла синус $\dfrac12$? По таблице — $30^\circ = \dfrac{\pi}{6}$.</span></p><div class="f">$$\sin\dfrac{\pi}{6} = \dfrac12$$</div></li><li><p><span class="kz">$\dfrac{5\pi}{6}$ бұрышының да синусы $\dfrac12$, бірақ ол терезеден ($90^\circ$-тан үлкен) тыс.</span><span class="ru">У $\dfrac{5\pi}{6}$ синус тоже $\dfrac12$, но он за пределами окна (больше $90^\circ$).</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\arccos\left(-\dfrac12\right)$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$-\dfrac{\pi}{3}$</li><li>$\dfrac{\pi}{3}$</li><li>$\dfrac{2\pi}{3}$</li><li>$\dfrac{4\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Арккосинуста минус үшін формула:</span><span class="ru">Для минуса у арккосинуса формула:</span></p><div class="f">$$\arccos(-a) = \pi - \arccos a$$</div></li><li><p><span class="kz">$\arccos\dfrac12 = \dfrac{\pi}{3}$, сондықтан:</span><span class="ru">$\arccos\dfrac12 = \dfrac{\pi}{3}$, поэтому:</span></p><div class="f">$$\pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\arccos x = \dfrac{\pi}{4}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt2}{2}$</li><li>$-\dfrac{\sqrt2}{2}$</li><li>$\dfrac12$</li><li>$\dfrac{\sqrt3}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\dfrac{\pi}{4}$ терезеде бар. $x$ — оның косинусы.</span><span class="ru">$\dfrac{\pi}{4}$ в окне. $x$ — его косинус.</span></p><div class="f">$$x = \cos\dfrac{\pi}{4} = \dfrac{\sqrt2}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\operatorname{arctg}(2x - 1) = \dfrac{\pi}{4}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$0$</li><li>$\dfrac12$</li><li>$1$</li><li>$2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$2x - 1$ — бұл $\dfrac{\pi}{4}$-тің тангенсі, ол 1-ге тең.</span><span class="ru">$2x - 1$ — тангенс $\dfrac{\pi}{4}$, он равен 1.</span></p><div class="f">$$2x - 1 = 1$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$2x = 2 \;\Rightarrow\; x = 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $\arcsin\left(-\dfrac{\sqrt3}{2}\right) + \arccos\dfrac12$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$-\dfrac{2\pi}{3}$</li><li>$\dfrac{\pi}{3}$</li><li>$\dfrac{2\pi}{3}$</li><li>$0$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Арксинуста минус сыртқа шығады:</span><span class="ru">У арксинуса минус выносится:</span></p><div class="f">$$\arcsin\left(-\dfrac{\sqrt3}{2}\right) = -\dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Кестеден:</span><span class="ru">По таблице:</span></p><div class="f">$$\arccos\dfrac12 = \dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Қосамыз.</span><span class="ru">Складываем.</span></p><div class="f">$$-\dfrac{\pi}{3} + \dfrac{\pi}{3} = 0$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\arcsin x = \dfrac{2\pi}{3}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt3}{2}$</li><li>$-\dfrac12$</li><li>$\dfrac12$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Арксинустың мәні $\dfrac{\pi}{2}$-ден ($90^\circ$) аспайды.</span><span class="ru">Значение арксинуса не больше $\dfrac{\pi}{2}$ ($90^\circ$).</span></p></li><li><p><span class="kz">$\dfrac{2\pi}{3} = 120^\circ$ — терезеден тыс, демек шешімі жоқ.</span><span class="ru">$\dfrac{2\pi}{3} = 120^\circ$ — вне окна, значит решений нет.</span></p><div class="f">$$\dfrac{2\pi}{3} > \dfrac{\pi}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш:</span><span class="ru">Решите уравнение:</span> $\arccos(3x + 1) = \pi$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$-\dfrac23$</li><li>$0$</li><li>$-\dfrac13$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\pi$ арккосинустың терезесінің шеті, ол кіреді. $3x + 1$ — бұл $\pi$-дің косинусы.</span><span class="ru">$\pi$ — край окна арккосинуса, он входит. $3x + 1$ — это косинус $\pi$.</span></p><div class="f">$$3x + 1 = \cos\pi = -1$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$3x = -2 \;\Rightarrow\; x = -\dfrac23$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\arcsin\left(\dfrac{\sqrt2}{2}\right)$</span><span class="ru">Вычислите: $\arcsin\left(\dfrac{\sqrt2}{2}\right)$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{3\pi}{4}$</li><li>$-\dfrac{\pi}{4}$</li><li>$\dfrac{\pi}{2}$</li><li>$\dfrac{\pi}{4}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arcsin$ — синусы берілген санға тең, $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ «терезесіндегі» бұрыш. Кестеден табамыз.</span><span class="ru">$\arcsin$ — угол из «окна» $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$, синус которого равен данному числу. Находим по таблице.</span></p><div class="f">$$\arcsin \dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\operatorname{arctg}\left(-1\right)$</span><span class="ru">Вычислите: $\operatorname{arctg}\left(-1\right)$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{\pi}{4}$</li><li>$\dfrac{3\pi}{4}$</li><li>$-\dfrac{\pi}{2}$</li><li>$-\dfrac{\pi}{4}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\operatorname{arctg}$ — тангенсі берілген санға тең, $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ терезесіндегі бұрыш.</span><span class="ru">$\operatorname{arctg}$ — угол из окна $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$, тангенс которого равен данному числу.</span></p><div class="f">$$\operatorname{arctg} 1 = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Минус сыртқа шығады.</span><span class="ru">Минус выносится.</span></p><div class="f">$$\operatorname{arctg}\left(-1\right) = -\dfrac{\pi}{4}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\operatorname{arctg}\left(1\right)$</span><span class="ru">Вычислите: $\operatorname{arctg}\left(1\right)$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{5\pi}{4}$</li><li>$-\dfrac{\pi}{4}$</li><li>$\dfrac{3\pi}{4}$</li><li>$\dfrac{\pi}{4}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\operatorname{arctg}$ — тангенсі берілген санға тең, $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ терезесіндегі бұрыш.</span><span class="ru">$\operatorname{arctg}$ — угол из окна $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$, тангенс которого равен данному числу.</span></p><div class="f">$$\operatorname{arctg} 1 = \dfrac{\pi}{4}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\operatorname{arctg}\left(\dfrac{\sqrt3}{3}\right)$</span><span class="ru">Вычислите: $\operatorname{arctg}\left(\dfrac{\sqrt3}{3}\right)$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\dfrac{7\pi}{6}$</li><li>$\dfrac{\pi}{3}$</li><li>$-\dfrac{\pi}{6}$</li><li>$\dfrac{\pi}{6}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\operatorname{arctg}$ — тангенсі берілген санға тең, $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$ терезесіндегі бұрыш.</span><span class="ru">$\operatorname{arctg}$ — угол из окна $\left(-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right)$, тангенс которого равен данному числу.</span></p><div class="f">$$\operatorname{arctg} \dfrac{\sqrt3}{3} = \dfrac{\pi}{6}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\arcsin(4x + 1) = -\dfrac{\pi}{2}$</span><span class="ru">Решите уравнение: $\arcsin(4x + 1) = -\dfrac{\pi}{2}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-8$</li><li>$0$</li><li>$-\dfrac{1}{2}$</li><li>$\dfrac{1}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұрыш $-\dfrac{\pi}{2}$ терезеде ($\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$) бар — шешім бар.</span><span class="ru">Угол $-\dfrac{\pi}{2}$ в окне ($\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$) — решение есть.</span></p></li><li><p><span class="kz">Жақша ішіндегі сан — осы бұрыштың синусы.</span><span class="ru">Число в скобке — синус этого угла.</span></p><div class="f">$$4x + 1 = \sin -\dfrac{\pi}{2} = -1$$</div></li><li><p><span class="kz">Қарапайым теңдеуді шешеміз.</span><span class="ru">Решаем простое уравнение.</span></p><div class="f">$$4x = -2 \;\Rightarrow\; x = -\dfrac{1}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\arcsin\left(-1\right)$</span><span class="ru">Вычислите: $\arcsin\left(-1\right)$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-\dfrac{\pi}{2}$</li><li>$\dfrac{\pi}{2}$</li><li>$\dfrac{3\pi}{2}$</li><li>$\pi$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arcsin$ — синусы берілген санға тең, $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ «терезесіндегі» бұрыш. Кестеден табамыз.</span><span class="ru">$\arcsin$ — угол из «окна» $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$, синус которого равен данному числу. Находим по таблице.</span></p><div class="f">$$\arcsin 1 = \dfrac{\pi}{2}$$</div></li><li><p><span class="kz">Арксинуста минус жай сыртқа шығады.</span><span class="ru">У арксинуса минус просто выносится.</span></p><div class="f">$$\arcsin\left(-1\right) = -\dfrac{\pi}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\arccos\left(-1\right)$</span><span class="ru">Вычислите: $\arccos\left(-1\right)$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\pi$</li><li>$-\dfrac{\pi}{2}$</li><li>$0$</li><li>$\dfrac{3\pi}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arccos$ — косинусы берілген санға тең, $[0; \pi]$ «терезесіндегі» бұрыш (шеңбердің жоғарғы жартысы).</span><span class="ru">$\arccos$ — угол из «окна» $[0; \pi]$ (верхняя половина окружности), косинус которого равен данному числу.</span></p><div class="f">$$\arccos 1 = 0$$</div></li><li><p><span class="kz">Терезеде теріс бұрыш жоқ, сондықтан арнайы формула: $\arccos(-a) = \pi - \arccos a$.</span><span class="ru">Отрицательных углов в окне нет, поэтому специальная формула: $\arccos(-a) = \pi - \arccos a$.</span></p><div class="f">$$\arccos\left(-1\right) = \pi - 0 = \pi$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\arccos(3x - 1) = \dfrac{\pi}{3}$</span><span class="ru">Решите уравнение: $\arccos(3x - 1) = \dfrac{\pi}{3}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{1}{2}$</li><li>$-\dfrac{1}{2}$</li><li>$\dfrac{9}{2}$</li><li>$-\dfrac{1}{6}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұрыш $\dfrac{\pi}{3}$ терезеде ($[0; \pi]$) бар — шешім бар.</span><span class="ru">Угол $\dfrac{\pi}{3}$ в окне ($[0; \pi]$) — решение есть.</span></p></li><li><p><span class="kz">Жақша ішіндегі сан — осы бұрыштың косинусы.</span><span class="ru">Число в скобке — косинус этого угла.</span></p><div class="f">$$3x - 1 = \cos \dfrac{\pi}{3} = \dfrac{1}{2}$$</div></li><li><p><span class="kz">Қарапайым теңдеуді шешеміз.</span><span class="ru">Решаем простое уравнение.</span></p><div class="f">$$3x = \dfrac{3}{2} \;\Rightarrow\; x = \dfrac{1}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $\arccos\left(-\dfrac{\sqrt2}{2}\right)$</span><span class="ru">Вычислите: $\arccos\left(-\dfrac{\sqrt2}{2}\right)$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{5\pi}{4}$</li><li>$-\dfrac{\pi}{4}$</li><li>$\dfrac{3\pi}{4}$</li><li>$\dfrac{\pi}{4}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arccos$ — косинусы берілген санға тең, $[0; \pi]$ «терезесіндегі» бұрыш (шеңбердің жоғарғы жартысы).</span><span class="ru">$\arccos$ — угол из «окна» $[0; \pi]$ (верхняя половина окружности), косинус которого равен данному числу.</span></p><div class="f">$$\arccos \dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Терезеде теріс бұрыш жоқ, сондықтан арнайы формула: $\arccos(-a) = \pi - \arccos a$.</span><span class="ru">Отрицательных углов в окне нет, поэтому специальная формула: $\arccos(-a) = \pi - \arccos a$.</span></p><div class="f">$$\arccos\left(-\dfrac{\sqrt2}{2}\right) = \pi - \dfrac{\pi}{4} = \dfrac{3\pi}{4}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\arcsin\, x = \dfrac{2\pi}{3}$</span><span class="ru">Решите уравнение: $\arcsin\, x = \dfrac{2\pi}{3}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt3}{2}$</li><li>$1$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$-\dfrac{\sqrt3}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arcsin$ мәндері тек $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ терезесінде болады.</span><span class="ru">Значения $\arcsin$ бывают только в окне $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$.</span></p></li><li><p><span class="kz">$\dfrac{2\pi}{3}$ бұл терезеге кірмейді, сондықтан шешімі жоқ. $x = \dfrac{\sqrt3}{2}$ деп жазу — тұзақ.</span><span class="ru">$\dfrac{2\pi}{3}$ в это окно не входит, поэтому решений нет. Написать $x = \dfrac{\sqrt3}{2}$ — ловушка.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $\arcsin\left(-\dfrac12\right) + \arccos\left(\dfrac12\right)$</span><span class="ru">Вычислите: $\arcsin\left(-\dfrac12\right) + \arccos\left(\dfrac12\right)$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac{\pi}{2}$</li><li>$-\dfrac{\pi}{6}$</li><li>$\dfrac{\pi}{6}$</li><li>$\dfrac{2\pi}{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр қосылғышты бөлек табамыз. Арксинуста минус сыртқа шығады.</span><span class="ru">Находим каждое слагаемое отдельно. У арксинуса минус выносится.</span></p><div class="f">$$\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Арккосинуста теріс сан үшін $\pi - \arccos a$.</span><span class="ru">У арккосинуса для отрицательного числа $\pi - \arccos a$.</span></p><div class="f">$$\arccos\left(\dfrac12\right) = \dfrac{\pi}{3}$$</div></li><li><p><span class="kz">Қосамыз.</span><span class="ru">Складываем.</span></p><div class="f">$$-\dfrac{\pi}{6} + \dfrac{\pi}{3} = \dfrac{\pi}{6}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $\cos(\arccos(-\tfrac12))$</span><span class="ru">Вычислите: $\cos(\arccos(-\tfrac12))$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$-\dfrac12$</li><li>$\dfrac{2\pi}{3}$</li><li>$-\dfrac{\sqrt3}{2}$</li><li>$\dfrac12$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен ішкі кері функцияның мәнін (бұрышты) кестеден табамыз, сосын сол бұрыштың тригонометриялық функциясын есептейміз.</span><span class="ru">Сначала находим по таблице значение внутренней обратной функции (угол), затем считаем тригонометрическую функцию этого угла.</span></p><div class="f">$$\cos(\arccos a) = a \ \text{при}\ |a| \le 1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеуді шеш: $\arcsin\, x = \dfrac{5\pi}{6}$</span><span class="ru">Решите уравнение: $\arcsin\, x = \dfrac{5\pi}{6}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$1$</li><li>$\dfrac12$</li><li>$-\dfrac12$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arcsin$ мәндері тек $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$ терезесінде болады.</span><span class="ru">Значения $\arcsin$ бывают только в окне $\left[-\dfrac{\pi}{2}; \dfrac{\pi}{2}\right]$.</span></p></li><li><p><span class="kz">$\dfrac{5\pi}{6}$ бұл терезеге кірмейді, сондықтан шешімі жоқ. $x = \dfrac12$ деп жазу — тұзақ.</span><span class="ru">$\dfrac{5\pi}{6}$ в это окно не входит, поэтому решений нет. Написать $x = \dfrac12$ — ловушка.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте: $\arcsin\left(\dfrac{\sqrt2}{2}\right) + \arccos\left(-\dfrac12\right)$</span><span class="ru">Вычислите: $\arcsin\left(\dfrac{\sqrt2}{2}\right) + \arccos\left(-\dfrac12\right)$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$-\dfrac{\pi}{12}$</li><li>$\dfrac{11\pi}{12}$</li><li>$\dfrac{17\pi}{12}$</li><li>$-\dfrac{11\pi}{12}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр қосылғышты бөлек табамыз. Арксинуста минус сыртқа шығады.</span><span class="ru">Находим каждое слагаемое отдельно. У арксинуса минус выносится.</span></p><div class="f">$$\arcsin\left(\dfrac{\sqrt2}{2}\right) = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Арккосинуста теріс сан үшін $\pi - \arccos a$.</span><span class="ru">У арккосинуса для отрицательного числа $\pi - \arccos a$.</span></p><div class="f">$$\arccos\left(-\dfrac12\right) = \dfrac{2\pi}{3}$$</div></li><li><p><span class="kz">Қосамыз.</span><span class="ru">Складываем.</span></p><div class="f">$$\dfrac{\pi}{4} + \dfrac{2\pi}{3} = \dfrac{11\pi}{12}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $\cos(\arcsin \tfrac12)$</span><span class="ru">Вычислите: $\cos(\arcsin \tfrac12)$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\dfrac12$</li><li>$1$</li><li>$\dfrac{\pi}{6}$</li><li>$\dfrac{\sqrt3}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен ішкі кері функцияның мәнін (бұрышты) кестеден табамыз, сосын сол бұрыштың тригонометриялық функциясын есептейміз.</span><span class="ru">Сначала находим по таблице значение внутренней обратной функции (угол), затем считаем тригонометрическую функцию этого угла.</span></p><div class="f">$$\arcsin\tfrac12 = \tfrac{\pi}{6},\quad \cos\tfrac{\pi}{6} = \tfrac{\sqrt3}{2}$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ — «Кері тригонометриялық функциялар» тарауы.</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН — глава «Обратные тригонометрические функции».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

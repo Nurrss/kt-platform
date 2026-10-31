@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="07">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> дәреже ережелері (<a href="00.html">00-тақырып</a>, 3-бөлім) және $n$-ші дәрежелі түбір (<a href="06.html">06-тақырып</a>).</p>
+  <p class="ru"><b>Сначала вспомни:</b> правила степеней (<a href="00.html">тема 00</a>, раздел 3) и корень $n$-й степени (<a href="06.html">тема 06</a>).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: «жұппен шығатын» қақпа</span><span class="ru">Пример из жизни: дверь «только парами»</span></div>
+  <p class="kz">Квадрат түбірді бөлме деп елестет, оның есігінен тек <b>жұп-жұбымен</b> шығуға болады, сонда жұптан біреуі ғана сыртта қалады. $\sqrt{12} = \sqrt{2 \cdot 2 \cdot 3}$: екі «2» жұп болып шығады да, сыртта бір «2» болады; «3»-ке жұп жоқ, ол ішінде қалады. Нәтиже: $2\sqrt3$.</p>
+  <p class="ru">Представь квадратный корень как комнату, из которой можно выйти только <b>парами</b>, и снаружи из пары остаётся один. $\sqrt{12} = \sqrt{2 \cdot 2 \cdot 3}$: две «2» выходят парой, снаружи одна «2»; у «3» пары нет, она остаётся внутри. Итог: $2\sqrt3$.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Көбейткішті шығару:</b> түбір астындағы санды «толық квадрат × қалғаны» етіп жаз: $\sqrt{48} = \sqrt{16 \cdot 3} = 4\sqrt3$.</li>
+  <li><b>Бөлшек дәреже — түбірдің басқа жазуы:</b> $a^{\frac12} = \sqrt a$, $a^{\frac13} = \sqrt[3]{a}$. Жалпы $a^{\frac{m}{n}}$: бөлімі $n$ — түбір, алымы $m$ — дәреже. $8^{\frac23}$: алдымен $\sqrt[3]{8} = 2$, сосын $2^2 = 4$.</li>
+  <li><b>Бөлімдегі түбірден құтылу.</b> $\dfrac{1}{\sqrt2}$ сияқты бөлшекпен жұмыс істеу ыңғайсыз. Алымы мен бөлімін $\sqrt2$-ге көбейтеміз (бұл 1-ге көбейтумен бірдей, мәні өзгермейді): $\dfrac{1 \cdot \sqrt2}{\sqrt2 \cdot \sqrt2} = \dfrac{\sqrt2}{2}$.</li>
+  <li><b>Бөлімде $\sqrt a - \sqrt b$ болса</b> — «серігіне» $\sqrt a + \sqrt b$ көбейтеміз, себебі $(\sqrt a - \sqrt b)(\sqrt a + \sqrt b) = a - b$ — түбірлер жоғалады!</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Вынесение множителя:</b> запиши число под корнем как «полный квадрат × остаток»: $\sqrt{48} = \sqrt{16 \cdot 3} = 4\sqrt3$.</li>
+  <li><b>Дробная степень — другая запись корня:</b> $a^{\frac12} = \sqrt a$, $a^{\frac13} = \sqrt[3]{a}$. В общем случае $a^{\frac{m}{n}}$: знаменатель $n$ — корень, числитель $m$ — степень. $8^{\frac23}$: сначала $\sqrt[3]{8} = 2$, потом $2^2 = 4$.</li>
+  <li><b>Избавление от корня в знаменателе.</b> С дробью вроде $\dfrac{1}{\sqrt2}$ неудобно работать. Умножаем числитель и знаменатель на $\sqrt2$ (это то же, что умножить на 1, значение не меняется): $\dfrac{1 \cdot \sqrt2}{\sqrt2 \cdot \sqrt2} = \dfrac{\sqrt2}{2}$.</li>
+  <li><b>Если в знаменателе $\sqrt a - \sqrt b$</b> — умножаем на «напарника» $\sqrt a + \sqrt b$, потому что $(\sqrt a - \sqrt b)(\sqrt a + \sqrt b) = a - b$ — корни исчезают!</li>
+</ol>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\dfrac{1}{\sqrt5} = ?$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$\dfrac{\sqrt5}{5}$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Түбір белгісі бар өрнек <b>иррационал өрнек</b> деп аталады. Оларды түрлендірудің негізгі тәсілдері:</p>
+  <ul>
+    <li>түбір таңбасының алдына көбейткіш шығару: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt2$;</li>
+    <li>көбейткішті түбір астына енгізу: $3\sqrt2 = \sqrt{9 \cdot 2} = \sqrt{18}$;</li>
+    <li>бөлімдегі иррационалдықтан құтылу — алымы мен бөлімін <b>түйіндес</b> өрнекке көбейту;</li>
+    <li>түбірді <b>рационал көрсеткішті дәреже</b> түрінде жазу: $\sqrt[n]{a^m} = a^{\frac{m}{n}}$, $a > 0$.</li>
+  </ul>
+</div>
+<div class="ru">
+  <p>Выражение, содержащее знак корня, называют <b>иррациональным</b>. Основные приёмы преобразования:</p>
+  <ul>
+    <li>вынесение множителя из-под знака корня: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt2$;</li>
+    <li>внесение множителя под знак корня: $3\sqrt2 = \sqrt{9 \cdot 2} = \sqrt{18}$;</li>
+    <li>избавление от иррациональности в знаменателе — умножение числителя и знаменателя на <b>сопряжённое</b> выражение;</li>
+    <li>запись корня в виде <b>степени с рациональным показателем</b>: $\sqrt[n]{a^m} = a^{\frac{m}{n}}$, $a > 0$.</li>
+  </ul>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$a^{\frac{m}{n}} = \sqrt[n]{a^m}$, $\quad a^{-r} = \dfrac{1}{a^r}$</li>
+    <li>$a^r \cdot a^s = a^{r+s}$, $\quad \dfrac{a^r}{a^s} = a^{r-s}$, $\quad (a^r)^s = a^{rs}$</li>
+    <li>$\dfrac{1}{\sqrt a} = \dfrac{\sqrt a}{a}$</li>
+    <li>$\dfrac{1}{\sqrt a - \sqrt b} = \dfrac{\sqrt a + \sqrt b}{a - b}$, $\quad \dfrac{1}{\sqrt a + \sqrt b} = \dfrac{\sqrt a - \sqrt b}{a - b}$</li>
+    <li>$x - y = (\sqrt x - \sqrt y)(\sqrt x + \sqrt y)$ <span class="kz">— қысқартуда жиі керек</span><span class="ru">— часто нужно для сокращения</span></li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\dfrac{6}{\sqrt5 - \sqrt2}$</div>
+  <p class="kz">Бөлімдегі иррационалдықтан құтыл.</p>
+  <p class="ru">Избавьтесь от иррациональности в знаменателе.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлімде $\sqrt5 - \sqrt2$. Оның «серігі» — $\sqrt5 + \sqrt2$. Екеуін көбейтсек, түбірлер жоғалады. Алым мен бөлімді серікке көбейтеміз (бұл 1-ге көбейту, мәні өзгермейді).</span><span class="ru">В знаменателе $\sqrt5 - \sqrt2$. Его «напарник» — $\sqrt5 + \sqrt2$. Если их перемножить, корни исчезнут. Умножаем числитель и знаменатель на напарника (это умножение на 1, значение не меняется).</span></p><div class="f">$$\dfrac{6}{\sqrt5 - \sqrt2} \cdot \dfrac{\sqrt5 + \sqrt2}{\sqrt5 + \sqrt2}$$</div></li><li><p><span class="kz">Бөлімде квадраттар айырмасы: $(\sqrt5)^2 - (\sqrt2)^2$.</span><span class="ru">В знаменателе разность квадратов: $(\sqrt5)^2 - (\sqrt2)^2$.</span></p><div class="f">$$(\sqrt5 - \sqrt2)(\sqrt5 + \sqrt2) = 5 - 2 = 3$$</div></li><li><p><span class="kz">Енді бөлшек: алымдағы 6-ны бөлімдегі 3-ке қысқартамыз.</span><span class="ru">Теперь дробь: сокращаем 6 в числителе на 3 в знаменателе.</span></p><div class="f">$$\dfrac{6(\sqrt5 + \sqrt2)}{3} = 2(\sqrt5 + \sqrt2) = 2\sqrt5 + 2\sqrt2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2\sqrt5 + 2\sqrt2$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $27^{\frac23}$ <span class="kz">және</span><span class="ru">и</span> $16^{-\frac34}$</div>
+  <p class="kz">Есепте.</p>
+  <p class="ru">Вычислите.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлшек дәреже: бөлімі — түбір, алымы — дәреже. $27^{\frac23}$: алдымен куб түбір, сосын квадрат.</span><span class="ru">Дробная степень: знаменатель — корень, числитель — степень. $27^{\frac23}$: сначала кубический корень, потом квадрат.</span></p><div class="f">$$27^{\frac23} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9$$</div></li><li><p><span class="kz">Теріс дәреже — бөлшектің астына жібереді.</span><span class="ru">Отрицательная степень — отправляет в знаменатель.</span></p><div class="f">$$16^{-\frac34} = \dfrac{1}{16^{\frac34}}$$</div></li><li><p><span class="kz">$16^{\frac34}$: 4-ші дәрежелі түбір, сосын куб.</span><span class="ru">$16^{\frac34}$: корень 4-й степени, потом куб.</span></p><div class="f">$$16^{\frac34} = \left(\sqrt[4]{16}\right)^3 = 2^3 = 8 \;\Rightarrow\; 16^{-\frac34} = \dfrac18$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $9;\ \dfrac18$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (бөлшекті қысқарту).</span><span class="ru">Пример 3 (сокращение дроби).</span> $\dfrac{a - b}{\sqrt a - \sqrt b}$</div>
+  <p class="kz">Бөлшекті қысқарт.</p>
+  <p class="ru">Сократите дробь.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алымдағы $a - b$-ны түбірлер арқылы жазуға болады: $a = (\sqrt a)^2$, $b = (\sqrt b)^2$. Бұл — квадраттар айырмасы.</span><span class="ru">$a - b$ в числителе можно записать через корни: $a = (\sqrt a)^2$, $b = (\sqrt b)^2$. Это разность квадратов.</span></p><div class="f">$$a - b = (\sqrt a - \sqrt b)(\sqrt a + \sqrt b)$$</div></li><li><p><span class="kz">Алымда да, бөлімде де $\sqrt a - \sqrt b$ бар — қысқартамыз.</span><span class="ru">И в числителе, и в знаменателе есть $\sqrt a - \sqrt b$ — сокращаем.</span></p><div class="f">$$\dfrac{(\sqrt a - \sqrt b)(\sqrt a + \sqrt b)}{\sqrt a - \sqrt b} = \sqrt a + \sqrt b$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt a + \sqrt b$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Түйіндес өрнекке тек бөлімді көбейту. Алымын да көбейту керек.</li>
+    <li>$(\sqrt5 - \sqrt2)(\sqrt5 + \sqrt2) = 5 + 2$ деп есептеу. Дұрысы: $5 - 2 = 3$.</li>
+    <li>Теріс дәрежені теріс сан деп түсіну: $81^{-0{,}25} = \dfrac13$, ал $-3$ емес.</li>
+  </ul>
+  <ul class="ru">
+    <li>Умножают на сопряжённое только знаменатель. Числитель тоже нужно умножить.</li>
+    <li>Считают $(\sqrt5 - \sqrt2)(\sqrt5 + \sqrt2) = 5 + 2$. Правильно: $5 - 2 = 3$.</li>
+    <li>Путают отрицательную степень с отрицательным числом: $81^{-0{,}25} = \dfrac13$, а не $-3$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\sqrt{48}$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">48-ді бөлетін ең үлкен толық квадратты іздейміз: 4, 9, 16... $48 = 16 \cdot 3$.</span><span class="ru">Ищем самый большой полный квадрат, на который делится 48: 4, 9, 16... $48 = 16 \cdot 3$.</span></p><div class="f">$$\sqrt{48} = \sqrt{16 \cdot 3}$$</div></li><li><p><span class="kz">$\sqrt{16} = 4$ түбірден шығады, 3 ішінде қалады.</span><span class="ru">$\sqrt{16} = 4$ выходит из-под корня, 3 остаётся внутри.</span></p><div class="f">$$4\sqrt3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4\sqrt3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">Түбір астына енгіз:</span><span class="ru">Внесите под корень:</span> $3\sqrt2$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Түбір астына кіргенде сан <b>квадратқа</b> айналады: $3 = \sqrt{9}$.</span><span class="ru">Под корнем число превращается в <b>квадрат</b>: $3 = \sqrt{9}$.</span></p><div class="f">$$3\sqrt2 = \sqrt9 \cdot \sqrt2$$</div></li><li><p><span class="kz">Біріктіреміз.</span><span class="ru">Объединяем.</span></p><div class="f">$$\sqrt{9 \cdot 2} = \sqrt{18}$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt{18}$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$16^{\frac12}$, $\ 27^{\frac13}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\frac12$ дәреже — квадрат түбір, $\frac13$ дәреже — куб түбір.</span><span class="ru">Степень $\frac12$ — квадратный корень, степень $\frac13$ — кубический корень.</span></p><div class="f">$$16^{\frac12} = \sqrt{16} = 4, \qquad 27^{\frac13} = \sqrt[3]{27} = 3$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $4;\ 3$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$4^{\frac32}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$\frac32$: бөлімі 2 — квадрат түбір, алымы 3 — куб. Алдымен түбір (сан кішірейеді, есептеу оңай).</span><span class="ru">$\frac32$: знаменатель 2 — квадратный корень, числитель 3 — куб. Сначала корень (число уменьшается, считать легче).</span></p><div class="f">$$4^{\frac32} = \left(\sqrt4\right)^3$$</div></li><li><p><span class="kz">$\sqrt4 = 2$, $2^3 = 8$.</span><span class="ru">$\sqrt4 = 2$, $2^3 = 8$.</span></p><div class="f">$$2^3 = 8$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $8$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\dfrac{2}{\sqrt2}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алым мен бөлімді $\sqrt2$-ге көбейтеміз. Бөлімде $\sqrt2 \cdot \sqrt2 = 2$.</span><span class="ru">Умножаем числитель и знаменатель на $\sqrt2$. В знаменателе $\sqrt2 \cdot \sqrt2 = 2$.</span></p><div class="f">$$\dfrac{2 \cdot \sqrt2}{\sqrt2 \cdot \sqrt2} = \dfrac{2\sqrt2}{2}$$</div></li><li><p><span class="kz">2-ні қысқартамыз.</span><span class="ru">Сокращаем 2.</span></p><div class="f">$$\sqrt2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$\dfrac{4}{\sqrt5 + 1}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бөлімде $\sqrt5 + 1$, серігі — $\sqrt5 - 1$. Алым мен бөлімді соған көбейтеміз.</span><span class="ru">В знаменателе $\sqrt5 + 1$, напарник — $\sqrt5 - 1$. Умножаем на него числитель и знаменатель.</span></p><div class="f">$$\dfrac{4(\sqrt5 - 1)}{(\sqrt5 + 1)(\sqrt5 - 1)}$$</div></li><li><p><span class="kz">Бөлімде квадраттар айырмасы.</span><span class="ru">В знаменателе разность квадратов.</span></p><div class="f">$$(\sqrt5)^2 - 1^2 = 5 - 1 = 4$$</div></li><li><p><span class="kz">4-ті қысқартамыз.</span><span class="ru">Сокращаем 4.</span></p><div class="f">$$\dfrac{4(\sqrt5 - 1)}{4} = \sqrt5 - 1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt5 - 1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$(\sqrt a - 1)(\sqrt a + 1) - a$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақшалар — квадраттар айырмасы: $(\sqrt a)^2 - 1^2$.</span><span class="ru">Скобки — разность квадратов: $(\sqrt a)^2 - 1^2$.</span></p><div class="f">$$(\sqrt a - 1)(\sqrt a + 1) = a - 1$$</div></li><li><p><span class="kz">$a$-ны азайтамыз.</span><span class="ru">Вычитаем $a$.</span></p><div class="f">$$a - 1 - a = -1$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $-1$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">8.</span><div>$\dfrac{x - 4}{\sqrt x - 2}$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алымдағы $x - 4$-ті квадраттар айырмасы етіп жазамыз: $x = (\sqrt x)^2$, $4 = 2^2$.</span><span class="ru">Записываем $x - 4$ как разность квадратов: $x = (\sqrt x)^2$, $4 = 2^2$.</span></p><div class="f">$$x - 4 = (\sqrt x - 2)(\sqrt x + 2)$$</div></li><li><p><span class="kz">Алым мен бөлімдегі $\sqrt x - 2$-ні қысқартамыз.</span><span class="ru">Сокращаем $\sqrt x - 2$ в числителе и знаменателе.</span></p><div class="f">$$\dfrac{(\sqrt x - 2)(\sqrt x + 2)}{\sqrt x - 2} = \sqrt x + 2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\sqrt x + 2$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $8^{\frac23}$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$4$</li><li>$\dfrac{16}{3}$</li><li>$2$</li><li>$6$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлімі 3 — куб түбір, алымы 2 — квадрат.</span><span class="ru">Знаменатель 3 — кубический корень, числитель 2 — квадрат.</span></p><div class="f">$$8^{\frac23} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Түбір таңбасының алдына көбейткіш шығар:</span><span class="ru">Вынесите множитель из-под знака корня:</span> $\sqrt{50}$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$25\sqrt2$</li><li>$5\sqrt2$</li><li>$2\sqrt5$</li><li>$10\sqrt5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$50 = 25 \cdot 2$, ал $\sqrt{25} = 5$ түбірден шығады.</span><span class="ru">$50 = 25 \cdot 2$, а $\sqrt{25} = 5$ выходит из-под корня.</span></p><div class="f">$$\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Бөлімдегі иррационалдықтан құтыл:</span><span class="ru">Избавьтесь от иррациональности в знаменателе:</span> $\dfrac{1}{\sqrt3 + 1}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt3 + 1}{2}$</li><li>$\sqrt3 - 1$</li><li>$\dfrac{\sqrt3 - 1}{2}$</li><li>$\dfrac{1 - \sqrt3}{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлімнің серігі — $\sqrt3 - 1$. Алым мен бөлімді соған көбейтеміз.</span><span class="ru">Напарник знаменателя — $\sqrt3 - 1$. Умножаем на него числитель и знаменатель.</span></p><div class="f">$$\dfrac{\sqrt3 - 1}{(\sqrt3 + 1)(\sqrt3 - 1)} = \dfrac{\sqrt3 - 1}{3 - 1} = \dfrac{\sqrt3 - 1}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $(\sqrt7 - \sqrt3)(\sqrt7 + \sqrt3)$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$10$</li><li>$2\sqrt{21}$</li><li>$2$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұл — квадраттар айырмасы: $(\sqrt7)^2 - (\sqrt3)^2$.</span><span class="ru">Это разность квадратов: $(\sqrt7)^2 - (\sqrt3)^2$.</span></p><div class="f">$$7 - 3 = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Есепте:</span><span class="ru">Вычислите:</span> $81^{-0{,}25}$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$-3$</li><li>$\dfrac13$</li><li>$3$</li><li>$-\dfrac13$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$-0{,}25 = -\dfrac14$. Теріс дәреже — бөлшекке, $\frac14$ — 4-ші дәрежелі түбір.</span><span class="ru">$-0{,}25 = -\dfrac14$. Отрицательная степень — в дробь, $\frac14$ — корень 4-й степени.</span></p><div class="f">$$81^{-\frac14} = \dfrac{1}{\sqrt[4]{81}} = \dfrac13$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Бөлшекті қысқарт:</span><span class="ru">Сократите дробь:</span> $\dfrac{x - 9}{\sqrt x + 3}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\sqrt x + 3$</li><li>$x - 3$</li><li>$\sqrt x - 3$</li><li>$\dfrac{1}{\sqrt x - 3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алымды квадраттар айырмасы етіп жазамыз: $x - 9 = (\sqrt x)^2 - 3^2$.</span><span class="ru">Записываем числитель как разность квадратов: $x - 9 = (\sqrt x)^2 - 3^2$.</span></p><div class="f">$$x - 9 = (\sqrt x - 3)(\sqrt x + 3)$$</div></li><li><p><span class="kz">$\sqrt x + 3$-ті қысқартамыз.</span><span class="ru">Сокращаем $\sqrt x + 3$.</span></p><div class="f">$$\sqrt x - 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Ықшамда ($a > 0$):</span><span class="ru">Упростите ($a > 0$):</span> $\dfrac{a^{\frac12} \cdot a^{\frac13}}{a^{-\frac16}}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$a$</li><li>$a^{\frac23}$</li><li>$a^{\frac16}$</li><li>$a^{\frac56}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алымда көбейту — көрсеткіштерді қосамыз. Бөлгенде — азайтамыз (минус × минус = плюс).</span><span class="ru">В числителе умножение — складываем показатели. При делении — вычитаем (минус на минус = плюс).</span></p><div class="f">$$\dfrac12 + \dfrac13 - \left(-\dfrac16\right) = \dfrac36 + \dfrac26 + \dfrac16 = 1$$</div></li><li><p><span class="kz">Демек $a^1 = a$.</span><span class="ru">Значит, $a^1 = a$.</span></p><div class="f">$$a$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Түбір таңбасының алдына көбейткіш шығар: $\sqrt{98}$</span><span class="ru">Вынесите множитель из-под корня: $\sqrt{98}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$49\sqrt{2}$</li><li>$2\sqrt{7}$</li><li>$7\sqrt{14}$</li><li>$7\sqrt{2}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астындағы санды «толық квадрат × қалғаны» етіп жазамыз.</span><span class="ru">Записываем число под корнем как «полный квадрат × остаток».</span></p><div class="f">$$98 = 49 \cdot 2$$</div></li><li><p><span class="kz">$\sqrt{49} = 7$ түбірден шығады.</span><span class="ru">$\sqrt{49} = 7$ выходит из-под корня.</span></p><div class="f">$$\sqrt{98} = 7\sqrt{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Көбейткішті түбір астына енгіз: $3\sqrt{2}$</span><span class="ru">Внесите множитель под корень: $3\sqrt{2}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\sqrt{12}$</li><li>$\sqrt{11}$</li><li>$\sqrt{18}$</li><li>$\sqrt{6}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астына кіргенде сан квадратқа айналады.</span><span class="ru">Под корнем число превращается в квадрат.</span></p><div class="f">$$3 = \sqrt{9}$$</div></li><li><p><span class="kz">Біріктіреміз.</span><span class="ru">Объединяем.</span></p><div class="f">$$\sqrt{9 \cdot 2} = \sqrt{18}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $(\sqrt{6} - \sqrt{7})(\sqrt{6} + \sqrt{7})$</span><span class="ru">Вычислите: $(\sqrt{6} - \sqrt{7})(\sqrt{6} + \sqrt{7})$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-13$</li><li>$1$</li><li>$-1$</li><li>$13$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұл квадраттар айырмасы: $(m - n)(m + n) = m^2 - n^2$.</span><span class="ru">Это разность квадратов: $(m - n)(m + n) = m^2 - n^2$.</span></p><div class="f">$$(\sqrt{6})^2 - (\sqrt{7})^2 = 6 - 7 = -1$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Түбір таңбасының алдына көбейткіш шығар: $\sqrt{18}$</span><span class="ru">Вынесите множитель из-под корня: $\sqrt{18}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$3\sqrt{6}$</li><li>$9\sqrt{2}$</li><li>$3\sqrt{2}$</li><li>$2\sqrt{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астындағы санды «толық квадрат × қалғаны» етіп жазамыз.</span><span class="ru">Записываем число под корнем как «полный квадрат × остаток».</span></p><div class="f">$$18 = 9 \cdot 2$$</div></li><li><p><span class="kz">$\sqrt{9} = 3$ түбірден шығады.</span><span class="ru">$\sqrt{9} = 3$ выходит из-под корня.</span></p><div class="f">$$\sqrt{18} = 3\sqrt{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Көбейткішті түбір астына енгіз: $3\sqrt{7}$</span><span class="ru">Внесите множитель под корень: $3\sqrt{7}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\sqrt{147}$</li><li>$\sqrt{21}$</li><li>$\sqrt{63}$</li><li>$\sqrt{16}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астына кіргенде сан квадратқа айналады.</span><span class="ru">Под корнем число превращается в квадрат.</span></p><div class="f">$$3 = \sqrt{9}$$</div></li><li><p><span class="kz">Біріктіреміз.</span><span class="ru">Объединяем.</span></p><div class="f">$$\sqrt{9 \cdot 7} = \sqrt{63}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Есепте: $(\sqrt{5} - \sqrt{10})(\sqrt{5} + \sqrt{10})$</span><span class="ru">Вычислите: $(\sqrt{5} - \sqrt{10})(\sqrt{5} + \sqrt{10})$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$-5$</li><li>$-75$</li><li>$15$</li><li>$5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бұл квадраттар айырмасы: $(m - n)(m + n) = m^2 - n^2$.</span><span class="ru">Это разность квадратов: $(m - n)(m + n) = m^2 - n^2$.</span></p><div class="f">$$(\sqrt{5})^2 - (\sqrt{10})^2 = 5 - 10 = -5$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Есепте: $27^{-\frac{2}{3}}$</span><span class="ru">Вычислите: $27^{-\frac{2}{3}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-9$</li><li>$9$</li><li>$3$</li><li>$\dfrac{1}{9}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшек дәреже: бөлімі ($3$) — түбір, алымы ($2$) — дәреже. Алдымен түбір.</span><span class="ru">Дробная степень: знаменатель ($3$) — корень, числитель ($2$) — степень. Сначала корень.</span></p><div class="f">$$\sqrt[3]{27} = 3$$</div></li><li><p><span class="kz">Сосын дәреже.</span><span class="ru">Потом степень.</span></p><div class="f">$$3^2 = 9$$</div></li><li><p><span class="kz">Теріс дәреже — бөлшектің астына жібереді.</span><span class="ru">Отрицательная степень отправляет в знаменатель.</span></p><div class="f">$$27^{-\frac{2}{3}} = \dfrac{1}{9}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Бөлімдегі иррационалдықтан құтыл: $\dfrac{12}{\sqrt{7}}$</span><span class="ru">Избавьтесь от иррациональности: $\dfrac{12}{\sqrt{7}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{12\sqrt{7}}{49}$</li><li>$\dfrac{12\sqrt{7}}{7}$</li><li>$12\sqrt{7}$</li><li>$\dfrac{\sqrt{7}}{12}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алым мен бөлімді $\sqrt{7}$-ге көбейтеміз; бөлімде $\sqrt{7} \cdot \sqrt{7} = 7$.</span><span class="ru">Умножаем числитель и знаменатель на $\sqrt{7}$; в знаменателе $\sqrt{7} \cdot \sqrt{7} = 7$.</span></p><div class="f">$$\dfrac{12\sqrt{7}}{7}$$</div></li><li><p><span class="kz">Мүмкін болса қысқартамыз.</span><span class="ru">Сокращаем, если можно.</span></p><div class="f">$$\dfrac{12\sqrt{7}}{7}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Бөлшекті қысқарт: $\dfrac{x - 4}{\sqrt x + 2}$</span><span class="ru">Сократите дробь: $\dfrac{x - 4}{\sqrt x + 2}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\sqrt x - 2$</li><li>$\sqrt x + 2$</li><li>$\sqrt x - 4$</li><li>$x - 2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алымды квадраттар айырмасы етіп жазамыз: $x = (\sqrt x)^2$, $4 = 2^2$.</span><span class="ru">Записываем числитель как разность квадратов: $x = (\sqrt x)^2$, $4 = 2^2$.</span></p><div class="f">$$x - 4 = (\sqrt x - 2)(\sqrt x + 2)$$</div></li><li><p><span class="kz">Бөліммен бірдей жақшаны қысқартамыз.</span><span class="ru">Сокращаем скобку, совпадающую со знаменателем.</span></p><div class="f">$$\sqrt x - 2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Есепте: $64^{-\frac{2}{3}}$</span><span class="ru">Вычислите: $64^{-\frac{2}{3}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-16$</li><li>$4$</li><li>$\dfrac{1}{16}$</li><li>$16$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлшек дәреже: бөлімі ($3$) — түбір, алымы ($2$) — дәреже. Алдымен түбір.</span><span class="ru">Дробная степень: знаменатель ($3$) — корень, числитель ($2$) — степень. Сначала корень.</span></p><div class="f">$$\sqrt[3]{64} = 4$$</div></li><li><p><span class="kz">Сосын дәреже.</span><span class="ru">Потом степень.</span></p><div class="f">$$4^2 = 16$$</div></li><li><p><span class="kz">Теріс дәреже — бөлшектің астына жібереді.</span><span class="ru">Отрицательная степень отправляет в знаменатель.</span></p><div class="f">$$64^{-\frac{2}{3}} = \dfrac{1}{16}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Бөлімдегі иррационалдықтан құтыл: $\dfrac{3}{\sqrt{6}}$</span><span class="ru">Избавьтесь от иррациональности: $\dfrac{3}{\sqrt{6}}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\dfrac{\sqrt{6}}{2}$</li><li>$3\sqrt{6}$</li><li>$\dfrac{\sqrt{6}}{3}$</li><li>$\dfrac{\sqrt{6}}{12}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алым мен бөлімді $\sqrt{6}$-ге көбейтеміз; бөлімде $\sqrt{6} \cdot \sqrt{6} = 6$.</span><span class="ru">Умножаем числитель и знаменатель на $\sqrt{6}$; в знаменателе $\sqrt{6} \cdot \sqrt{6} = 6$.</span></p><div class="f">$$\dfrac{3\sqrt{6}}{6}$$</div></li><li><p><span class="kz">Мүмкін болса қысқартамыз.</span><span class="ru">Сокращаем, если можно.</span></p><div class="f">$$\dfrac{\sqrt{6}}{2}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Бөлімдегі иррационалдықтан құтыл: $\dfrac{21}{\sqrt{10} - \sqrt{3}}$</span><span class="ru">Избавьтесь от иррациональности: $\dfrac{21}{\sqrt{10} - \sqrt{3}}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$3\sqrt{10} - 3\sqrt{3}$</li><li>$\dfrac{21\sqrt{10}}{13} + \dfrac{21\sqrt{3}}{13}$</li><li>$21\sqrt{10} + 21\sqrt{3}$</li><li>$3\sqrt{10} + 3\sqrt{3}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлімнің «серігіне» көбейтеміз: $\sqrt{10} - \sqrt{3}$ үшін ол $\sqrt{10} + \sqrt{3}$.</span><span class="ru">Умножаем на «напарника» знаменателя: для $\sqrt{10} - \sqrt{3}$ это $\sqrt{10} + \sqrt{3}$.</span></p></li><li><p><span class="kz">Бөлімде квадраттар айырмасы — түбірлер жоғалады.</span><span class="ru">В знаменателе разность квадратов — корни исчезают.</span></p><div class="f">$$(\sqrt{10} - \sqrt{3})(\sqrt{10} + \sqrt{3}) = 10 - 3 = 7$$</div></li><li><p><span class="kz">$21$-ны $7$-ге қысқартамыз.</span><span class="ru">Сокращаем $21$ на $7$.</span></p><div class="f">$$3\sqrt{10} + 3\sqrt{3}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Ықшамда ($a > 0$): $\dfrac{a^{\frac{1}{2}} \cdot a^{\frac{2}{3}}}{a^{-\frac{1}{6}}}$</span><span class="ru">Упростите ($a > 0$): $\dfrac{a^{\frac{1}{2}} \cdot a^{\frac{2}{3}}}{a^{-\frac{1}{6}}}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$a^{\frac{7}{6}}$</li><li>$a^{-2}$</li><li>$a^{\frac{4}{3}}$</li><li>$a$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көбейткенде көрсеткіштер қосылады, бөлгенде — азаяды.</span><span class="ru">При умножении показатели складываются, при делении — вычитаются.</span></p><div class="f">$$\dfrac{1}{2} + \dfrac{2}{3} - \left(-\dfrac{1}{6}\right) = \dfrac{4}{3}$$</div></li><li><p><span class="kz">Нәтиже:</span><span class="ru">Итог:</span></p><div class="f">$$a^{\frac{4}{3}}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Бөлімдегі иррационалдықтан құтыл: $\dfrac{18}{\sqrt{11} - \sqrt{5}}$</span><span class="ru">Избавьтесь от иррациональности: $\dfrac{18}{\sqrt{11} - \sqrt{5}}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$18\sqrt{11} + 18\sqrt{5}$</li><li>$3\sqrt{11} + 3\sqrt{5}$</li><li>$\dfrac{9\sqrt{11}}{8} + \dfrac{9\sqrt{5}}{8}$</li><li>$3\sqrt{11} - 3\sqrt{5}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бөлімнің «серігіне» көбейтеміз: $\sqrt{11} - \sqrt{5}$ үшін ол $\sqrt{11} + \sqrt{5}$.</span><span class="ru">Умножаем на «напарника» знаменателя: для $\sqrt{11} - \sqrt{5}$ это $\sqrt{11} + \sqrt{5}$.</span></p></li><li><p><span class="kz">Бөлімде квадраттар айырмасы — түбірлер жоғалады.</span><span class="ru">В знаменателе разность квадратов — корни исчезают.</span></p><div class="f">$$(\sqrt{11} - \sqrt{5})(\sqrt{11} + \sqrt{5}) = 11 - 5 = 6$$</div></li><li><p><span class="kz">$18$-ны $6$-ге қысқартамыз.</span><span class="ru">Сокращаем $18$ на $6$.</span></p><div class="f">$$3\sqrt{11} + 3\sqrt{5}$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Ықшамда ($a > 0$): $\dfrac{a^{\frac{1}{4}} \cdot a^{\frac{1}{3}}}{a^{\frac{1}{6}}}$</span><span class="ru">Упростите ($a > 0$): $\dfrac{a^{\frac{1}{4}} \cdot a^{\frac{1}{3}}}{a^{\frac{1}{6}}}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$a^{\frac{1}{2}}$</li><li>$a^{\frac{3}{4}}$</li><li>$a^{\frac{7}{12}}$</li><li>$a^{\frac{5}{12}}$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Көбейткенде көрсеткіштер қосылады, бөлгенде — азаяды.</span><span class="ru">При умножении показатели складываются, при делении — вычитаются.</span></p><div class="f">$$\dfrac{1}{4} + \dfrac{1}{3} - \dfrac{1}{6} = \dfrac{5}{12}$$</div></li><li><p><span class="kz">Нәтиже:</span><span class="ru">Итог:</span></p><div class="f">$$a^{\frac{5}{12}}$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Әбылқасымова А.Е., Алгебра және анализ бастамалары, 11 сынып ЖМБ — §10–11.</span>
+  <span class="ru">Әбылқасымова А.Е., Алгебра и начала анализа, 11 класс ЕМН — §10–11.</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

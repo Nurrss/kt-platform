@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Учебник для самоподготовки к ЕНТ лежит статикой в public/study. Короткий адрес /study
+  // ведём на index.html здесь: redirects срабатывают раньше proxy, который добавил бы язык в адрес.
+  redirects() {
+    return [{ source: "/study", destination: "/study/index.html", permanent: false }];
+  },
   rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
   },

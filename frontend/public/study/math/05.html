@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="05">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> дәреже ережелері және қысқаша көбейту формулалары (<a href="00.html">00-тақырып</a>, 3 және 5-бөлімдер).</p>
+  <p class="ru"><b>Сначала вспомни:</b> правила степеней и формулы сокращённого умножения (<a href="00.html">тема 00</a>, разделы 3 и 5).</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: дүкендегі себет</span><span class="ru">Пример из жизни: корзина в магазине</span></div>
+  <p class="kz">Себетте 3 алма бар, тағы 2 алма салдың — 5 алма. Ал 3 алма мен 2 алмұртты «5 алмалмұрт» деп қосуға болмайды. Алгебрада да солай: $3x^2y + 2x^2y = 5x^2y$ — бұлар <b>ұқсас мүшелер</b> («бір жеміс»), ал $3x^2y + 2xy^2$ — әртүрлі «жемістер», олар қосылмайды.</p>
+  <p class="ru">В корзине 3 яблока, положил ещё 2 — стало 5 яблок. Но 3 яблока и 2 груши нельзя сложить в «5 яблогруш». В алгебре так же: $3x^2y + 2x^2y = 5x^2y$ — это <b>подобные члены</b> («один фрукт»), а $3x^2y + 2xy^2$ — разные «фрукты», они не складываются.</p>
+</div>
+<ol class="steps kz">
+  <li><b>Бірмүше</b> — сан мен әріптердің көбейтіндісі: $5x^2y^3$. Оның <b>дәрежесі</b> — әріптерді санау: $x^2y^3 = x \cdot x \cdot y \cdot y \cdot y$, 5 әріп, дәрежесі 5. Сан (5) есептелмейді.</li>
+  <li><b>Көпмүше</b> — бірмүшелердің қосындысы. <b>Стандарт түрге келтіру</b> = жақшаларды аш, көбейт, ұқсас мүшелерді біріктір.</li>
+  <li><b>Біртекті</b> көпмүшеде барлық мүшенің «өлшемі» (дәрежесі) бірдей: $x^2 + 5xy - y^2$ — үшеуі де 2-дәрежелі.</li>
+  <li><b>Симметриялы</b> көпмүше — $x$ пен $y$-ті орындарымен ауыстырсаң, өзгермейді, айнадағы бет сияқты: $x^2 + y^2 \to y^2 + x^2$ — сол көпмүше.</li>
+</ol>
+<ol class="steps ru">
+  <li><b>Одночлен</b> — произведение числа и букв: $5x^2y^3$. Его <b>степень</b> — посчитай буквы: $x^2y^3 = x \cdot x \cdot y \cdot y \cdot y$, 5 букв, степень 5. Число (5) не считается.</li>
+  <li><b>Многочлен</b> — сумма одночленов. <b>Привести к стандартному виду</b> = раскрыть скобки, перемножить, сложить подобные.</li>
+  <li>В <b>однородном</b> многочлене у всех членов одинаковый «размер» (степень): $x^2 + 5xy - y^2$ — все три второй степени.</li>
+  <li><b>Симметрический</b> многочлен не меняется, если поменять $x$ и $y$ местами, как лицо в зеркале: $x^2 + y^2 \to y^2 + x^2$ — тот же многочлен.</li>
+</ol>
+<p class="kz"><b>Басты айла.</b> Симметриялы көпмүшені $x + y$ және $xy$ арқылы өрнектеуге болады. Қайдан шығады? $(x + y)^2 = x^2 + 2xy + y^2$, демек $x^2 + y^2 = (x + y)^2 - 2xy$. Мысалы, $x + y = 5$, $xy = 3$ болса, $x$ пен $y$-ті таппай-ақ: $x^2 + y^2 = 25 - 6 = 19$.</p>
+<p class="ru"><b>Главный приём.</b> Симметрический многочлен можно выразить через $x + y$ и $xy$. Откуда это? $(x + y)^2 = x^2 + 2xy + y^2$, значит $x^2 + y^2 = (x + y)^2 - 2xy$. Например, если $x + y = 5$, $xy = 3$, то без нахождения $x$ и $y$: $x^2 + y^2 = 25 - 6 = 19$.</p>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $7xy^2z^3$ <span class="kz">дәрежесі?</span><span class="ru">— степень?</span>
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div>$1 + 2 + 3 = 6$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p><b>Бірмүше</b> — сандар мен айнымалылардың көбейтіндісі, мысалы $-3x^2y^3z$. Бірмүшенің <b>дәрежесі</b> — барлық айнымалылар дәрежелерінің қосындысы: $2 + 3 + 1 = 6$.</p>
+  <p><b>Көпмүше</b> — бірмүшелердің қосындысы. Ұқсас мүшелерді біріктіріп, әр мүшені стандарт түрге келтірсек, көпмүше <b>стандарт түрде</b> жазылады. Көпмүшенің дәрежесі — оның мүшелерінің ең үлкен дәрежесі.</p>
+  <p><b>Біртекті көпмүше</b> — барлық мүшелерінің дәрежесі бірдей көпмүше: $x^2 + 3xy - y^2$ (барлығы 2-дәрежелі).</p>
+  <p><b>Симметриялы көпмүше</b> — $x$ пен $y$-тің орнын ауыстырғанда өзгермейтін көпмүше: $x^2y + xy^2$, $x^2 + y^2$. Кез келген симметриялы көпмүшені $x + y$ және $xy$ арқылы өрнектеуге болады.</p>
+</div>
+<div class="ru">
+  <p><b>Одночлен</b> — произведение чисел и переменных, например $-3x^2y^3z$. <b>Степень</b> одночлена — сумма степеней всех переменных: $2 + 3 + 1 = 6$.</p>
+  <p><b>Многочлен</b> — сумма одночленов. Если привести подобные и записать каждый член в стандартном виде, получится <b>стандартный вид</b> многочлена. Степень многочлена — наибольшая из степеней его членов.</p>
+  <p><b>Однородный многочлен</b> — все члены одной степени: $x^2 + 3xy - y^2$ (все второй степени).</p>
+  <p><b>Симметрический многочлен</b> не меняется при перестановке $x$ и $y$: $x^2y + xy^2$, $x^2 + y^2$. Любой симметрический многочлен выражается через $x + y$ и $xy$.</p>
+</div>
+
+<div class="card formulas">
+  <ul>
+    <li>$(a \pm b)^2 = a^2 \pm 2ab + b^2$, $\quad a^2 - b^2 = (a - b)(a + b)$</li>
+    <li>$(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$</li>
+    <li>$a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)$</li>
+    <li><span class="kz">Белгілеу:</span><span class="ru">Обозначения:</span> $\sigma_1 = x + y$, $\ \sigma_2 = xy$</li>
+    <li>$x^2 + y^2 = \sigma_1^2 - 2\sigma_2$</li>
+    <li>$x^3 + y^3 = \sigma_1^3 - 3\sigma_1\sigma_2$</li>
+    <li>$(x - y)^2 = \sigma_1^2 - 4\sigma_2$</li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> <span class="kz">Стандарт түрге келтір:</span><span class="ru">Приведите к стандартному виду:</span> $4x^3y^2 - x(3x^2y^2 - 2xy)$</div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен жақшаны ашамыз: жақша алдындағы $-x$-ті ішіндегі әр мүшеге көбейтеміз. Таңбаларды абайла: минус × минус = плюс.</span><span class="ru">Сначала раскрываем скобки: умножаем $-x$ перед скобкой на каждый член внутри. Следи за знаками: минус × минус = плюс.</span></p><div class="f">$$-x \cdot 3x^2y^2 = -3x^3y^2, \qquad -x \cdot (-2xy) = +2x^2y$$</div></li><li><p><span class="kz">Енді барлық өрнекті жазамыз.</span><span class="ru">Теперь записываем всё выражение.</span></p><div class="f">$$4x^3y^2 - 3x^3y^2 + 2x^2y$$</div></li><li><p><span class="kz">Ұқсас мүшелер — әріптері мен дәрежелері бірдей: $4x^3y^2$ және $-3x^3y^2$. Оларды қосамыз: $4 - 3 = 1$.</span><span class="ru">Подобные члены — с одинаковыми буквами и степенями: $4x^3y^2$ и $-3x^3y^2$. Складываем: $4 - 3 = 1$.</span></p><div class="f">$$x^3y^2 + 2x^2y$$</div></li><li><p><span class="kz">Дәрежесі: бірінші мүшеде $3 + 2 = 5$, екіншіде $2 + 1 = 3$. Ең үлкені — 5.</span><span class="ru">Степень: у первого члена $3 + 2 = 5$, у второго $2 + 1 = 3$. Наибольшая — 5.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x^3y^2 + 2x^2y$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $x + y = 5$, $xy = 3$. <span class="kz">Табу керек:</span><span class="ru">Найти:</span> $x^2 + y^2$, $x^3 + y^3$</div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">$x^2 + y^2$-ты табу үшін $(x + y)^2$ формуласын еске түсіреміз. Одан $2xy$-ті азайтсақ, керегі қалады.</span><span class="ru">Чтобы найти $x^2 + y^2$, вспомним формулу $(x + y)^2$. Если вычесть из неё $2xy$, останется то, что нужно.</span></p><div class="f">$$(x + y)^2 = x^2 + 2xy + y^2 \;\Rightarrow\; x^2 + y^2 = (x + y)^2 - 2xy$$</div></li><li><p><span class="kz">Сандарды қоямыз.</span><span class="ru">Подставляем числа.</span></p><div class="f">$$x^2 + y^2 = 5^2 - 2 \cdot 3 = 25 - 6 = 19$$</div></li><li><p><span class="kz">$x^3 + y^3$ үшін дайын формула бар.</span><span class="ru">Для $x^3 + y^3$ есть готовая формула.</span></p><div class="f">$$x^3 + y^3 = (x + y)^3 - 3xy(x + y)$$</div></li><li><p><span class="kz">Сандарды қоямыз.</span><span class="ru">Подставляем числа.</span></p><div class="f">$$5^3 - 3 \cdot 3 \cdot 5 = 125 - 45 = 80$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $19;\ 80$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал (симметриялы жүйе).</span><span class="ru">Пример 3 (симметрическая система).</span> $\begin{cases} x + y = 5 \\ xy = 6 \end{cases}$</div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Бізге екі санның қосындысы (5) мен көбейтіндісі (6) белгілі. Виет теоремасы: мұндай сандар $t^2 - (\text{қосынды})\,t + (\text{көбейтінді}) = 0$ теңдеуінің түбірлері.</span><span class="ru">Известны сумма (5) и произведение (6) двух чисел. Теорема Виета: такие числа — корни уравнения $t^2 - (\text{сумма})\,t + (\text{произведение}) = 0$.</span></p><div class="f">$$t^2 - 5t + 6 = 0$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$D = 25 - 24 = 1, \quad t = \dfrac{5 \pm 1}{2} = 3;\ 2$$</div></li><li><p><span class="kz">Сандар 2 және 3. $x$ пен $y$ кез келген ретпен бола алады, сондықтан екі жұп.</span><span class="ru">Числа 2 и 3. $x$ и $y$ могут быть в любом порядке, поэтому две пары.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(2; 3),\ (3; 2)$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (біртекті теңдеу).</span><span class="ru">Пример 4 (однородное уравнение).</span> $x^2 - 5xy + 6y^2 = 0$, $y \ne 0$</div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Барлық мүше 2-дәрежелі — бұл біртекті теңдеу. Айла: екі жақты $y^2$-қа бөлеміз ($y \ne 0$).</span><span class="ru">Все члены второй степени — это однородное уравнение. Приём: делим обе части на $y^2$ ($y \ne 0$).</span></p><div class="f">$$\dfrac{x^2}{y^2} - 5\dfrac{x}{y} + 6 = 0$$</div></li><li><p><span class="kz">$t = \dfrac{x}{y}$ деп белгілейміз — кәдімгі квадрат теңдеу шығады.</span><span class="ru">Обозначим $t = \dfrac{x}{y}$ — получится обычное квадратное уравнение.</span></p><div class="f">$$t^2 - 5t + 6 = 0 \;\Rightarrow\; t = 2;\ 3$$</div></li><li><p><span class="kz">Кері ауыстырамыз.</span><span class="ru">Делаем обратную замену.</span></p><div class="f">$$\dfrac{x}{y} = 2 \Rightarrow x = 2y; \qquad \dfrac{x}{y} = 3 \Rightarrow x = 3y$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $x = 2y;\ x = 3y$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Бірмүшенің дәрежесін анықтағанда сандық коэффициентті ескеру: $-3x^2y$ дәрежесі 3, ал $-3$ емес.</li>
+    <li>Жақшаны ашқанда таңбаны ауыстыруды ұмыту: $-x(3x - 2) = -3x^2 + 2x$.</li>
+    <li>$x^2 + y^2 = (x + y)^2$ деп жазу. $-2xy$ ұмытылады.</li>
+  </ul>
+  <ul class="ru">
+    <li>Учитывают коэффициент при определении степени: степень $-3x^2y$ равна 3, а не $-3$.</li>
+    <li>Забывают поменять знак при раскрытии скобок: $-x(3x - 2) = -3x^2 + 2x$.</li>
+    <li>Пишут $x^2 + y^2 = (x + y)^2$, теряя $-2xy$.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$3ab + 5ab - ab$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Үшеуі де бірдей «жеміс» — $ab$. Тек сандарын қосамыз ($-ab$ дегеніміз $-1 \cdot ab$).</span><span class="ru">Все три — один и тот же «фрукт» $ab$. Складываем только числа ($-ab$ — это $-1 \cdot ab$).</span></p><div class="f">$$(3 + 5 - 1)\,ab = 7ab$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $7ab$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div><span class="kz">Көпмүшенің дәрежесі:</span><span class="ru">Степень многочлена:</span> $x^3y + 2x^2y^2 - y^5$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің дәрежесін табамыз: әріптердің дәреже көрсеткіштерін қосамыз.</span><span class="ru">Находим степень каждого члена: складываем показатели всех букв.</span></p><div class="f">$$x^3y: 3 + 1 = 4; \quad 2x^2y^2: 2 + 2 = 4; \quad y^5: 5$$</div></li><li><p><span class="kz">Көпмүшенің дәрежесі — ең үлкені.</span><span class="ru">Степень многочлена — наибольшая из них.</span></p><div class="f">$$\max(4; 4; 5) = 5$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $5$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div><span class="kz">Стандарт түрге келтір:</span><span class="ru">Приведите к стандартному виду:</span> $2x(x - 3y) + 6xy$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Жақшаны ашамыз: $2x$-ті ішіндегі әр мүшеге көбейтеміз.</span><span class="ru">Раскрываем скобки: умножаем $2x$ на каждый член внутри.</span></p><div class="f">$$2x \cdot x - 2x \cdot 3y = 2x^2 - 6xy$$</div></li><li><p><span class="kz">Барлығын жазып, ұқсас мүшелерді біріктіреміз: $-6xy + 6xy = 0$.</span><span class="ru">Записываем всё и складываем подобные: $-6xy + 6xy = 0$.</span></p><div class="f">$$2x^2 - 6xy + 6xy = 2x^2$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $2x^2$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div><span class="kz">$x^3 + y^3$ біртекті ме? Симметриялы ма?</span><span class="ru">$x^3 + y^3$ однородный? Симметрический?</span><span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Біртектілік: екі мүшенің де дәрежесі 3 — бірдей. Демек біртекті.</span><span class="ru">Однородность: у обоих членов степень 3 — одинаковая. Значит, однородный.</span></p></li><li><p><span class="kz">Симметриялылық: $x$ пен $y$-ті ауыстырсақ, $y^3 + x^3$ шығады — бұл сол көпмүше. Демек симметриялы.</span><span class="ru">Симметричность: поменяем $x$ и $y$ — получим $y^3 + x^3$, это тот же многочлен. Значит, симметрический.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b> <span class="kz">иә, иә</span><span class="ru">да, да</span></div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$x + y = 6$, $xy = 5$. $\ x^2 + y^2 = ?$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Формула:</span><span class="ru">Формула:</span></p><div class="f">$$x^2 + y^2 = (x + y)^2 - 2xy$$</div></li><li><p><span class="kz">Қоямыз.</span><span class="ru">Подставляем.</span></p><div class="f">$$6^2 - 2 \cdot 5 = 36 - 10 = 26$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $26$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$x + y = 2$, $xy = -3$. $\ x^3 + y^3 = ?$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Формула:</span><span class="ru">Формула:</span></p><div class="f">$$x^3 + y^3 = (x + y)^3 - 3xy(x + y)$$</div></li><li><p><span class="kz">Қоямыз. Абайла: $xy$ теріс, минус × минус = плюс.</span><span class="ru">Подставляем. Осторожно: $xy$ отрицательно, минус × минус = плюс.</span></p><div class="f">$$2^3 - 3 \cdot (-3) \cdot 2 = 8 + 18 = 26$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $26$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div><span class="kz">Жүйені шеш:</span><span class="ru">Решите систему:</span> $x + y = 7$, $xy = 12$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Қосындысы 7, көбейтіндісі 12. Виет бойынша теңдеу құрамыз.</span><span class="ru">Сумма 7, произведение 12. Составляем уравнение по Виету.</span></p><div class="f">$$t^2 - 7t + 12 = 0$$</div></li><li><p><span class="kz">Шешеміз.</span><span class="ru">Решаем.</span></p><div class="f">$$D = 49 - 48 = 1, \quad t = \dfrac{7 \pm 1}{2} = 4;\ 3$$</div></li><li><p><span class="kz">Сандар 3 және 4, екі ретпен.</span><span class="ru">Числа 3 и 4, в двух порядках.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $(3; 4),\ (4; 3)$</div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$-3x^2y^3z$ бірмүшесінің дәрежесі:</span><span class="ru">Степень одночлена $-3x^2y^3z$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$3$</li><li>$5$</li><li>$6$</li><li>$-3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Сан ($-3$) дәрежеге есептелмейді. Әріптердің көрсеткіштерін қосамыз; $z$-тің көрсеткіші 1.</span><span class="ru">Число ($-3$) в степень не входит. Складываем показатели букв; у $z$ показатель 1.</span></p><div class="f">$$2 + 3 + 1 = 6$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Біртекті көпмүшені тап:</span><span class="ru">Укажите однородный многочлен:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x^2 + xy - 3y^2$</li><li>$x^2 + y + 1$</li><li>$x^3 + xy$</li><li>$x^2y + y$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің дәрежесін тексереміз. $x^2 + xy - 3y^2$: $2$, $1 + 1 = 2$, $2$ — бәрі бірдей.</span><span class="ru">Проверяем степени членов. $x^2 + xy - 3y^2$: $2$, $1 + 1 = 2$, $2$ — все одинаковые.</span></p></li><li><p><span class="kz">Басқаларында дәрежелер әртүрлі, мысалы $x^2 + y + 1$: $2$, $1$, $0$.</span><span class="ru">У остальных степени разные, например $x^2 + y + 1$: $2$, $1$, $0$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Стандарт түрге келтір:</span><span class="ru">Приведите к стандартному виду:</span> $(x + 2y)(x - y) - x^2$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$-xy - 2y^2$</li><li>$xy - 2y^2$</li><li>$3xy - 2y^2$</li><li>$xy + 2y^2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаларды көбейтеміз: әр мүшені әр мүшеге.</span><span class="ru">Перемножаем скобки: каждый член на каждый.</span></p><div class="f">$$(x + 2y)(x - y) = x^2 - xy + 2xy - 2y^2 = x^2 + xy - 2y^2$$</div></li><li><p><span class="kz">$x^2$-ты азайтамыз.</span><span class="ru">Вычитаем $x^2$.</span></p><div class="f">$$x^2 + xy - 2y^2 - x^2 = xy - 2y^2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text">$x + y = 4$, $xy = 1$. <span class="kz">Табу керек:</span><span class="ru">Найдите:</span> $x^2 + y^2$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$16$</li><li>$18$</li><li>$12$</li><li>$14$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Формула $x^2 + y^2 = (x + y)^2 - 2xy$.</span><span class="ru">Формула $x^2 + y^2 = (x + y)^2 - 2xy$.</span></p><div class="f">$$4^2 - 2 \cdot 1 = 16 - 2 = 14$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Симметриялы көпмүшені тап:</span><span class="ru">Укажите симметрический многочлен:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$x^2 - y^2$</li><li>$x^3 + 2y^3$</li><li>$x^2y + xy^2$</li><li>$x - y$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x \leftrightarrow y$ ауыстырамыз: $x^2y + xy^2 \to y^2x + yx^2$ — сол көпмүше.</span><span class="ru">Меняем $x \leftrightarrow y$: $x^2y + xy^2 \to y^2x + yx^2$ — тот же многочлен.</span></p></li><li><p><span class="kz">Ал мысалы $x^2 - y^2 \to y^2 - x^2$ — таңбасы өзгерді, симметриялы емес.</span><span class="ru">А, например, $x^2 - y^2 \to y^2 - x^2$ — знак поменялся, не симметрический.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text">$x + y = 3$, $xy = -2$. <span class="kz">Табу керек:</span><span class="ru">Найдите:</span> $x^3 + y^3$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$9$</li><li>$45$</li><li>$27$</li><li>$35$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Формула $x^3 + y^3 = (x + y)^3 - 3xy(x + y)$.</span><span class="ru">Формула $x^3 + y^3 = (x + y)^3 - 3xy(x + y)$.</span></p><div class="f">$$3^3 - 3 \cdot (-2) \cdot 3 = 27 + 18 = 45$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text">$x + y = 5$, $xy = 4$. <span class="kz">Табу керек:</span><span class="ru">Найдите:</span> $(x - y)^2$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$9$</li><li>$17$</li><li>$21$</li><li>$1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$(x - y)^2 = x^2 - 2xy + y^2$. $x^2 + y^2$ орнына $(x + y)^2 - 2xy$ қойсақ:</span><span class="ru">$(x - y)^2 = x^2 - 2xy + y^2$. Если вместо $x^2 + y^2$ подставить $(x + y)^2 - 2xy$:</span></p><div class="f">$$(x - y)^2 = (x + y)^2 - 4xy$$</div></li><li><p><span class="kz">Сандарды қоямыз.</span><span class="ru">Подставляем числа.</span></p><div class="f">$$5^2 - 4 \cdot 4 = 25 - 16 = 9$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">$7xy^{2}z$ бірмүшесінің дәрежесі:</span><span class="ru">Степень одночлена $7xy^{2}z$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$4$</li><li>$7$</li><li>$2$</li><li>$5$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бірмүшенің дәрежесі — барлық әріптердің дәреже көрсеткіштерінің қосындысы. Сан (коэффициент) есептелмейді, жай әріптің көрсеткіші 1.</span><span class="ru">Степень одночлена — сумма показателей всех букв. Число (коэффициент) не считается, у буквы без степени показатель 1.</span></p><div class="f">$$1 + 2 + 1 = 4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Біртекті көпмүшені тап:</span><span class="ru">Укажите однородный многочлен:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x^2 + 5xy - 3y^2$</li><li>$xy + 3$</li><li>$x^2y + 5y$</li><li>$x^2 - 5x + y^2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Біртекті көпмүшеде барлық мүшенің дәрежесі бірдей. Әр нұсқаның мүшелерінің дәрежелерін тексереміз.</span><span class="ru">В однородном многочлене все члены одной степени. Проверяем степени членов в каждом варианте.</span></p></li><li><p><span class="kz">Тек осы көпмүшеде барлық мүшелер бір дәрежелі.</span><span class="ru">Только в этом многочлене все члены одной степени.</span></p><div class="f">$$x^2 + 5xy - 3y^2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Көпмүшенің дәрежесі: $2x^{2}y + 2xy^{2} - x^{3}y$</span><span class="ru">Степень многочлена: $2x^{2}y + 2xy^{2} - x^{3}y$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$6$</li><li>$3$</li><li>$10$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің дәрежесін табамыз.</span><span class="ru">Находим степень каждого члена.</span></p><div class="f">$$2x^{2}y: 3,\ 2xy^{2}: 3,\ -x^{3}y: 4$$</div></li><li><p><span class="kz">Көпмүшенің дәрежесі — ең үлкені.</span><span class="ru">Степень многочлена — наибольшая.</span></p><div class="f">$$4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$5x^{2}y^{4}z^{2}$ бірмүшесінің дәрежесі:</span><span class="ru">Степень одночлена $5x^{2}y^{4}z^{2}$:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$9$</li><li>$5$</li><li>$8$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Бірмүшенің дәрежесі — барлық әріптердің дәреже көрсеткіштерінің қосындысы. Сан (коэффициент) есептелмейді, жай әріптің көрсеткіші 1.</span><span class="ru">Степень одночлена — сумма показателей всех букв. Число (коэффициент) не считается, у буквы без степени показатель 1.</span></p><div class="f">$$2 + 4 + 2 = 8$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Біртекті көпмүшені тап:</span><span class="ru">Укажите однородный многочлен:</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$x^3 - 3x^2y + y^3$</li><li>$x^2 - 3x + y^2$</li><li>$x^3 + 3xy$</li><li>$xy + 1$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Біртекті көпмүшеде барлық мүшенің дәрежесі бірдей. Әр нұсқаның мүшелерінің дәрежелерін тексереміз.</span><span class="ru">В однородном многочлене все члены одной степени. Проверяем степени членов в каждом варианте.</span></p></li><li><p><span class="kz">Тек осы көпмүшеде барлық мүшелер бір дәрежелі.</span><span class="ru">Только в этом многочлене все члены одной степени.</span></p><div class="f">$$x^3 - 3x^2y + y^3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Көпмүшенің дәрежесі: $4xy^{2} - 3xy^{3} + x^{4}$</span><span class="ru">Степень многочлена: $4xy^{2} - 3xy^{3} + x^{4}$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$6$</li><li>$4$</li><li>$3$</li><li>$11$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Әр мүшенің дәрежесін табамыз.</span><span class="ru">Находим степень каждого члена.</span></p><div class="f">$$4xy^{2}: 3,\ -3xy^{3}: 4,\ x^{4}: 4$$</div></li><li><p><span class="kz">Көпмүшенің дәрежесі — ең үлкені.</span><span class="ru">Степень многочлена — наибольшая.</span></p><div class="f">$$4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Стандарт түрге келтір: $(x - y)(x - 2y) - x^2$</span><span class="ru">Приведите к стандартному виду: $(x - y)(x - 2y) - x^2$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$-3xy + 2y^2$</li><li>$xy + 2y^2$</li><li>$-3xy - 2y^2$</li><li>$x^2 - 3xy + 2y^2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаларды көбейтеміз: әр мүшені әр мүшеге.</span><span class="ru">Перемножаем скобки: каждый член на каждый.</span></p><div class="f">$$x^2 - 2xy - xy + 2y^2$$</div></li><li><p><span class="kz">Ұқсас мүшелерді қосып, $x^2$-ты азайтамыз.</span><span class="ru">Складываем подобные и вычитаем $x^2$.</span></p><div class="f">$$-3xy + 2y^2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Симметриялы көпмүшені тап:</span><span class="ru">Укажите симметрический многочлен:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$x - y$</li><li>$x^2 + 5xy + y^2$</li><li>$x^2 - y^2$</li><li>$x^3 + 5y^3$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Симметриялы көпмүше $x$ пен $y$-тің орнын ауыстырғанда өзгермейді. Әр нұсқада $x \leftrightarrow y$ ауыстырып көреміз.</span><span class="ru">Симметрический многочлен не меняется при перестановке $x$ и $y$. В каждом варианте меняем $x \leftrightarrow y$.</span></p></li><li><p><span class="kz">Бұл көпмүше ауыстырғаннан кейін сол күйінде қалады.</span><span class="ru">Этот многочлен после перестановки остаётся прежним.</span></p><div class="f">$$x^2 + 5xy + y^2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Стандарт түрге келтір: $(x + y)(x + y) - x^2$</span><span class="ru">Приведите к стандартному виду: $(x + y)(x + y) - x^2$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$y^2$</li><li>$x^2 + 2xy + y^2$</li><li>$2xy - y^2$</li><li>$2xy + y^2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Жақшаларды көбейтеміз: әр мүшені әр мүшеге.</span><span class="ru">Перемножаем скобки: каждый член на каждый.</span></p><div class="f">$$x^2 + xy + xy + y^2$$</div></li><li><p><span class="kz">Ұқсас мүшелерді қосып, $x^2$-ты азайтамыз.</span><span class="ru">Складываем подобные и вычитаем $x^2$.</span></p><div class="f">$$2xy + y^2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$x + y = 5$, $xy = -3$. $x^2 + y^2 = ?$</span><span class="ru">$x + y = 5$, $xy = -3$. $x^2 + y^2 = ?$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$19$</li><li>$28$</li><li>$31$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x$ пен $y$-ті табудың қажеті жоқ: симметриялы өрнекті $x + y$ және $xy$ арқылы жазамыз.</span><span class="ru">Находить $x$ и $y$ не нужно: записываем симметрическое выражение через $x + y$ и $xy$.</span></p><div class="f">$$x^2 + y^2 = (x + y)^2 - 2xy = 25 - 2 \cdot \left(-3\right) = 31$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Симметриялы көпмүшені тап:</span><span class="ru">Укажите симметрический многочлен:</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$x - y$</li><li>$x^2 + 2xy + y^2$</li><li>$x^3 + 2y^3$</li><li>$x^2y - xy^2$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Симметриялы көпмүше $x$ пен $y$-тің орнын ауыстырғанда өзгермейді. Әр нұсқада $x \leftrightarrow y$ ауыстырып көреміз.</span><span class="ru">Симметрический многочлен не меняется при перестановке $x$ и $y$. В каждом варианте меняем $x \leftrightarrow y$.</span></p></li><li><p><span class="kz">Бұл көпмүше ауыстырғаннан кейін сол күйінде қалады.</span><span class="ru">Этот многочлен после перестановки остаётся прежним.</span></p><div class="f">$$x^2 + 2xy + y^2$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">$x + y = 5$, $xy = -1$. $(x - y)^2 = ?$</span><span class="ru">$x + y = 5$, $xy = -1$. $(x - y)^2 = ?$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$27$</li><li>$29$</li><li>$21$</li><li>$25$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x$ пен $y$-ті табудың қажеті жоқ: симметриялы өрнекті $x + y$ және $xy$ арқылы жазамыз.</span><span class="ru">Находить $x$ и $y$ не нужно: записываем симметрическое выражение через $x + y$ и $xy$.</span></p><div class="f">$$(x - y)^2 = (x + y)^2 - 4xy = 25 - 4 \cdot \left(-1\right) = 29$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Жүйені шеш: $x + y = 1$, $xy = -6$</span><span class="ru">Решите систему: $x + y = 1$, $xy = -6$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(2; -3),\ (-3; 2)$</li><li>$(-2; -3),\ (-3; -2)$</li><li>$(-1; 2),\ (2; -1)$</li><li>$(-2; 3),\ (3; -2)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қосындысы мен көбейтіндісі белгілі сандар — Виет бойынша квадрат теңдеудің түбірлері.</span><span class="ru">Числа с известной суммой и произведением — корни квадратного уравнения по Виету.</span></p><div class="f">$$t^2 - t - 6 = 0$$</div></li><li><p><span class="kz">Түбірлерін табамыз; $x$ пен $y$ кез келген ретпен.</span><span class="ru">Находим корни; $x$ и $y$ в любом порядке.</span></p><div class="f">$$t_1 = -2,\ t_2 = 3$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңдеу ($y \ne 0$): $x^2 - xy - 20y^2 = 0$</span><span class="ru">Уравнение ($y \ne 0$): $x^2 - xy - 20y^2 = 0$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$x = -4y;\ x = 5y$</li><li>$x = y;\ x = -20y$</li><li>$x = 4y;\ x = -5y$</li><li>$x = -4y;\ x = -5y$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Барлық мүше 2-дәрежелі — біртекті теңдеу. Екі жақты $y^2$-қа бөліп, $t = \dfrac{x}{y}$ деп белгілейміз.</span><span class="ru">Все члены второй степени — однородное уравнение. Делим на $y^2$ и обозначаем $t = \dfrac{x}{y}$.</span></p><div class="f">$$t^2 - t - 20 = 0$$</div></li><li><p><span class="kz">Түбірлері (Виет).</span><span class="ru">Корни (Виет).</span></p><div class="f">$$t = -4;\ t = 5$$</div></li><li><p><span class="kz">Кері ауыстырамыз: $x = ty$.</span><span class="ru">Обратная замена: $x = ty$.</span></p><div class="f">$$x = -4y;\ x = 5y$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">$x + y = 4$, $xy = -1$. $\dfracx + \dfrac1y = ?$</span><span class="ru">$x + y = 4$, $xy = -1$. $\dfracx + \dfrac1y = ?$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$-\dfrac{1}{4}$</li><li>$-16$</li><li>$-4$</li><li>$4$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$x$ пен $y$-ті табудың қажеті жоқ: симметриялы өрнекті $x + y$ және $xy$ арқылы жазамыз.</span><span class="ru">Находить $x$ и $y$ не нужно: записываем симметрическое выражение через $x + y$ и $xy$.</span></p><div class="f">$$\dfracx + \dfrac1y = \dfrac{x + y}{xy} = \dfrac{4}{-1} = -4$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Жүйені шеш: $x + y = -6$, $xy = 8$</span><span class="ru">Решите систему: $x + y = -6$, $xy = 8$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$(4; 2),\ (2; 4)$</li><li>$(-4; -2),\ (-2; -4)$</li><li>$(-3; -3),\ (-3; -3)$</li><li>$(-4; 2),\ (2; -4)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Қосындысы мен көбейтіндісі белгілі сандар — Виет бойынша квадрат теңдеудің түбірлері.</span><span class="ru">Числа с известной суммой и произведением — корни квадратного уравнения по Виету.</span></p><div class="f">$$t^2 + 6t + 8 = 0$$</div></li><li><p><span class="kz">Түбірлерін табамыз; $x$ пен $y$ кез келген ретпен.</span><span class="ru">Находим корни; $x$ и $y$ в любом порядке.</span></p><div class="f">$$t_1 = -4,\ t_2 = -2$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ — «Көпмүшелер» тарауы.</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН — глава «Многочлены».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>

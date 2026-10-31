@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 — ҰБТ: Математика</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body data-chapter="04">
+<main>
+
+<!-- beginner -->
+<h2 data-icon="flag"><span class="kz">1. Қарапайым тілмен</span><span class="ru">1. Простыми словами</span></h2>
+<div class="card simple">
+  <p class="kz"><b>Алдымен еске түсір:</b> қарапайым тригонометриялық теңдеулер (<a href="03.html">03-тақырып</a>) және аралықтарды жазу (<a href="00.html">00-тақырып</a>, 6-бөлім). Теңсіздік = теңдеу + «қай жақ?» деген сұрақ.</p>
+  <p class="ru"><b>Сначала вспомни:</b> простейшие тригонометрические уравнения (<a href="03.html">тема 03</a>) и запись промежутков (<a href="00.html">тема 00</a>, раздел 6). Неравенство = уравнение + вопрос «с какой стороны?».</p>
+</div>
+<div class="card analogy">
+  <div class="title"><span class="kz">Өмірден мысал: тағы да шолу дөңгелегі</span><span class="ru">Пример из жизни: снова колесо обозрения</span></div>
+  <p class="kz">Кабина жартылай биіктіктен <b>жоғары</b> қашан болады? Бір сәтте емес — айналымның <b>бір бөлігінде</b>: көтеріліп, жартылай биіктікті өткен сәттен бастап, түсіп келе жатқанда сол биіктікке жеткенге дейін. Демек жауап — <b>аралық</b>, және ол әр айналымда қайталанады.</p>
+  <p class="ru">Когда кабинка <b>выше</b> половины высоты? Не в один момент, а на <b>части</b> оборота: с момента, когда она поднялась выше половины, и до момента, когда при спуске снова оказалась на этой высоте. Значит, ответ — <b>промежуток</b>, и он повторяется на каждом обороте.</p>
+</div>
+<p class="kz">$\sin x > \dfrac12$ теңсіздігін шешейік:</p>
+<p class="ru">Решим неравенство $\sin x > \dfrac12$:</p>
+<ol class="steps kz">
+  <li>Алдымен <b>теңдеуді</b> шешеміз: $\sin x = \dfrac12$. Шеңберде екі нүкте: $\dfrac{\pi}{6}$ және $\dfrac{5\pi}{6}$. Бұлар — «шекаралар».</li>
+  <li>Синус — биіктік. «$> \dfrac12$» дегеніміз — $y = \dfrac12$ сызығынан <b>жоғары</b> жатқан доға.</li>
+  <li>Доғаны сағат тіліне қарсы жүріп жазамыз: кіші саннан үлкенге. $\dfrac{\pi}{6}$-ден $\dfrac{5\pi}{6}$-ге дейін.</li>
+  <li>Екі шетке де $2\pi n$ қосамыз. Таңба қатаң ($>$), сондықтан жақша дөңгелек: $\left(\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right)$.</li>
+</ol>
+<ol class="steps ru">
+  <li>Сначала решаем <b>уравнение</b>: $\sin x = \dfrac12$. На окружности две точки: $\dfrac{\pi}{6}$ и $\dfrac{5\pi}{6}$. Это «границы».</li>
+  <li>Синус — высота. «$> \dfrac12$» — это дуга <b>выше</b> линии $y = \dfrac12$.</li>
+  <li>Записываем дугу, двигаясь против часовой стрелки: от меньшего числа к большему. От $\dfrac{\pi}{6}$ до $\dfrac{5\pi}{6}$.</li>
+  <li>К обоим концам добавляем $2\pi n$. Знак строгий ($>$), поэтому скобки круглые: $\left(\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right)$.</li>
+</ol>
+<p class="kz"><b>Косинус</b> — көлденең орын: «$\cos x > a$» — тік сызықтан <b>оң жақтағы</b> доға, ол $-\arccos a$-дан $\arccos a$-ға дейін (төменнен жоғары қарай). «$\cos x < a$» — <b>сол жақтағы</b> доға, $\arccos a$-дан $2\pi - \arccos a$-ға дейін.</p>
+<p class="ru"><b>Косинус</b> — положение по горизонтали: «$\cos x > a$» — дуга <b>правее</b> вертикальной линии, от $-\arccos a$ до $\arccos a$ (снизу вверх). «$\cos x < a$» — дуга <b>левее</b>, от $\arccos a$ до $2\pi - \arccos a$.</p>
+<div class="card note">
+  <div class="title"><span class="kz">Ең басты ереже</span><span class="ru">Главное правило</span></div>
+  <p class="kz">Аралықтың сол жақ шеті әрқашан оң жағынан <b>кіші</b> болуы керек. Егер $\left(\dfrac{\pi}{3}; -\dfrac{\pi}{3}\right)$ шықса — қате, сол шетті $-\dfrac{\pi}{3}$ деп жаз.</p>
+  <p class="ru">Левый конец промежутка всегда должен быть <b>меньше</b> правого. Если получилось $\left(\dfrac{\pi}{3}; -\dfrac{\pi}{3}\right)$ — это ошибка, левый конец пиши $-\dfrac{\pi}{3}$.</p>
+</div>
+<div class="mini"><span class="kz">Кішкене сұрақ:</span><span class="ru">Маленький вопрос:</span> $\cos x > 0$
+  <details><summary><span class="kz">Жауабы</span><span class="ru">Ответ</span></summary><div><span class="kz">Шеңбердің оң жақ жартысы:</span><span class="ru">Правая половина окружности:</span> $\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{2} + 2\pi n\right)$.</div></details></div>
+<!-- /beginner -->
+
+<h2 data-icon="bulb"><span class="kz">2. Ережелер мен формулалар</span><span class="ru">2. Правила и формулы</span></h2>
+<div class="kz">
+  <p>Тригонометриялық теңсіздікті шешу үшін алдымен сәйкес <b>теңдеуді</b> шешіп, шекаралық нүктелерді табамыз. Содан кейін бірлік шеңберден немесе графиктен теңсіздік орындалатын доғаны (аралықты) таңдаймыз және оған периодты қосамыз.</p>
+  <p>Синус — бірлік шеңбердегі нүктенің <b>ординатасы</b> ($y$), косинус — <b>абсциссасы</b> ($x$). Мысалы, $\sin x > \dfrac12$ — нүкте $y = \dfrac12$ түзуінен жоғары жатқан доға.</p>
+</div>
+<div class="ru">
+  <p>Чтобы решить тригонометрическое неравенство, сначала решают соответствующее <b>уравнение</b> и находят граничные точки. Затем по единичной окружности или графику выбирают дугу (промежуток), где неравенство выполняется, и добавляют период.</p>
+  <p>Синус — <b>ордината</b> ($y$) точки на единичной окружности, косинус — <b>абсцисса</b> ($x$). Например, $\sin x > \dfrac12$ — дуга, лежащая выше прямой $y = \dfrac12$.</p>
+</div>
+
+<figure data-plot='{"box":[-1,7,-1.6,1.6],"ratio":0.45,"fns":["sin(x)","0.5"],"ticks":[["x",0.5236,"π/6"],["x",2.618,"5π/6"],["x",3.1416,""],["x",6.2832,"2π"]],"labels":[[4.2,1.15,"y = sin x",0],[5.4,0.68,"y = 1/2",1]]}'>
+  <figcaption><span class="kz">$\sin x > \dfrac12$: график $y = \dfrac12$ түзуінен жоғары, $\dfrac{\pi}{6} < x < \dfrac{5\pi}{6}$</span><span class="ru">$\sin x > \dfrac12$: график выше прямой $y = \dfrac12$ при $\dfrac{\pi}{6} < x < \dfrac{5\pi}{6}$</span></figcaption>
+</figure>
+
+<div class="card formulas">
+  <ul>
+    <li>$\sin x > a \;(|a| < 1)$: $\ \arcsin a + 2\pi n < x < \pi - \arcsin a + 2\pi n$</li>
+    <li>$\sin x < a \;(|a| < 1)$: $\ -\pi - \arcsin a + 2\pi n < x < \arcsin a + 2\pi n$</li>
+    <li>$\cos x > a \;(|a| < 1)$: $\ -\arccos a + 2\pi n < x < \arccos a + 2\pi n$</li>
+    <li>$\cos x < a \;(|a| < 1)$: $\ \arccos a + 2\pi n < x < 2\pi - \arccos a + 2\pi n$</li>
+    <li>$\operatorname{tg} x > a$: $\ \operatorname{arctg} a + \pi n < x < \dfrac{\pi}{2} + \pi n$</li>
+    <li>$\operatorname{tg} x < a$: $\ -\dfrac{\pi}{2} + \pi n < x < \operatorname{arctg} a + \pi n$</li>
+    <li><span class="kz">Қатаң емес таңба ($\ge$, $\le$) болса, синус пен косинуста шеттері кіреді (квадрат жақша), ал $\pm\frac{\pi}{2} + \pi n$ ешқашан кірмейді.</span><span class="ru">Если знак нестрогий ($\ge$, $\le$), у синуса и косинуса концы включаются (квадратная скобка), а $\pm\frac{\pi}{2} + \pi n$ у тангенса не включаются никогда.</span></li>
+  </ul>
+</div>
+
+<h2 data-icon="pen"><span class="kz">3. Шығарылған мысалдар</span><span class="ru">3. Разобранные примеры</span></h2>
+
+<div class="card example">
+  <div class="title"><span class="kz">1-мысал.</span><span class="ru">Пример 1.</span> $\sin x \ge \dfrac12$</div>
+  <p class="kz">Теңсіздікті шеш.</p>
+  <p class="ru">Решите неравенство.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешеміз: $\sin x = \dfrac12$. Шеңберде екі нүкте: $\dfrac{\pi}{6}$ және $\pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$. Бұлар — шекаралар.</span><span class="ru">Сначала решаем уравнение: $\sin x = \dfrac12$. На окружности две точки: $\dfrac{\pi}{6}$ и $\pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$. Это границы.</span></p><div class="f">$$\arcsin\dfrac12 = \dfrac{\pi}{6}, \quad \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}$$</div></li><li><p><span class="kz">Синус — биіктік. «$\ge \dfrac12$» — $y = \dfrac12$ сызығынан жоғары (немесе сызықтың өзінде) жатқан доға. Ол $\dfrac{\pi}{6}$-ден $\dfrac{5\pi}{6}$-ге дейін созылады.</span><span class="ru">Синус — высота. «$\ge \dfrac12$» — дуга выше линии $y = \dfrac12$ (или на ней). Она идёт от $\dfrac{\pi}{6}$ до $\dfrac{5\pi}{6}$.</span></p></li><li><p><span class="kz">Таңба қатаң емес ($\ge$), сондықтан шеттері кіреді — квадрат жақша. Екі шетке де $2\pi n$ қосамыз.</span><span class="ru">Знак нестрогий ($\ge$), поэтому концы входят — квадратные скобки. К обоим концам добавляем $2\pi n$.</span></p><div class="f">$$\left[\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right]$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left[\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right],\ n \in Z$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">2-мысал.</span><span class="ru">Пример 2.</span> $\cos x < \dfrac{\sqrt2}{2}$</div>
+  <p class="kz">Теңсіздікті шеш.</p>
+  <p class="ru">Решите неравенство.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Теңдеу $\cos x = \dfrac{\sqrt2}{2}$: шеңберде $\dfrac{\pi}{4}$ және $-\dfrac{\pi}{4}$ нүктелері.</span><span class="ru">Уравнение $\cos x = \dfrac{\sqrt2}{2}$: на окружности точки $\dfrac{\pi}{4}$ и $-\dfrac{\pi}{4}$.</span></p><div class="f">$$\arccos\dfrac{\sqrt2}{2} = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Косинус — көлденең орын. «$<$» — тік сызықтан <b>сол жақтағы</b> доға. Сағат тіліне қарсы жүрсек, ол $\dfrac{\pi}{4}$-тен басталып, жоғарыдан сол жақ арқылы айналып, $2\pi - \dfrac{\pi}{4}$-те аяқталады.</span><span class="ru">Косинус — положение по горизонтали. «$<$» — дуга <b>левее</b> вертикальной линии. Если идти против часовой стрелки, она начинается в $\dfrac{\pi}{4}$, проходит через левую часть и заканчивается в $2\pi - \dfrac{\pi}{4}$.</span></p><div class="f">$$2\pi - \dfrac{\pi}{4} = \dfrac{7\pi}{4}$$</div></li><li><p><span class="kz">Сол жақ шеті ($\dfrac{\pi}{4}$) оң жағынан ($\dfrac{7\pi}{4}$) кіші — дұрыс. Таңба қатаң, жақша дөңгелек.</span><span class="ru">Левый конец ($\dfrac{\pi}{4}$) меньше правого ($\dfrac{7\pi}{4}$) — верно. Знак строгий, скобки круглые.</span></p><div class="f">$$\left(\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left(\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right),\ n \in Z$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">3-мысал.</span><span class="ru">Пример 3.</span> $\operatorname{tg} x \ge 1$</div>
+  <p class="kz">Теңсіздікті шеш.</p>
+  <p class="ru">Решите неравенство.</p>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Теңдеу $\operatorname{tg} x = 1$: $x = \dfrac{\pi}{4}$.</span><span class="ru">Уравнение $\operatorname{tg} x = 1$: $x = \dfrac{\pi}{4}$.</span></p><div class="f">$$\operatorname{arctg} 1 = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Тангенс $-\dfrac{\pi}{2}$-ден $\dfrac{\pi}{2}$-ге дейін үнемі өседі. «$\ge 1$» — $\dfrac{\pi}{4}$-тен бастап $\dfrac{\pi}{2}$-ге дейін.</span><span class="ru">Тангенс всё время растёт от $-\dfrac{\pi}{2}$ до $\dfrac{\pi}{2}$. «$\ge 1$» — от $\dfrac{\pi}{4}$ до $\dfrac{\pi}{2}$.</span></p></li><li><p><span class="kz">$\dfrac{\pi}{4}$ кіреді (квадрат жақша), ал $\dfrac{\pi}{2}$-де тангенс жоқ — дөңгелек жақша. Тангенстің периоды $\pi$.</span><span class="ru">$\dfrac{\pi}{4}$ входит (квадратная скобка), а при $\dfrac{\pi}{2}$ тангенса нет — круглая скобка. Период тангенса $\pi$.</span></p><div class="f">$$\left[\dfrac{\pi}{4} + \pi n;\ \dfrac{\pi}{2} + \pi n\right)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left[\dfrac{\pi}{4} + \pi n;\ \dfrac{\pi}{2} + \pi n\right),\ n \in Z$</div></div>
+</div>
+
+<div class="card example">
+  <div class="title"><span class="kz">4-мысал (C деңгейі).</span><span class="ru">Пример 4 (уровень C).</span> <span class="kz">Анықталу облысын тап:</span><span class="ru">Найдите область определения:</span> $y = \sqrt{2\cos x - 1}$</div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Квадрат түбір тек теріс емес саннан алынады. Сондықтан түбір астындағы өрнек $\ge 0$.</span><span class="ru">Квадратный корень извлекается только из неотрицательного числа. Поэтому подкоренное выражение $\ge 0$.</span></p><div class="f">$$2\cos x - 1 \ge 0$$</div></li><li><p><span class="kz">Косинусты жалғыз қалдырамыз.</span><span class="ru">Оставляем косинус одного.</span></p><div class="f">$$\cos x \ge \dfrac12$$</div></li><li><p><span class="kz">$\arccos\dfrac12 = \dfrac{\pi}{3}$. «$\ge$» — тік сызықтан оң жақтағы доға: $-\dfrac{\pi}{3}$-тен $\dfrac{\pi}{3}$-ке дейін, шеттерімен.</span><span class="ru">$\arccos\dfrac12 = \dfrac{\pi}{3}$. «$\ge$» — дуга правее вертикальной линии: от $-\dfrac{\pi}{3}$ до $\dfrac{\pi}{3}$, с концами.</span></p><div class="f">$$\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{\pi}{3} + 2\pi n\right]$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{\pi}{3} + 2\pi n\right],\ n \in Z$</div></div>
+</div>
+
+<div class="card note">
+  <div class="title"><span class="kz">Жиі кездесетін қателер</span><span class="ru">Частые ошибки</span></div>
+  <ul class="kz">
+    <li>Аралықтың сол жақ шеті оң жағынан үлкен болып қалуы. $\sin x < a$ үшін сол шеті теріс бұрыш ($-\pi - \arcsin a$) болады.</li>
+    <li>Тангенсте периодты $2\pi n$ деп жазу. Дұрысы — $\pi n$.</li>
+    <li>Қатаң және қатаң емес таңбаларға қарамай жақшаны таңдау.</li>
+  </ul>
+  <ul class="ru">
+    <li>Левый конец промежутка оказывается больше правого. Для $\sin x < a$ левый конец — отрицательный угол ($-\pi - \arcsin a$).</li>
+    <li>У тангенса пишут период $2\pi n$. Правильно — $\pi n$.</li>
+    <li>Выбирают скобки, не глядя на строгость знака.</li>
+  </ul>
+</div>
+
+<!-- practice -->
+<h2 data-icon="target"><span class="kz">4. Өзің шығар (жаттығу)</span><span class="ru">4. Реши сам (тренажёр)</span></h2>
+<p class="kz">Әр тапсырмада: теңдеуді шеш → шеңберде доғаны боя → аралықты жаз.</p>
+<p class="ru">В каждом задании: реши уравнение → закрась дугу на окружности → запиши промежуток.</p>
+
+<div class="task"><div class="task-head"><span class="q-num">1.</span><div>$\sin x \ge 0$<span class="level-tag"><span class="kz">өте оңай</span><span class="ru">очень легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Синус — биіктік. $\sin x \ge 0$ — шеңбердің жоғарғы жартысы (және $Ox$ осіндегі нүктелер).</span><span class="ru">Синус — высота. $\sin x \ge 0$ — верхняя половина окружности (и точки на оси $Ox$).</span></p></li><li><p><span class="kz">Жоғарғы жарты $0$-ден $\pi$-ге дейін. Таңба $\ge$, шеттері кіреді.</span><span class="ru">Верхняя половина — от $0$ до $\pi$. Знак $\ge$, концы входят.</span></p><div class="f">$$[2\pi n;\ \pi + 2\pi n]$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $[2\pi n;\ \pi + 2\pi n],\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">2.</span><div>$\cos x < 0$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Косинус — көлденең орын. $\cos x < 0$ — шеңбердің сол жақ жартысы.</span><span class="ru">Косинус — положение по горизонтали. $\cos x < 0$ — левая половина окружности.</span></p></li><li><p><span class="kz">Сол жақ жарты ең жоғарғы нүктеден ($\dfrac{\pi}{2}$) ең төменгі нүктеге ($\dfrac{3\pi}{2}$) дейін. Шеттерінде косинус = 0, олар кірмейді.</span><span class="ru">Левая половина — от верхней точки ($\dfrac{\pi}{2}$) до нижней ($\dfrac{3\pi}{2}$). На концах косинус = 0, они не входят.</span></p><div class="f">$$\left(\dfrac{\pi}{2} + 2\pi n;\ \dfrac{3\pi}{2} + 2\pi n\right)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left(\dfrac{\pi}{2} + 2\pi n;\ \dfrac{3\pi}{2} + 2\pi n\right),\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">3.</span><div>$\cos x > \dfrac{\sqrt3}{2}$<span class="level-tag"><span class="kz">оңай</span><span class="ru">легко</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Шекара: $\arccos\dfrac{\sqrt3}{2} = \dfrac{\pi}{6}$.</span><span class="ru">Граница: $\arccos\dfrac{\sqrt3}{2} = \dfrac{\pi}{6}$.</span></p></li><li><p><span class="kz">«$>$» — тік сызықтан оң жақтағы доға: төменгі $-\dfrac{\pi}{6}$-тен жоғарғы $\dfrac{\pi}{6}$-ке дейін. Таңба қатаң — дөңгелек жақша.</span><span class="ru">«$>$» — дуга правее вертикальной линии: от нижней $-\dfrac{\pi}{6}$ до верхней $\dfrac{\pi}{6}$. Знак строгий — круглые скобки.</span></p><div class="f">$$\left(-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{\pi}{6} + 2\pi n\right)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left(-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{\pi}{6} + 2\pi n\right),\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">4.</span><div>$\operatorname{tg} x > 0$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Шекара: $\operatorname{tg} x = 0$ болғанда $x = 0$.</span><span class="ru">Граница: $\operatorname{tg} x = 0$ при $x = 0$.</span></p><div class="f">$$\operatorname{arctg} 0 = 0$$</div></li><li><p><span class="kz">Тангенс өседі, сондықтан $0$-ден $\dfrac{\pi}{2}$-ге дейін ол оң. Периоды $\pi$.</span><span class="ru">Тангенс растёт, поэтому от $0$ до $\dfrac{\pi}{2}$ он положителен. Период $\pi$.</span></p><div class="f">$$\left(\pi n;\ \dfrac{\pi}{2} + \pi n\right)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left(\pi n;\ \dfrac{\pi}{2} + \pi n\right),\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">5.</span><div>$\sin x \le \dfrac{\sqrt2}{2}$<span class="level-tag"><span class="kz">орташа</span><span class="ru">средне</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Шекаралар: синус $\dfrac{\sqrt2}{2}$-ге тең болатын $\dfrac{\pi}{4}$ және $\dfrac{3\pi}{4}$.</span><span class="ru">Границы: синус равен $\dfrac{\sqrt2}{2}$ в точках $\dfrac{\pi}{4}$ и $\dfrac{3\pi}{4}$.</span></p></li><li><p><span class="kz">«$\le$» — сызықтан <b>төмен</b> доға. Ол $\dfrac{3\pi}{4}$-тен басталып, шеңбердің төменгі жағымен айналып, $\dfrac{\pi}{4} + 2\pi$-де аяқталады.</span><span class="ru">«$\le$» — дуга <b>ниже</b> линии. Она начинается в $\dfrac{3\pi}{4}$, проходит через нижнюю часть и заканчивается в $\dfrac{\pi}{4} + 2\pi$.</span></p></li><li><p><span class="kz">Ыңғайлы болу үшін екі шеттен де $2\pi$ азайтамыз: $\dfrac{3\pi}{4} - 2\pi = -\dfrac{5\pi}{4}$. Шеттері кіреді.</span><span class="ru">Для удобства вычитаем $2\pi$ из обоих концов: $\dfrac{3\pi}{4} - 2\pi = -\dfrac{5\pi}{4}$. Концы входят.</span></p><div class="f">$$\left[-\dfrac{5\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left[-\dfrac{5\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right],\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">6.</span><div>$2\sin x + 1 > 0$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Синусты жалғыз қалдырамыз: 1-ді оңға шығарып, 2-ге бөлеміз.</span><span class="ru">Оставляем синус одного: переносим 1 вправо и делим на 2.</span></p><div class="f">$$2\sin x > -1 \;\Rightarrow\; \sin x > -\dfrac12$$</div></li><li><p><span class="kz">Шекаралар: $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$ және $\pi - \left(-\dfrac{\pi}{6}\right) = \dfrac{7\pi}{6}$.</span><span class="ru">Границы: $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$ и $\pi - \left(-\dfrac{\pi}{6}\right) = \dfrac{7\pi}{6}$.</span></p></li><li><p><span class="kz">«$>$» — $y = -\dfrac12$ сызығынан жоғары доға: $-\dfrac{\pi}{6}$-тен жоғары жақ арқылы $\dfrac{7\pi}{6}$-ге дейін.</span><span class="ru">«$>$» — дуга выше линии $y = -\dfrac12$: от $-\dfrac{\pi}{6}$ через верх до $\dfrac{7\pi}{6}$.</span></p><div class="f">$$\left(-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{7\pi}{6} + 2\pi n\right)$$</div></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b>  $\left(-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{7\pi}{6} + 2\pi n\right),\ n \in Z$</div></div></div>
+
+<div class="task"><div class="task-head"><span class="q-num">7.</span><div>$\sin x \ge 2$<span class="level-tag"><span class="kz">ҰБТ деңгейі</span><span class="ru">уровень ЕНТ</span></span></div></div>
+  <div class="solution"><ol class="sol-steps"><li><p><span class="kz">Синус — биіктік, ол ешқашан 1-ден үлкен болмайды.</span><span class="ru">Синус — высота, она никогда не больше 1.</span></p><div class="f">$$-1 \le \sin x \le 1$$</div></li><li><p><span class="kz">Демек $\sin x \ge 2$ ешқашан орындалмайды.</span><span class="ru">Значит, $\sin x \ge 2$ не выполняется никогда.</span></p></li></ol><div class="sol-answer"><b><span class="kz">Жауабы:</span><span class="ru">Ответ:</span></b> <span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></div></div></div>
+<!-- /practice -->
+
+<h2 data-icon="check"><span class="kz">5. ҰБТ форматындағы тест</span><span class="ru">5. Тест в формате ЕНТ</span></h2>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $\sin x > 0$<span class="lvl">A</span></div>
+  <ol class="opts"><li>$(2\pi n;\ \pi + 2\pi n)$</li><li>$\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{2} + 2\pi n\right)$</li><li>$\left(\pi n;\ \dfrac{\pi}{2} + \pi n\right)$</li><li>$(\pi + 2\pi n;\ 2\pi + 2\pi n)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\sin x > 0$ — шеңбердің жоғарғы жартысы, $0$-ден $\pi$-ге дейін, шеттерінсіз.</span><span class="ru">$\sin x > 0$ — верхняя половина окружности, от $0$ до $\pi$, без концов.</span></p><div class="f">$$(2\pi n;\ \pi + 2\pi n)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $\cos x \ge \dfrac12$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left[\dfrac{\pi}{3} + 2\pi n;\ \dfrac{5\pi}{3} + 2\pi n\right]$</li><li>$\left[-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{\pi}{6} + 2\pi n\right]$</li><li>$\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{\pi}{3} + 2\pi n\right]$</li><li>$\left[\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\arccos\dfrac12 = \dfrac{\pi}{3}$. «$\ge$» — оң жақтағы доға, шеттерімен.</span><span class="ru">$\arccos\dfrac12 = \dfrac{\pi}{3}$. «$\ge$» — правая дуга, с концами.</span></p><div class="f">$$\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{\pi}{3} + 2\pi n\right]$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $\sin x < -\dfrac12$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left(\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right)$</li><li>$\left(-\dfrac{5\pi}{6} + 2\pi n;\ -\dfrac{\pi}{6} + 2\pi n\right)$</li><li>$\left(-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{7\pi}{6} + 2\pi n\right)$</li><li>$\left(-\dfrac{2\pi}{3} + 2\pi n;\ -\dfrac{\pi}{3} + 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Шекаралар: $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$ және екінші нүкте $-\pi + \dfrac{\pi}{6} = -\dfrac{5\pi}{6}$.</span><span class="ru">Границы: $\arcsin\left(-\dfrac12\right) = -\dfrac{\pi}{6}$ и вторая точка $-\pi + \dfrac{\pi}{6} = -\dfrac{5\pi}{6}$.</span></p></li><li><p><span class="kz">«$<$» — сызықтан төмен доға: $-\dfrac{5\pi}{6}$-тен $-\dfrac{\pi}{6}$-ге дейін.</span><span class="ru">«$<$» — дуга ниже линии: от $-\dfrac{5\pi}{6}$ до $-\dfrac{\pi}{6}$.</span></p><div class="f">$$\left(-\dfrac{5\pi}{6} + 2\pi n;\ -\dfrac{\pi}{6} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $\operatorname{tg} x < 1$<span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left(\dfrac{\pi}{4} + \pi n;\ \dfrac{\pi}{2} + \pi n\right)$</li><li>$\left(-\dfrac{\pi}{4} + \pi n;\ \dfrac{\pi}{4} + \pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{4} + \pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">$\operatorname{arctg} 1 = \dfrac{\pi}{4}$. Тангенс өседі, «$<$» — $-\dfrac{\pi}{2}$-ден $\dfrac{\pi}{4}$-ке дейін. Периоды $\pi$.</span><span class="ru">$\operatorname{arctg} 1 = \dfrac{\pi}{4}$. Тангенс растёт, «$<$» — от $-\dfrac{\pi}{2}$ до $\dfrac{\pi}{4}$. Период $\pi$.</span></p><div class="f">$$\left(-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{4} + \pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш:</span><span class="ru">Решите неравенство:</span> $\cos x \le -1$<span class="lvl">C</span></div>
+  <ol class="opts"><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$x = \pi + 2\pi n$</li><li>$x = 2\pi n$</li><li>$\left(\dfrac{\pi}{2} + 2\pi n;\ \dfrac{3\pi}{2} + 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Косинус ешқашан $-1$-ден кіші емес. Сондықтан тек теңдік болуы мүмкін: $\cos x = -1$.</span><span class="ru">Косинус никогда не меньше $-1$. Поэтому возможно только равенство: $\cos x = -1$.</span></p></li><li><p><span class="kz">Бұл — ең сол жақ нүкте.</span><span class="ru">Это самая левая точка.</span></p><div class="f">$$x = \pi + 2\pi n$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Функцияның анықталу облысын тап:</span><span class="ru">Найдите область определения функции:</span> $y = \sqrt{2\sin x - \sqrt3}$<span class="lvl">C</span></div>
+  <ol class="opts"><li>$\left[\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right]$</li><li>$\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{\pi}{3} + 2\pi n\right]$</li><li>$\left[\dfrac{\pi}{3} + 2\pi n;\ \dfrac{5\pi}{3} + 2\pi n\right]$</li><li>$\left[\dfrac{\pi}{3} + 2\pi n;\ \dfrac{2\pi}{3} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Түбір астындағы өрнек $\ge 0$.</span><span class="ru">Подкоренное выражение $\ge 0$.</span></p><div class="f">$$2\sin x - \sqrt3 \ge 0 \;\Rightarrow\; \sin x \ge \dfrac{\sqrt3}{2}$$</div></li><li><p><span class="kz">Шекаралар $\dfrac{\pi}{3}$ және $\pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$; «$\ge$» — сызықтан жоғары, шеттерімен.</span><span class="ru">Границы $\dfrac{\pi}{3}$ и $\pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$; «$\ge$» — выше линии, с концами.</span></p><div class="f">$$\left[\dfrac{\pi}{3} + 2\pi n;\ \dfrac{2\pi}{3} + 2\pi n\right]$$</div></li></ol></div>
+</div>
+
+<!-- bank -->
+<h2 data-icon="target"><span class="kz">6. ҰБТ форматындағы тапсырмалар банкі</span><span class="ru">6. Банк задач в формате ЕНТ</span></h2>
+<p><span class="kz">Тақырып бойынша қосымша жаттығу: тапсырмалар A (базалық) деңгейден C (жоғары) деңгейге дейін. Жауапты таңдағаннан кейін шешу жолы қадамдап ашылады.</span><span class="ru">Дополнительная тренировка по теме: задания от уровня A (базовый) до C (высокий). После выбора ответа открывается решение по шагам.</span></p>
+<div class="quiz-bank">
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x > 0$</span><span class="ru">Решите неравенство: $\sin x > 0$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\left(\pi n;\ \pi + \pi n\right)$</li><li>$\left(2\pi n;\ \pi + 2\pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{2} + 2\pi n\right)$</li><li>$\left(-\pi + 2\pi n;\ 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синус — биіктік, косинус — көлденең орын, тангенс = синус : косинус. Керекті бөлік — шеңбердің жоғарғы жартысы.</span><span class="ru">Синус — высота, косинус — положение по горизонтали, тангенс = синус : косинус. Нужная часть — верхняя половина окружности.</span></p></li><li><p><span class="kz">Шеттері кірмейді (таңба қатаң), периодты қосамыз.</span><span class="ru">Концы не входят (знак строгий), добавляем период.</span></p><div class="f">$$\left(2\pi n;\ \pi + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\cos x > 0$</span><span class="ru">Решите неравенство: $\cos x > 0$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\left(\dfrac{\pi}{2} + 2\pi n;\ \dfrac{3\pi}{2} + 2\pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{2} + 2\pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{2} + \pi n\right)$</li><li>$\left(2\pi n;\ \pi + 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синус — биіктік, косинус — көлденең орын, тангенс = синус : косинус. Керекті бөлік — оң жақ жартысы.</span><span class="ru">Синус — высота, косинус — положение по горизонтали, тангенс = синус : косинус. Нужная часть — правая половина.</span></p></li><li><p><span class="kz">Шеттері кірмейді (таңба қатаң), периодты қосамыз.</span><span class="ru">Концы не входят (знак строгий), добавляем период.</span></p><div class="f">$$\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{2} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x < 0$</span><span class="ru">Решите неравенство: $\sin x < 0$</span><span class="lvl">A</span></div>
+  <ol class="opts"><li>$\left(2\pi n;\ \pi + 2\pi n\right)$</li><li>$\left(\dfrac{\pi}{2} + 2\pi n;\ \dfrac{3\pi}{2} + 2\pi n\right)$</li><li>$\left(-\pi + \pi n;\ \pi n\right)$</li><li>$\left(-\pi + 2\pi n;\ 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синус — биіктік, косинус — көлденең орын, тангенс = синус : косинус. Керекті бөлік — төменгі жартысы.</span><span class="ru">Синус — высота, косинус — положение по горизонтали, тангенс = синус : косинус. Нужная часть — нижняя половина.</span></p></li><li><p><span class="kz">Шеттері кірмейді (таңба қатаң), периодты қосамыз.</span><span class="ru">Концы не входят (знак строгий), добавляем период.</span></p><div class="f">$$\left(-\pi + 2\pi n;\ 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x > \dfrac12$</span><span class="ru">Решите неравенство: $\sin x > \dfrac12$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left(-\dfrac{7\pi}{6} + 2\pi n;\ \dfrac{\pi}{6} + 2\pi n\right)$</li><li>$\left[\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right]$</li><li>$\left(\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right)$</li><li>$\left(\dfrac{\pi}{6} + \pi n;\ \dfrac{5\pi}{6} + \pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\sin x = \dfrac12:\quad \dfrac{\pi}{6},\ \dfrac{5\pi}{6}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: сызықтан жоғары доға.</span><span class="ru">По знаку выбираем нужную часть: дуга выше линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(\dfrac{\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\operatorname{tg} x \le 1$</span><span class="ru">Решите неравенство: $\operatorname{tg} x \le 1$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left[-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{4} + \pi n\right)$</li><li>$\left[\dfrac{\pi}{4} + \pi n;\ \dfrac{\pi}{2} + \pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{4} + \pi n\right]$</li><li>$\left(-\dfrac{\pi}{2} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\operatorname{tg} x = 1:\quad x = \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: $-\tfrac{\pi}{2}$-ден шекараға дейін.</span><span class="ru">По знаку выбираем нужную часть: от $-\tfrac{\pi}{2}$ до границы.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{4} + \pi n\right]$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\cos x < \dfrac{\sqrt2}{2}$</span><span class="ru">Решите неравенство: $\cos x < \dfrac{\sqrt2}{2}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left[\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right]$</li><li>$\left(\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right)$</li><li>$\left(\dfrac{\pi}{4} + \pi n;\ \dfrac{7\pi}{4} + \pi n\right)$</li><li>$\left(-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\cos x = \dfrac{\sqrt2}{2}:\quad \dfrac{\pi}{4},\ \dfrac{7\pi}{4}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: тік сызықтан сол жақтағы доға.</span><span class="ru">По знаку выбираем нужную часть: дуга левее вертикальной линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\cos x \ge \dfrac{\sqrt2}{2}$</span><span class="ru">Решите неравенство: $\cos x \ge \dfrac{\sqrt2}{2}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left(-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right)$</li><li>$\left[\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right]$</li><li>$\left[-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$</li><li>$\left[-\dfrac{\pi}{4} + \pi n;\ \dfrac{\pi}{4} + \pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\cos x = \dfrac{\sqrt2}{2}:\quad -\dfrac{\pi}{4},\ \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: тік сызықтан оң жақтағы доға.</span><span class="ru">По знаку выбираем нужную часть: дуга правее вертикальной линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left[-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x < \dfrac{\sqrt2}{2}$</span><span class="ru">Решите неравенство: $\sin x < \dfrac{\sqrt2}{2}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left[-\dfrac{5\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$</li><li>$\left(-\dfrac{5\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right)$</li><li>$\left(-\dfrac{5\pi}{4} + \pi n;\ \dfrac{\pi}{4} + \pi n\right)$</li><li>$\left(\dfrac{\pi}{4} + 2\pi n;\ \dfrac{3\pi}{4} + 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\sin x = \dfrac{\sqrt2}{2}:\quad -\dfrac{5\pi}{4},\ \dfrac{\pi}{4}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: сызықтан төмен доға.</span><span class="ru">По знаку выбираем нужную часть: дуга ниже линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(-\dfrac{5\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\operatorname{tg} x > \dfrac{\sqrt3}{3}$</span><span class="ru">Решите неравенство: $\operatorname{tg} x > \dfrac{\sqrt3}{3}$</span><span class="lvl">B</span></div>
+  <ol class="opts"><li>$\left[\dfrac{\pi}{6} + \pi n;\ \dfrac{\pi}{2} + \pi n\right]$</li><li>$\left(\dfrac{\pi}{6} + \pi n;\ \dfrac{\pi}{2} + \pi n\right)$</li><li>$\left(\dfrac{\pi}{6} + 2\pi n;\ \dfrac{\pi}{2} + 2\pi n\right)$</li><li>$\left(-\dfrac{\pi}{2} + \pi n;\ \dfrac{\pi}{6} + \pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\operatorname{tg} x = \dfrac{\sqrt3}{3}:\quad x = \dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: шекарадан $\tfrac{\pi}{2}$-ге дейін.</span><span class="ru">По знаку выбираем нужную часть: от границы до $\tfrac{\pi}{2}$.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(\dfrac{\pi}{6} + \pi n;\ \dfrac{\pi}{2} + \pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\cos x > -\dfrac{\sqrt2}{2}$</span><span class="ru">Решите неравенство: $\cos x > -\dfrac{\sqrt2}{2}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\left(-\dfrac{3\pi}{4} + 2\pi n;\ \dfrac{3\pi}{4} + 2\pi n\right)$</li><li>$\left(\dfrac{3\pi}{4} + 2\pi n;\ \dfrac{5\pi}{4} + 2\pi n\right)$</li><li>$\left(-\dfrac{3\pi}{4} + \pi n;\ \dfrac{3\pi}{4} + \pi n\right)$</li><li>$\left[-\dfrac{3\pi}{4} + 2\pi n;\ \dfrac{3\pi}{4} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\cos x = -\dfrac{\sqrt2}{2}:\quad -\dfrac{3\pi}{4},\ \dfrac{3\pi}{4}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: тік сызықтан оң жақтағы доға.</span><span class="ru">По знаку выбираем нужную часть: дуга правее вертикальной линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(-\dfrac{3\pi}{4} + 2\pi n;\ \dfrac{3\pi}{4} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="D">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x \le 1$</span><span class="ru">Решите неравенство: $\sin x \le 1$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$[0;\ \pi]$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li><li>$\dfrac{\pi}{2} + 2\pi n$</li><li><span class="kz">кез келген $x$</span><span class="ru">любой $x$</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синус пен косинус әрқашан $-1 \le \dots \le 1$.</span><span class="ru">Синус и косинус всегда $-1 \le \dots \le 1$.</span></p></li><li><p><span class="kz">Синус ешқашан 1-ден аспайды, сондықтан теңсіздік әрқашан орындалады.</span><span class="ru">Синус никогда не больше 1, поэтому неравенство верно всегда.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Функцияның анықталу облысы: $y = \sqrt{2\cos x - \sqrt2}$</span><span class="ru">Область определения функции: $y = \sqrt{2\cos x - \sqrt2}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\left[\dfrac{\pi}{4} + 2\pi n;\ \dfrac{3\pi}{4} + 2\pi n\right]$</li><li>$\left[\dfrac{\pi}{4} + 2\pi n;\ \dfrac{7\pi}{4} + 2\pi n\right]$</li><li>$\left[-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$</li><li>$\left(-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right)$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Квадрат түбір астындағы өрнек теріс болмауы керек ($\ge 0$). Тригонометриялық функцияны жалғыз қалдырамыз.</span><span class="ru">Подкоренное выражение должно быть неотрицательным ($\ge 0$). Оставляем тригонометрическую функцию одну.</span></p><div class="f">$$\cos x \ge \dfrac{\sqrt2}{2}$$</div></li><li><p><span class="kz">Теңсіздікті шеңбер бойынша шешеміз (шеттері кіреді).</span><span class="ru">Решаем неравенство по окружности (концы входят).</span></p><div class="f">$$\left[-\dfrac{\pi}{4} + 2\pi n;\ \dfrac{\pi}{4} + 2\pi n\right]$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\cos x \ge 1$</span><span class="ru">Решите неравенство: $\cos x \ge 1$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$x = 2\pi n$</li><li>$x = \pi + 2\pi n$</li><li><span class="kz">кез келген $x$</span><span class="ru">любой $x$</span></li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синус пен косинус әрқашан $-1 \le \dots \le 1$.</span><span class="ru">Синус и косинус всегда $-1 \le \dots \le 1$.</span></p></li><li><p><span class="kz">Косинус 1-ден үлкен болмайды, тек теңдік мүмкін: $\cos x = 1$.</span><span class="ru">Косинус не больше 1, возможно только равенство: $\cos x = 1$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-text"><span class="kz">Функцияның анықталу облысы: $y = \sqrt{2\sin x + \sqrt3}$</span><span class="ru">Область определения функции: $y = \sqrt{2\sin x + \sqrt3}$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{4\pi}{3} + 2\pi n\right]$</li><li>$\left(-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{4\pi}{3} + 2\pi n\right)$</li><li>$\left[-\dfrac{5\pi}{6} + 2\pi n;\ \dfrac{5\pi}{6} + 2\pi n\right]$</li><li>$\left[-\dfrac{2\pi}{3} + 2\pi n;\ -\dfrac{\pi}{3} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Квадрат түбір астындағы өрнек теріс болмауы керек ($\ge 0$). Тригонометриялық функцияны жалғыз қалдырамыз.</span><span class="ru">Подкоренное выражение должно быть неотрицательным ($\ge 0$). Оставляем тригонометрическую функцию одну.</span></p><div class="f">$$\sin x \ge -\dfrac{\sqrt3}{2}$$</div></li><li><p><span class="kz">Теңсіздікті шеңбер бойынша шешеміз (шеттері кіреді).</span><span class="ru">Решаем неравенство по окружности (концы входят).</span></p><div class="f">$$\left[-\dfrac{\pi}{3} + 2\pi n;\ \dfrac{4\pi}{3} + 2\pi n\right]$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x \le -1$</span><span class="ru">Решите неравенство: $\sin x \le -1$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$x = \dfrac{\pi}{2} + 2\pi n$</li><li>$x = -\dfrac{\pi}{2} + 2\pi n$</li><li>$x = \pi n$</li><li><span class="kz">шешімі жоқ</span><span class="ru">решений нет</span></li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Синус пен косинус әрқашан $-1 \le \dots \le 1$.</span><span class="ru">Синус и косинус всегда $-1 \le \dots \le 1$.</span></p></li><li><p><span class="kz">Синус $-1$-ден кіші болмайды, тек теңдік мүмкін: $\sin x = -1$.</span><span class="ru">Синус не меньше $-1$, возможно только равенство: $\sin x = -1$.</span></p></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\cos x > -\dfrac12$</span><span class="ru">Решите неравенство: $\cos x > -\dfrac12$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\left(\dfrac{2\pi}{3} + 2\pi n;\ \dfrac{4\pi}{3} + 2\pi n\right)$</li><li>$\left(-\dfrac{2\pi}{3} + \pi n;\ \dfrac{2\pi}{3} + \pi n\right)$</li><li>$\left(-\dfrac{2\pi}{3} + 2\pi n;\ \dfrac{2\pi}{3} + 2\pi n\right)$</li><li>$\left[-\dfrac{2\pi}{3} + 2\pi n;\ \dfrac{2\pi}{3} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\cos x = -\dfrac12:\quad -\dfrac{2\pi}{3},\ \dfrac{2\pi}{3}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: тік сызықтан оң жақтағы доға.</span><span class="ru">По знаку выбираем нужную часть: дуга правее вертикальной линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(-\dfrac{2\pi}{3} + 2\pi n;\ \dfrac{2\pi}{3} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-text"><span class="kz">Теңсіздікті шеш: $\sin x < -\dfrac12$</span><span class="ru">Решите неравенство: $\sin x < -\dfrac12$</span><span class="lvl">C</span></div>
+  <ol class="opts"><li>$\left(-\dfrac{5\pi}{6} + \pi n;\ -\dfrac{\pi}{6} + \pi n\right)$</li><li>$\left(-\dfrac{\pi}{6} + 2\pi n;\ \dfrac{7\pi}{6} + 2\pi n\right)$</li><li>$\left(-\dfrac{5\pi}{6} + 2\pi n;\ -\dfrac{\pi}{6} + 2\pi n\right)$</li><li>$\left[-\dfrac{5\pi}{6} + 2\pi n;\ -\dfrac{\pi}{6} + 2\pi n\right]$</li></ol>
+  <div class="sol"><ol class="sol-steps"><li><p><span class="kz">Алдымен теңдеуді шешіп, шекараларды табамыз.</span><span class="ru">Сначала решаем уравнение и находим границы.</span></p><div class="f">$$\sin x = -\dfrac12:\quad -\dfrac{5\pi}{6},\ -\dfrac{\pi}{6}$$</div></li><li><p><span class="kz">Таңбаға қарай керекті бөлікті таңдаймыз: сызықтан төмен доға.</span><span class="ru">По знаку выбираем нужную часть: дуга ниже линии.</span></p></li><li><p><span class="kz">Сол шеті оң шетінен кіші болуы керек. Қатаң таңба — дөңгелек жақша, қатаң емес — квадрат. Периодты қосамыз.</span><span class="ru">Левый конец меньше правого. Строгий знак — круглая скобка, нестрогий — квадратная. Добавляем период.</span></p><div class="f">$$\left(-\dfrac{5\pi}{6} + 2\pi n;\ -\dfrac{\pi}{6} + 2\pi n\right)$$</div></li></ol></div>
+</div>
+</div>
+<!-- /bank -->
+
+<h2 data-icon="link"><span class="kz">Қайдан оқу</span><span class="ru">Где читать</span></h2>
+<p class="refs">
+  <span class="kz">Алгебра және анализ бастамалары, 10 сынып ЖМБ — «Тригонометриялық теңсіздіктер» тақырыбы.</span>
+  <span class="ru">Алгебра и начала анализа, 10 класс ЕМН — тема «Тригонометрические неравенства».</span>
+</p>
+
+</main>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+</body>
+</html>
